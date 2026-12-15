@@ -193,3 +193,50 @@ test('dioda rezistă la vârful de încărcare, oricând ai adăuga condensatoru
 test('sursa de semnal a unui amplificator nu e raportată ca circuit deschis', () => {
   const c = sol('neinversor'); assert.doesNotMatch(diagnose(c, settle(c, { dt: 1e-4, t: .005, theta: 1 }).s).map(d => d.t).join(), /nu e închis/);
 });
+
+/* ── etapa 4: digital ── */
+const set = m => c => c.parts.forEach(p => { if (p.id in m) p.p.on = !!m[p.id]; });
+const msgs = c => diagnose(c, settle(c).s).map(d => d.t).join(' | ');
+test('porțile respectă tabelele de adevăr', () => {
+  const T = { and: '0001', or: '0111', nand: '1110', nor: '1000', xor: '0110' };
+  for (const [t, exp] of Object.entries(T)) {
+    const q = probe(read(`IN1 lin 0 -3 0; IN2 lin 0 3 0; U1 ${t} 8 0 0; S1 probe 15 0 0 | IN1.0-U1.0 IN2.0-U1.1 U1.2-S1.0`));
+    assert.equal([0, 1, 2, 3].map(n => q.sim(set({ IN1: n >> 1, IN2: n & 1 })).bit('S1')).join(''), exp, t);
+  }
+});
+test('logica fără simbol de masă merge, iar intrarea nelegată e „în aer”', () => {
+  assert.match(msgs(read('IN1 lin 0 0 0; U1 and 8 0 0 | IN1.0-U1.0')), /Intrarea B a lui <b>U1<\/b> e „în aer”/);
+  assert.match(msgs(read('E1 bat 0 0 3 V=5; R1 res 5 -5 0; U1 not 10 -5 0 | E1.1-R1.0 R1.1-U1.0')), /fără masă comună/);
+});
+test('diagnostic digital: ieșiri în conflict, 9 V la intrare, zona interzisă, buclă, reset nelegat', () => {
+  assert.match(msgs(read('IN1 lin 0 0 0 on=true; IN2 lin 0 4 0 | IN1.0-IN2.0')), /se scurtcircuitează/);
+  const v = V => msgs(read(`E1 bat 0 0 3 V=${V}; S1 probe 8 -4 0; GND1 gnd 0 5 0 | E1.1-S1.0 E1.0-GND1.0`));
+  assert.match(v(9), /s-ar strica/); assert.match(v(2.5), /zona interzisă/); assert.match(v(5), /nivel clar/);
+  assert.match(msgs(read('U1 not 0 0 0 | U1.0-U1.1')), /se contrazice/);
+  assert.doesNotMatch(msgs(read('IN1 lin 0 0 0; IN2 lin 0 4 0; U1 dff 8 0 0 | IN1.0-U1.0 IN2.0-U1.1')), /în aer/);
+});
+test('latch SAU-NU: se stabilizează la pornire și ține minte', () => {
+  const c = sol('latch'), { s } = settle(c); assert.equal(s.osc, false); assert.notEqual(s.dig.S1.i[0], s.dig.S2.i[0]);
+});
+test('bistabil: un ceas deja la 1 la pornire nu e front; resetul câștigă', () => {
+  const q = probe(read('IN1 lin 0 -3 0 on=true; IN2 lin 0 3 0 on=true; IN3 lin 0 8 0; U1 dff 10 0 0 | IN1.0-U1.0 IN2.0-U1.1 IN3.0-U1.2'));
+  assert.equal(q.s.dig.U1.q, 0);
+  assert.deepEqual(q.seq(set({ IN2: 0 }), set({ IN2: 1 }), set({ IN3: 1 }), set({ IN3: 0 })).map(x => x.s.dig.U1.q), [0, 1, 0, 0]);
+});
+test('555 astabil: perioada și praguri; monostabil: durată', () => {
+  const r = probe(sol('astabil')).tran({ T: 4, n: 2000 }), up = r.filter((o, i) => i && o.s.dig.U1.q && !r[i - 1].s.dig.U1.q).map(o => o.t);
+  close(up.at(-1) - up.at(-2), Math.LN2 * (1000 + 2 * 71600) * 1e-5, .01);
+  const v = r.filter(o => o.t > 2).map(o => o.s.U.C1); close(Math.min(...v), 3, .02); close(Math.max(...v), 6, .02);
+  assert.ok(r.every(o => o.s.U.C1 > -.01), 'descărcarea nu trece sub 0');
+  const m = probe(sol('monostabil')).tran({ T: 5, n: 2000, ev: [[.5, set({ K1: 1 })], [.6, set({ K1: 0 })]] }), hi = m.filter(o => o.s.dig.U1.q);
+  close(hi.at(-1).t - hi[0].t, Math.log(3) * 27300 * 1e-4, .01); assert.ok(m.every(o => o.s.U.C1 > -.05), 'fără oscilații numerice la descărcare');
+});
+test('555: curentul se conservă, iar alimentarea peste 18 V îl arde', () => {
+  const s = probe(sol('astabil')).tran({ T: .5, n: 200 }).at(-1).s; close(Math.abs(s.I.E1), Math.abs(s.I.R1) + Math.abs(s.ei.U1[0].I) + Math.abs(s.ei.U1[3].I), 1e-6);
+  const c = sol('astabil'); c.parts.find(p => p.id === 'E1').p.V = 24; assert.ok(settle(c).burned.some(x => x.id === 'U1'));
+  assert.match(msgs(read('U1 t555 0 0 0; E1 bat 9 0 3 | E1.0-U1.1')), /nu e alimentat/);
+});
+test('piesele digitale supraviețuiesc salvării, butonul se salvează neapăsat', () => {
+  for (const id of ['cronometru', 'registru', 'vot']) assert.deepEqual(Engine.sanitize(clone(sol(id))), sol(id));
+  const c = sol('pulldown'); c.parts.find(p => p.t === 'btn').p.on = true; assert.equal(Engine.sanitize(clone(c)).parts.find(p => p.t === 'btn').p.on, false);
+});
