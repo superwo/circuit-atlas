@@ -28,16 +28,19 @@ code{font:.9em var(--mono);color:var(--accent)}[hidden]{display:none!important}
 .r{color:var(--red)}.bl{color:var(--blue)}.y{color:var(--accent)}
 .app{display:flex;height:100vh}
 .sidebar{width:272px;flex:none;display:flex;flex-direction:column;background:var(--bg2);border-right:1px solid var(--line)}
-.noside .sidebar{display:none}
+.rail .sidebar{width:60px}.rail .brand{padding:14px 11px 10px}.rail .brand div,.rail #progT,.rail .shop .tx,.rail .les span,.rail .mod span:not(:first-child){display:none}
+.rail .prog{padding:0 12px 10px}.rail .bar{margin:0}.rail .shop{margin:0 9px 8px;padding:8px 0;justify-content:center}.rail nav{padding:0 6px 16px;scrollbar-width:none}.rail nav::-webkit-scrollbar{display:none}
+.rail .mod{justify-content:center;padding:10px 0 3px;font-size:15px}.rail .les{justify-content:center;padding:4px 0}.rail .les i{width:26px;height:26px;font-size:12px}
+.grip{flex:none;width:9px;margin:0 -4px;z-index:3;cursor:col-resize;touch-action:none;background:linear-gradient(var(--accent),var(--accent)) center/3px 100% no-repeat;opacity:0;transition:opacity .15s}.grip:hover,.grip:focus-visible,.grip.on{opacity:1}
 .brand{display:flex;gap:12px;align-items:center;padding:16px 18px 12px}.brand svg{width:38px;height:38px}.brand b{display:block;font-size:18px;letter-spacing:-.3px}.brand small{color:var(--muted);font-size:12px}
 .prog{padding:0 18px 12px;font-size:12px;color:var(--muted)}.bar{height:6px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .5s}
-.shop{margin:0 12px 10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);text-align:left;font-weight:650}.shop small{display:block;font-weight:400;color:var(--muted)}
+.shop{display:flex;gap:10px;align-items:center;margin:0 12px 10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);text-align:left;font-weight:650}.shop small{display:block;font-weight:400;color:var(--muted)}
 .shop:hover{background:var(--raise)}.shop.on{border-color:var(--accent)}
 nav{flex:1;overflow:auto;padding:0 10px 16px}
 .mod{font-size:12px;font-weight:700;color:var(--muted);padding:12px 8px 5px;display:flex;gap:7px}.mod span:last-child{margin-left:auto;font-weight:500}
 .les{display:flex;gap:9px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:6px 8px;border-radius:8px}
 .les:hover{background:var(--raise)}.les.on{background:var(--raise);font-weight:650;box-shadow:inset 3px 0 var(--accent)}
-.les i{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font:700 11px var(--sans)}.les.done i{background:var(--green);border-color:var(--green);color:var(--bg)}
+.les i{flex:none;width:21px;height:21px;color:var(--muted);border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font:700 10.5px var(--sans)}.les.done i{background:var(--green);border-color:var(--green);color:var(--bg)}
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
 .top{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--bg2)}
 .top .sp{flex:1}
@@ -77,26 +80,32 @@ nav{flex:1;overflow:auto;padding:0 10px 16px}
 .f{margin-top:9px}.f label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}.f input[type=text]{width:92px;text-align:right;background:var(--panel2);border:1px solid var(--line2);border-radius:7px;padding:3px 8px;font:600 13px var(--mono);color:var(--text)}.f input.bad{border-color:var(--red)}.f input[type=range]{width:100%;accent-color:var(--accent);margin:5px 0 0}
 .pre{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}.pre button{border:1px solid var(--line2);background:none;border-radius:7px;padding:1px 7px;font-size:12px}.pre button:hover{background:var(--raise)}.pre i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:4px;border:1px solid var(--line2)}
 .why{flex:1;min-width:0;padding:12px 18px;overflow:auto}.why .hd{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}.why .seg button{padding:3px 10px;font-size:12.5px}.why .simple{font-size:15px;max-width:75ch;margin-bottom:6px}.why .fm{font:13px/1.7 var(--mono)}.why ol{margin:8px 0 0;padding-left:22px}.why li{margin-bottom:3px}
+.dock.t{height:236px}.scope{display:none;flex:1.25;min-width:0;flex-direction:column;padding:8px 12px 8px;border-left:1px solid var(--line);gap:6px}.dock.t .scope{display:flex}
+.dock.t:not(.both).sc .why{display:none}.dock.t:not(.both):not(.sc) .scope{display:none}.tab{display:none}.dock.t:not(.both) .tab{display:inline-block}
+.scope .hd{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.scope .btn{padding:3px 8px;font-size:12.5px;min-width:0}.scope .spd{font-size:12px;color:var(--muted);white-space:nowrap}
+.chips{display:flex;gap:5px;flex-wrap:wrap;min-height:24px}.chp{border:1px solid var(--line2);background:none;border-radius:7px;padding:1px 8px;font-size:12px;font-variant-numeric:tabular-nums}.chp i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.chp:hover{border-color:var(--red)}
+#cv{flex:1;min-height:0;width:100%;display:block;border-radius:8px;background:var(--canvas)}
 .muted{color:var(--muted)}
+.tight .pal{flex:1 1 0;min-width:46px}.tight .pal svg{width:44px;height:30px}.pal .s{display:none}.tight .pal .s{display:inline}.tight .pal .w{display:none}
 .toast{position:absolute;left:50%;bottom:16px;transform:translate(-50%,20px);opacity:0;background:var(--text);color:var(--bg);padding:9px 16px;border-radius:10px;font-weight:600;transition:.25s;pointer-events:none;z-index:20;max-width:90%;width:max-content}.toast.on{opacity:1;transform:translate(-50%,0)}
 dialog{border:1px solid var(--line2);border-radius:16px;background:var(--panel);color:var(--text);max-width:640px;width:calc(100% - 40px);padding:22px 26px;box-shadow:var(--shadow)}dialog::backdrop{background:#000a}dialog h2{margin-bottom:10px}dialog table{width:100%;border-collapse:collapse}dialog td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}dialog td:first-child{width:44%;padding-right:12px}
 .ex{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:55vh;overflow:auto}.ex button{text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:8px 11px}.ex button:hover{background:var(--raise)}
 @media(max-width:1420px){.palette{gap:1px;padding:6px}.pal{flex-basis:auto;font-size:10.5px;padding:3px 1px 4px}.pal svg{width:52px;height:32px}.lesson{width:310px;padding:16px}.sidebar{width:244px}.edit{width:262px}}
-@media(max-width:1180px){.sidebar{position:absolute;z-index:10;height:100%;box-shadow:var(--shadow)}.lesson{width:290px}.edit{width:250px}}
+@media(max-width:1180px){.app:not(.rail) .sidebar{position:absolute;z-index:10;height:100%;box-shadow:var(--shadow)}.app:not(.rail) .main{margin-left:60px}.lesson{width:290px}.edit{width:250px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app" id="app">
 <aside class="sidebar" aria-label="Cuprins">
-  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fbbf24"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#231a02"/></svg><div><b>Circuit Atlas</b><small>Curent continuu</small></div></div>
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fbbf24"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#231a02"/></svg><div><b>Circuit Atlas</b><small>De la primul bec la filtre</small></div></div>
   <div class="prog"><span id="progT"></span><div class="bar"><i id="progB"></i></div></div>
-  <button class="shop" id="shop">Atelier liber<small>Construiește orice, fără misiuni</small></button>
+  <button class="shop" id="shop" title="Atelier liber" aria-label="Atelier liber"><span aria-hidden="true">🛠️</span><span class="tx">Atelier liber<small>Construiește orice, fără misiuni</small></span></button>
   <nav id="nav"></nav>
 </aside>
 <main class="main">
   <header class="top">
-    <button class="btn ico" id="bSide" title="Arată sau ascunde cuprinsul" aria-label="Arată sau ascunde cuprinsul">☰</button>
+    <button class="btn ico" id="bSide" title="Restrânge sau extinde cuprinsul (B)" aria-label="Cuprins extins">☰</button>
     <button class="btn ico" id="bUndo" title="Anulează (Ctrl+Z)" aria-label="Anulează">↶</button>
     <button class="btn ico" id="bRedo" title="Refă (Ctrl+Y)" aria-label="Refă">↷</button>
     <button class="btn" id="bReset"></button>
@@ -110,6 +119,7 @@ dialog{border:1px solid var(--line2);border-radius:16px;background:var(--panel);
   </header>
   <div class="work">
     <section class="lesson" id="lesson" aria-label="Lecția"></section>
+    <div class="grip" id="grip" role="separator" aria-orientation="vertical" aria-label="Lățimea lecției" tabindex="0" title="Trage ca să schimbi lățimea. Dublu-click: revine la normal."></div>
     <section class="lab" aria-label="Laborator">
       <div class="palette" id="palette" role="toolbar" aria-label="Piese"></div>
       <div class="stage" id="stage">
@@ -118,7 +128,8 @@ dialog{border:1px solid var(--line2);border-radius:16px;background:var(--panel);
         <div class="zoom"><button class="btn ico" id="zOut" aria-label="Micșorează">−</button><button class="btn ico" id="zIn" aria-label="Mărește">+</button><button class="btn" id="zFit" title="Încadrează circuitul (H)">Încadrează</button></div>
         <div class="legend" id="legend"></div><div class="float" id="float" hidden></div><div class="tipbox" id="tipbox" hidden></div><div class="menu" id="menu" hidden></div><div class="toast" id="toast" role="status"></div>
       </div>
-      <div class="dock"><div class="edit" id="edit"></div><div class="why" id="why"></div></div>
+      <div class="dock" id="dock"><div class="edit" id="edit"></div><div class="why"><div id="whyH"></div><div id="why"></div></div>
+        <div class="scope" id="scope" aria-label="Osciloscop"><div class="hd"><button class="btn tab" data-s="why">Explicații</button><button class="btn" data-s="pause" id="sPause" title="Pauză (P)"></button><button class="btn" data-s="zero" title="Descarcă tot și repornește timpul">De la zero</button><span class="spd">Viteză</span><button class="btn" data-s="slow" aria-label="Mai încet" title="Mai încet">−</button><button class="btn" data-s="fast" aria-label="Mai repede" title="Mai repede">+</button><span class="spd" id="sSpd"></span></div><div class="chips" id="chips"></div><canvas id="cv" role="img" aria-label="Graficul valorilor în timp"></canvas></div></div>
     </section>
   </div>
 </main>
@@ -145,15 +156,18 @@ const DEF={
   spdt:{n:'Comutator',pre:'K',pins:[[-2,0],[2,-1],[2,1]],body:WIDE,pn:['comun','poziția 1','poziția 2'],p:{pos:0}},
   gnd:{n:'Masă',pre:'GND',pins:[[0,0]],body:[],p:{}},
   node:{n:'Nod',pre:'n',pins:[[0,0]],body:[],p:{}},
-  // pregătite pentru etapa 2 (regim tranzitoriu); încă fără desen și fără buton în interfață
   cap:{n:'Condensator',pre:'C',pins:TWO,body:BODY,p:{C:1e-3}},
   ind:{n:'Bobină',pre:'B',pins:TWO,body:BODY,p:{L:1}},
+  ac:{n:'Generator',pre:'G',pins:TWO,body:BODY,pn:['−','+'],p:{V:9,f:50,wave:'sin'}},
 };
 const LED={rosu:{n:'roșu',Vf:2,c:'#ff4d5e'},galben:{n:'galben',Vf:2.1,c:'#ffcf33'},verde:{n:'verde',Vf:2.2,c:'#3ee06f'},albastru:{n:'albastru',Vf:3.1,c:'#4f8dff'},alb:{n:'alb',Vf:3.2,c:'#f4f7ff'}};
+// Piesele cu memorie sau variabile în timp: circuitul se simulează pas cu pas.
+const TIME=new Set(['cap','ind','ac']),isTime=c=>c.parts.some(p=>TIME.has(p.t));
 const LED_MAX=.04, SHORT_A=20, RMIN=1e-6;
 
 const ELEMENTS={
   bat:p=>[{k:'V',a:0,b:1,E:p.V,r:Math.max(p.r||0,RMIN)}],
+  ac:(p,t)=>[{k:'V',a:0,b:1,E:p.V*(p.wave==='patrat'?((t*p.f)%1<.5?1:-1):Math.sin(2*Math.PI*((t*p.f)%1))),r:RMIN}],
   res:p=>[{k:'R',a:0,b:1,R:Math.max(p.R,RMIN)}],
   bulb:p=>[{k:'R',a:0,b:1,R:Math.max(p.R,RMIN)}],
   led:p=>[{k:'D',a:0,b:1,Vf:LED[p.col].Vf}],
@@ -163,7 +177,7 @@ const ELEMENTS={
 };
 // Piese care, electric, sunt un fir: pinii uniți direct.
 const shortsOf=p=>p.broken?[]:p.t==='am'||p.t==='fuse'?[[0,1]]:p.t==='sw'&&p.p.on?[[0,1]]:p.t==='spdt'?[[0,p.p.pos?2:1]]:[];
-const elementsOf=p=>p.broken||!ELEMENTS[p.t]?[]:ELEMENTS[p.t](p.p).map(e=>({...e,id:p.id,name:p.id+(e.sub||'')}));
+const elementsOf=(p,t=0)=>p.broken||!ELEMENTS[p.t]?[]:ELEMENTS[p.t](p.p,t).map(e=>({...e,id:p.id,name:p.id+(e.sub||'')}));
 
 const clone=o=>JSON.parse(JSON.stringify(o));
 const key=(id,i)=>id+'.'+i;
@@ -172,7 +186,7 @@ const pinPos=(p,i)=>{const[x,y]=rotate(DEF[p.t].pins[i],p.rot);return[p.x+x,p.y+
 class UF{constructor(){this.m=new Map()}find(a){if(!this.m.has(a))this.m.set(a,a);let r=a;while(this.m.get(r)!==r)r=this.m.get(r);while(this.m.get(a)!==r){const n=this.m.get(a);this.m.set(a,r);a=n}return r}join(a,b){this.m.set(this.find(a),this.find(b))}}
 
 /* Topologia: noduri electrice (pini uniți prin fire) și elementele dintre ele. */
-function topo(c){
+function topo(c,t=0){
   const uf=new UF(),links=[];
   for(const p of c.parts)DEF[p.t].pins.forEach((_,i)=>uf.find(key(p.id,i)));
   const link=(a,b,o)=>{uf.join(a,b);links.push({a,b,...o})};
@@ -181,7 +195,7 @@ function topo(c){
   const g=c.parts.filter(p=>p.t==='gnd');
   for(let i=1;i<g.length;i++)link(key(g[0].id,0),key(g[i].id,0),{});
   const net=(id,i)=>uf.find(key(id,i));
-  const els=c.parts.flatMap(elementsOf).map(e=>({...e,pa:key(e.id,e.a),pb:key(e.id,e.b),na:net(e.id,e.a),nb:net(e.id,e.b)}));
+  const els=c.parts.flatMap(p=>elementsOf(p,t)).map(e=>({...e,pa:key(e.id,e.a),pb:key(e.id,e.b),na:net(e.id,e.a),nb:net(e.id,e.b)}));
   return{uf,links,net,els};
 }
 function gauss(A,b){
@@ -197,9 +211,12 @@ function gauss(A,b){
   return x;
 }
 /* Analiză nodală modificată + Newton pentru elementele neliniare.
-   dt>0 face un pas în timp (Euler implicit) pornind de la `state`. */
-function solve(c,{dt=0,state={}}={}){
-  const T=topo(c),{els,net}=T,isl=new UF();
+   dt>0 face un pas în timp pornind de la `state` ({id:{v,i}}), cu metoda θ:
+   θ=1 e Euler implicit (bun imediat după o comutare), θ≈0,5 e trapezoidală
+   (nu „frânează” artificial oscilațiile LC). */
+function solve(c,{dt=0,state={},t=0,theta=.55}={}){
+  const kt=(1-theta)/theta,old=id=>state[id]||{v:0,i:0};
+  const T=topo(c,t),{els,net}=T,isl=new UF();
   for(const e of els)if(!(e.k==='C'&&!dt))isl.join(e.na,e.nb);
   const ref=new Map(),live=new Set();
   for(const p of c.parts)if(p.t==='gnd')ref.set(isl.find(net(p.id,0)),net(p.id,0));
@@ -218,8 +235,8 @@ function solve(c,{dt=0,state={}}={}){
       const i=ix.get(e.na),j=ix.get(e.nb);
       if(e.k==='R')G(i,j,1/e.R);
       else if(e.k==='V'){add(i,e.br,1);add(j,e.br,-1);add(e.br,j,1);add(e.br,i,-1);add(e.br,e.br,e.r);b[e.br]+=e.E}
-      else if(e.k==='L'){const z=dt?e.L/dt:RMIN;add(i,e.br,1);add(j,e.br,-1);add(e.br,i,1);add(e.br,j,-1);add(e.br,e.br,-z);b[e.br]-=dt?z*(state[e.id]||0):0}
-      else if(e.k==='C'){const g=e.C/dt;G(i,j,g);J(i,j,-g*(state[e.id]||0))}
+      else if(e.k==='L'){const z=dt?e.L/(theta*dt):RMIN;add(i,e.br,1);add(j,e.br,-1);add(e.br,i,1);add(e.br,j,-1);add(e.br,e.br,-z);b[e.br]-=dt?z*old(e.id).i+kt*old(e.id).v:0}
+      else if(e.k==='C'){const g=e.C/(theta*dt);G(i,j,g);J(i,j,-g*old(e.id).v-kt*old(e.id).i)}
       else if(e.k==='D'){
         e.Is=.02/Math.exp((e.Vf-.02*rs)/nVt);
         const ex=Math.exp(Math.min(e.vd/nVt,300)),g=e.Is*ex/nVt+1e-12,I=e.Is*(ex-1)+1e-12*e.vd;
@@ -242,11 +259,10 @@ function solve(c,{dt=0,state={}}={}){
     const u=(V(e.na)??0)-(V(e.nb)??0);e.U=u;e.I=0;
     if(act.includes(e)){
       const i=ix.get(e.nb);
-      e.I=e.k==='R'?u/e.R:e.k==='D'?(x[e.mid]-(i<0?0:x[i]))/rs:e.k==='C'?(u-(state[e.id]||0))*e.C/dt:x[e.br];
+      e.I=e.k==='R'?u/e.R:e.k==='D'?(x[e.mid]-(i<0?0:x[i]))/rs:e.k==='C'?(u-old(e.id).v)*e.C/(theta*dt)-kt*old(e.id).i:x[e.br];
       if(Math.abs(e.I)<1e-10)e.I=0;
     }
-    if(e.k==='C')next[e.id]=dt?u:state[e.id]||0;
-    if(e.k==='L')next[e.id]=e.I;
+    if(e.k==='C'||e.k==='L')next[e.id]=dt?{v:u,i:e.I}:old(e.id);
     inj[e.pa]=(inj[e.pa]||0)+e.I;inj[e.pb]=(inj[e.pb]||0)-e.I;
   }
   /* Firele sunt ideale, deci MNA nu le vede: curentul din fiecare se află
@@ -274,10 +290,10 @@ function solve(c,{dt=0,state={}}={}){
   return{I,U,P,ei,wireI,els,net,V:(id,i)=>V(net(id,i)),state:next,converged};
 }
 /* Rezolvă și arde ce e suprasolicitat, pe rând, începând cu piesa cea mai depășită. */
-function settle(c){
+function settle(c,opt){
   const burned=[];
   for(;;){
-    const s=solve(c);let w=null,m=1;
+    const s=solve(c,opt);let w=null,m=1;
     for(const p of c.parts){if(p.broken)continue;const lim=p.t==='led'?LED_MAX:p.t==='fuse'?p.p.Imax:0;if(!lim)continue;
       const r=(p.t==='led'?s.I[p.id]:Math.abs(s.I[p.id]))/lim*(p.t==='fuse'?1e3:1);const over=(p.t==='fuse'?r/1e3:r)>1+1e-6;if(over&&r>m){m=r;w=p}}
     if(!w)return{s,burned};
@@ -288,31 +304,32 @@ function settle(c){
 /* ── formatare ── */
 function fmt(v,unit=''){
   if(v===null||v===undefined||Number.isNaN(v))return'—';
-  const a=Math.abs(v);if(a<(unit==='V'?1e-4:1e-8))return'0 '+unit;
-  let[f,pre]=a>=1e6?[1e6,'M']:a>=1e3?[1e3,'k']:a>=1||unit==='Ω'||unit==='%'?[1,'']:a>=1e-3?[1e-3,'m']:[1e-6,'µ'];
+  const a=Math.abs(v);if(a<(unit==='V'?1e-4:unit==='F'?1e-13:1e-8))return'0 '+unit;
+  let[f,pre]=a>=1e6?[1e6,'M']:a>=1e3?[1e3,'k']:a>=1||unit==='Ω'||unit==='%'?[1,'']:a>=1e-3?[1e-3,'m']:a>=1e-6||unit==='A'||unit==='V'?[1e-6,'µ']:[1e-9,'n'];
   let n=Number((v/f).toPrecision(3));
-  if(Math.abs(n)>=1000&&pre){const up={'µ':'m',m:'',k:'M'}[pre];if(up!==undefined){n/=1000;pre=up}}
+  if(Math.abs(n)>=1000&&pre){const up={n:'µ','µ':'m',m:'',k:'M'}[pre];if(up!==undefined){n/=1000;pre=up}}
   return String(n).replace('.',',').replace('-','−')+' '+pre+unit;
 }
 function parse(t){
-  const m=String(t).trim().replace(',','.').match(/^(-?\d*\.?\d+)\s*([pnuµmkKM]?)\s*(?:V|A|W|Ω|ohmi?|%)?$/i);if(!m)return null;
+  const m=String(t).trim().replace(',','.').match(/^(-?\d*\.?\d+)\s*([pnuµmkKM]?)\s*(?:V|A|W|Ω|ohmi?|%|F|Hz|H|s)?$/i);if(!m)return null;
   return Number(m[1])*({p:1e-12,n:1e-9,u:1e-6,'µ':1e-6,m:1e-3,k:1e3,K:1e3,M:1e6}[m[2]]||1);
 }
 
 /* ── „De ce nu merge?” ── */
 const b=x=>`<b>${x}</b>`;
-function closedLoop(c,bat){
-  const T=topo(c),uf=new UF();for(const e of T.els)if(e.id!==bat&&e.k!=='C')uf.join(e.na,e.nb);
+function closedLoop(c,bat,dc){
+  const T=topo(c),uf=new UF();for(const e of T.els)if(e.id!==bat&&!(dc&&e.k==='C'))uf.join(e.na,e.nb);
   return uf.find(T.net(bat,0))===uf.find(T.net(bat,1));
 }
 function diagnose(c,s){
-  const out=[],add=(sev,t,...ids)=>out.push({sev,t,ids}),of=t=>c.parts.filter(p=>p.t===t),bats=of('bat');
+  const out=[],add=(sev,t,...ids)=>out.push({sev,t,ids}),of=t=>c.parts.filter(p=>p.t===t),bats=[...of('bat'),...of('ac')],live=isTime(c);
   if(!c.parts.length)return[{sev:'info',t:'Masa de lucru e goală. Trage o piesă din bara de sus.',ids:[]}];
   const without=id=>({parts:c.parts.filter(p=>p.id!==id),wires:c.wires.filter(w=>w.a[0]!==id&&w.b[0]!==id)});
   for(const p of c.parts)if(p.broken)add('err',p.t==='fuse'?`Siguranța ${b(p.id)} s-a ars: curentul a depășit ${fmt(p.p.Imax,'A')}. Găsește cauza, apoi înlocuiește-o.`:`${b(p.id)} s-a ars: prin el a trecut mai mult de ${fmt(LED_MAX,'A')}. Un LED are nevoie de o rezistență în serie.`,p.id);
   const guilty=test=>of('am').find(a=>test(without(a.id)));
   let short=false;
   for(const q of bats)if(Math.abs(s.I[q.id])>SHORT_A){
+    if(live&&Math.abs(solve(c,{t:q.t==='ac'?.25/q.p.f:0}).I[q.id])<=SHORT_A){add('warn',`Vârf de curent: un condensator descărcat se comportă, o clipă, ca un scurtcircuit. O rezistență în serie îl limitează.`,q.id,...of('cap').map(p=>p.id));short=true;continue}
     short=true;
     const a=guilty(x=>Math.abs(solve(x).I[q.id])<=SHORT_A);
     if(a)add('err',`Scurtcircuit prin ampermetrul ${b(a.id)}: el se comportă ca un fir. Leagă-l în ${b('serie')}, nu direct pe baterie sau în paralel.`,a.id,q.id);
@@ -323,7 +340,7 @@ function diagnose(c,s){
     add('warn',a?`Ampermetrul ${b(a.id)} e în paralel cu ${b(p.id)}, așa că tot curentul trece prin ampermetru. Leagă-l în serie.`:`${b(p.id)} e scurtcircuitat: capetele lui sunt unite printr-un fir, deci curentul îl ocolește.`,p.id,...(a?[a.id]:[]));
   }
   if(!bats.length)add('info','Nu există o sursă. Fără baterie nu are cine să împingă curentul.');
-  for(const q of bats)if(Math.abs(s.I[q.id])<1e-7&&!short){
+  for(const q of bats)if(!short&&(live?!closedLoop(c,q.id):Math.abs(s.I[q.id])<1e-7)){
     if(q.p.V===0){add('warn',`${b(q.id)} are 0 V, deci nu împinge curent.`,q.id);continue}
     if(closedLoop(c,q.id)){
       const rev=of('led').filter(d=>!d.broken&&s.U[d.id]<-.05);
@@ -332,6 +349,11 @@ function diagnose(c,s){
       else if(dim.length)add('warn',`Tensiunea pe ${b(dim[0].id)} e sub pragul lui de aprindere (circa ${fmt(LED[dim[0].p.col].Vf,'V')}).`,dim[0].id);
       else if(bats.length>1)add('warn','Bateriile sunt legate una împotriva celeilalte și se anulează.',...bats.map(x=>x.id));
       continue;
+    }
+    const keep=live&&[...of('cap').filter(p=>Math.abs(s.U[p.id]||0)>.1),...of('ind').filter(p=>Math.abs(s.I[p.id])>1e-3)];
+    if(keep&&keep.length){
+      const k=keep[0],on=Math.abs(s.I[k.id])>1e-5;
+      add('info',k.t==='ind'?`${b(q.id)} e deconectată, dar ${b(k.id)} împinge curentul mai departe cu energia din câmpul ei magnetic.`:on?`${b(q.id)} e deconectată. Acum ${b(k.id)} alimentează circuitul și se descarcă.`:`${b(q.id)} e deconectată, iar ${b(k.id)} își păstrează sarcina: nu are pe unde să se descarce.`,k.id);continue;
     }
     const open={sw:p=>p.p.on=true,spdt:p=>p.p.pos=p.p.pos?0:1,fuse:p=>p.broken=false,led:p=>p.broken=false,vm:p=>{p.t='res';p.p={R:1}}};
     const cand=c.parts.filter(p=>p.t==='sw'?!p.p.on:p.t==='spdt'||p.t==='vm'?true:p.broken);
@@ -348,9 +370,14 @@ function diagnose(c,s){
       add('warn','Circuitul nu e închis: curentul are nevoie de un drum complet de la + înapoi la −.'+(f?` De exemplu, ${nm} nu e legat.`:''),...loose.map(l=>l[0].id));
     }
   }
+  if(live&&!short)for(const q of of('bat'))if(closedLoop(c,q.id)&&!closedLoop(c,q.id,true)){
+    const full=Math.abs(s.I[q.id])<1e-5,k=of('cap').reduce((m,p)=>Math.abs(s.U[p.id]||0)>=Math.abs(s.U[m.id]||0)?p:m);
+    add(full?'info':'ok',full?`${b(k.id)} e încărcat, așa că blochează curentul continuu. Nu mai e nimic de împins.`:`${b(k.id)} se încarcă sau se descarcă: curentul scade pe măsură ce tensiunea lui se apropie de cea finală.`,k.id);
+  }
   for(const p of of('vm'))if(s.net(p.id,0)===s.net(p.id,1)&&c.wires.some(w=>w.a[0]===p.id))add('info',`${b(p.id)} are ambele capete în același nod, deci arată 0 V.`,p.id);
-  for(const p of of('led'))if(!p.broken&&s.I[p.id]>.025)add('warn',`Prin ${b(p.id)} trec ${fmt(s.I[p.id],'A')}, peste cei 20 mA recomandați. Mărește rezistența din serie.`,p.id);
-  for(const p of of('led'))if(!p.broken&&s.I[p.id]>1e-7&&s.I[p.id]<1e-3)add('info',`Prin ${b(p.id)} trec doar ${fmt(s.I[p.id],'A')}, deci abia luminează. Are nevoie de câțiva mA.`,p.id);
+  if(!live)for(const p of of('led'))if(!p.broken&&s.I[p.id]>.025)add('warn',`Prin ${b(p.id)} trec ${fmt(s.I[p.id],'A')}, peste cei 20 mA recomandați. Mărește rezistența din serie.`,p.id);
+  if(!live)for(const p of of('led'))if(!p.broken&&s.I[p.id]>1e-7&&s.I[p.id]<1e-3)add('info',`Prin ${b(p.id)} trec doar ${fmt(s.I[p.id],'A')}, deci abia luminează. Are nevoie de câțiva mA.`,p.id);
+  if(!out.length&&of('ac').length)add('ok','Circuit închis: generatorul împinge curentul când într-un sens, când în celălalt.');
   if(!out.length)add('ok','Circuit închis: curentul pleacă din borna + și se întoarce la borna −.');
   const rank={err:0,warn:1,info:2,ok:3};
   return out.sort((x,y)=>rank[x.sev]-rank[y.sev]);
@@ -413,15 +440,64 @@ function analysis(c,s,id){
   const k=kvl(c,s,id);if(k)st.push(`Legea tensiunilor (Kirchhoff), pe un drum de la + la −: ${b(k)}`);
   return st;
 }
+/* ── timp: constante, reactanțe, pas de simulare ── */
+// Rezistența „văzută” de piesa id, cu sursele oprite (Thévenin).
+function seenR(c,id){
+  const x=clone(c);
+  for(const p of x.parts){if(p.id===id){p.t='bat';p.p={V:1,r:0}}else if(p.t==='bat'||p.t==='ac'){p.t='bat';p.p={V:0,r:p.p.r||0}}else if(p.t==='led'){p.t='res';p.p={R:5}}}
+  const I=Math.abs(solve(x).I[id]);return I>1e-10?1/I:Infinity;
+}
+function timeInfo(c){
+  const T=topo(c),C=c.parts.filter(p=>p.t==='cap'),L=c.parts.filter(p=>p.t==='ind'),G=c.parts.filter(p=>p.t==='ac'),tau={};
+  const pair=p=>[T.net(p.id,0),T.net(p.id,1)].sort().join('|');
+  for(const p of C){const R=seenR(c,p.id),Ct=C.filter(q=>pair(q)===pair(p)).reduce((t,q)=>t+q.p.C,0);tau[p.id]={R,C:Ct,tau:R*Ct}}
+  for(const p of L){const R=seenR(c,p.id);tau[p.id]={R,L:p.p.L,tau:p.p.L/R}}
+  const fin=Object.values(tau).map(x=>x.tau).filter(t=>Number.isFinite(t)&&t>1e-9&&t<1e4);
+  const lc=C.length&&L.length?2*Math.PI*Math.sqrt(Math.min(...C.map(p=>p.p.C))*Math.min(...L.map(p=>p.p.L))):0;
+  const Tg=G.map(p=>1/p.p.f),known=G.length||fin.length||lc;
+  const span=G.length?Math.max(...Tg)/2:Math.max(...fin,lc/2)||1;
+  return{tau,lc,known:!!known,span:known?span:1,h:Math.min(...Tg,...(lc?[lc]:[]),...(G.length?[]:[known?span:1]))/200,f:G[0]?.p.f};
+}
+const oneLoop=s=>{const d=new Map(),E=s.els.filter(e=>e.na!==e.nb);for(const e of E)for(const n of[e.na,e.nb])d.set(n,(d.get(n)||0)+1);return E.length>1&&[...d.values()].every(x=>x===2)};
+function analysisT(c,s,info=timeInfo(c),id){
+  const st=[],of=t=>c.parts.filter(p=>p.t===t),G=of('ac')[0];
+  if(G){
+    const w=2*Math.PI*G.p.f,sin=G.p.wave==='sin';
+    st.push(`Perioada: T = 1 / f = 1 / ${fmt(G.p.f,'Hz')} = ${b(fmt(1/G.p.f,'s'))}`);
+    st.push(sin?`Valoarea eficace: U<sub>ef</sub> = U<sub>max</sub> / √2 = ${fmt(G.p.V,'V')} / 1,41 = ${b(fmt(G.p.V/Math.SQRT2,'V'))}. Încălzește un bec la fel ca o baterie cu această tensiune.`:`La undă pătrată, valoarea eficace e chiar amplitudinea: ${b(fmt(G.p.V,'V'))}.`);
+    for(const p of of('cap'))st.push(`Reactanța lui ${b(p.id)}: X<sub>C</sub> = 1 / (2π · f · C) = ${b(fmt(1/(w*p.p.C),'Ω'))}. Scade când crește frecvența.`);
+    for(const p of of('ind'))st.push(`Reactanța lui ${b(p.id)}: X<sub>L</sub> = 2π · f · L = ${b(fmt(w*p.p.L,'Ω'))}. Crește odată cu frecvența.`);
+    if(sin&&oneLoop(s)&&!of('led').length&&!of('bat').length){
+      const R=s.els.filter(e=>e.k==='R').reduce((t,e)=>t+e.R,0),X=s.els.reduce((t,e)=>t+(e.k==='L'?w*e.L:e.k==='C'?-1/(w*e.C):0),0),Z=Math.hypot(R,X);
+      if(X&&Z>1e-3){st.push(`Impedanța buclei: Z = √(R² + X²) = √(${fmt(R,'Ω')}² + ${fmt(Math.abs(X),'Ω')}²) = ${b(fmt(Z,'Ω'))}`);st.push(`Curentul maxim: I<sub>max</sub> = U<sub>max</sub> / Z = ${b(fmt(G.p.V/Z,'A'))}`)}
+    }
+  }else for(const[k,x]of Object.entries(info.tau)){
+    if(id&&info.tau[id]&&k!==id)continue;
+    if(!Number.isFinite(x.tau)||x.tau>1e4){st.push(x.C?`${b(k)} nu are pe unde să se descarce, deci își păstrează tensiunea.`:`În bucla lui ${b(k)} nu e nicio rezistență, deci curentul nu se stabilizează.`);continue}
+    if(x.R<1e-3){st.push(`${b(k)} nu are rezistență în serie, deci se încarcă aproape instantaneu.`);continue}
+    if(x.C===undefined&&x.R>1e9){st.push(`Drumul lui ${b(k)} e întrerupt.`);continue}
+    st.push(`Rezistența văzută de ${b(k)}: R = ${fmt(x.R,'Ω')}`);
+    st.push(x.C?`Constanta de timp: τ = R · C = ${fmt(x.R,'Ω')} · ${fmt(x.C,'F')} = ${b(fmt(x.tau,'s'))}`:`Constanta de timp: τ = L / R = ${fmt(x.L,'H')} / ${fmt(x.R,'Ω')} = ${b(fmt(x.tau,'s'))}`);
+    st.push(`După 1τ a parcurs 63% din drum, după 3τ 95%, iar după 5τ (${fmt(5*x.tau,'s')}) e practic gata.`);
+  }
+  const k=kvl(c,s,id);if(k)st.push(`Chiar acum, pe un drum de la + la −: ${b(k)}`);
+  return st;
+}
 /* Explicația pe straturi: simplu → formulă → pas cu pas. */
-function explain(c,s,id){
+function explain(c,s,id,info){
   const p=c.parts.find(q=>q.id===id);if(!p)return null;
   const I=Math.abs(s.I[id]),U=s.U[id]===null?null:Math.abs(s.U[id]),P=Math.abs(s.P[id]),fI=fmt(I,'A'),fU=fmt(U,'V'),on=I>1e-8;
-  let simple='',formula=[],steps=on?analysis(c,s,id):[];
+  let simple='',formula=[],live=isTime(c),steps=live?analysisT(c,s,info,id):on?analysis(c,s,id):[];
   const ohm=`I = U / R = ${fU} / ${fmt(p.p.R,'Ω')} = ${b(fI)}`,pw=`P = U · I = ${fU} · ${fI} = ${b(fmt(P,'W'))}`;
   switch(p.t){
     case'bat':simple=on?`Bateria ridică sarcinile „mai sus” electric, ca o pompă de apă. Ține ${fU} între borne și livrează acum ${fI}.`:`Bateria e gata să împingă cu ${fmt(p.p.V,'V')}, dar curentul nu are un drum închis.`;
       formula=p.p.r?[`U = E − I · r = ${fmt(p.p.V,'V')} − ${fI} · ${fmt(p.p.r,'Ω')} = ${b(fU)}`,pw]:[pw];break;
+    case'ac':simple=`Generatorul schimbă sensul tensiunii de ${fmt(2*p.p.f,'').trim()} ori pe secundă. Chiar acum are ${fmt(s.U[id]===null?null:-s.U[id],'V')} și împinge ${fI}.`;
+      formula=[p.p.wave==='sin'?`u(t) = U<sub>max</sub> · sin(2π · f · t), cu U<sub>max</sub> = ${fmt(p.p.V,'V')} și f = ${fmt(p.p.f,'Hz')}`:`Undă pătrată: jumătate de perioadă +${fmt(p.p.V,'V')}, jumătate −${fmt(p.p.V,'V')}`,`T = 1 / f = ${b(fmt(1/p.p.f,'s'))}`];break;
+    case'cap':{const d=(s.U[id]||0)*s.I[id];simple=`Condensatorul e un rezervor de sarcină. Are acum ${fU}${!on||Math.abs(d)<1e-9?' și nu trece curent prin el.':d>0?` și se încarcă cu ${fI}.`:` și se descarcă cu ${fI}.`} Tensiunea lui nu poate sări brusc.`;
+      formula=[`Q = C · U = ${fmt(p.p.C,'F')} · ${fU}`,`i = C · ΔU / Δt: trece curent doar cât timp tensiunea se schimbă`,`Energie: E = ½ · C · U² = ${b(fmt(p.p.C*(U||0)**2/2,'J'))}`];break}
+    case'ind':simple=`Bobina dă inerție curentului, ca o roată grea. Acum trec ${fI} prin ea${U>1e-3?`, iar ea se opune schimbării cu ${fU}.`:'. Curentul e stabil, deci se comportă ca un fir.'}`;
+      formula=[`u = L · Δi / Δt: are tensiune doar cât timp curentul se schimbă`,`Energie în câmpul magnetic: E = ½ · L · I² = ${b(fmt(p.p.L*I*I/2,'J'))}`];break;
     case'res':simple=on?`Rezistența îngustează drumul curentului. Prin ea trec ${fI}, iar pe ea „se consumă” ${fU}.`:'Rezistența limitează curentul. Acum nu trece curent prin ea.';
       formula=[ohm,pw];if(P>.25)formula.push(`În realitate: o rezistență obișnuită suportă 0,25 W. Aici ai nevoie de una de cel puțin ${fmt(P*2,'W')}, ca să nu se încingă.`);break;
     case'bulb':{const r=P/p.p.P;simple=!on?'Becul luminează când prin filament trece curent. Acum nu trece.':`Curentul încinge filamentul. Becul luminează ${r>1.3?'mai tare decât e făcut să suporte':r>.6?'puternic':r>.15?'mediu':'slab'}, la ${fmt(Math.round(r*100),'%')} din puterea nominală.`;
@@ -441,7 +517,7 @@ function explain(c,s,id){
       const i=f.filter(x=>x>0),o=f.filter(x=>x<0),j=a=>a.map(x=>fmt(Math.abs(x),'A')).join(' + ')||'0';
       simple='Nod: aici curentul se împarte sau se adună. Nu se pierde nimic pe drum.';formula=[`Intră ${j(i)} = iese ${j(o)} (legea curenților, Kirchhoff)`];break}
   }
-  return{title:`${DEF[p.t].n}${p.t==='node'?'':' '+id}`,simple,formula:on||!['res','bulb','bat'].includes(p.t)?formula:[],steps};
+  return{title:`${DEF[p.t].n}${p.t==='node'?'':' '+id}`,simple,formula:on||live||!['res','bulb','bat'].includes(p.t)?formula:[],steps};
 }
 
 /* ── trasarea automată a firelor: A* pe grilă, cu penalizare la colțuri și suprapuneri ── */
@@ -558,15 +634,17 @@ function applyPlan(c,plan){
     c.wires=c.wires.filter(x=>x!==w);connect(c,w.a,[q.id,q.pins[0]]);connect(c,[q.id,q.pins.at(-1)],w.b);
   }
 }
-/* Notație scurtă: "E1 bat 0 0 3 V=9; L1 bulb 8 0 1 | E1.1-L1.0 L1.1-E1.0" */
+/* Notație scurtă: "E1 bat 0 0 3 V=9; L1 bulb 8 0 1 | E1.1-L1.0 L1.1-E1.0"
+   A treia parte, opțională, sunt canalele osciloscopului: "| C1.U R1.I" */
 function read(txt){
-  const[ps,ws='']=txt.split('|'),c={parts:[],wires:[]};
+  const[ps,ws='',sc='']=txt.split('|'),c={parts:[],wires:[]};
   for(const l of ps.split(';').map(x=>x.trim()).filter(Boolean)){
     const[id,t,x,y,rot=0,...kv]=l.split(/\s+/),p={...DEF[t].p};
     for(const q of kv){const[k,v]=q.split('=');p[k]=v==='true'?true:v==='false'?false:isNaN(v)?v:Number(v)}
     c.parts.push({id,t,x:+x,y:+y,rot:+rot,p});
   }
   for(const w of ws.trim().split(/\s+/).filter(Boolean)){const[a,q]=w.split('-').map(e=>{const[i,n]=e.split('.');return[i,+n]});if(!connect(c,a,q))throw Error('fir greșit: '+w)}
+  if(sc.trim())c.scope=sc.trim().split(/\s+/).map(x=>x.split('.'));
   return c;
 }
 /* Verifică un circuit venit din afară (fișier importat, salvare veche). */
@@ -575,37 +653,58 @@ function sanitize(o){
   const c={parts:[],wires:[]},ok=/^[A-Za-z]{1,4}\d{1,5}$/;
   for(const q of o.parts){
     if(!q||!Object.hasOwn(DEF,q.t)||!ok.test(q.id)||c.parts.some(p=>p.id===q.id)||!Number.isFinite(q.x)||!Number.isFinite(q.y)||Math.abs(q.x)>1000||Math.abs(q.y)>1000)return null;
-    const p={};for(const[k,d]of Object.entries(DEF[q.t].p)){const v=q.p?.[k];p[k]=typeof v!==typeof d||(typeof v==='number'&&(!Number.isFinite(v)||v<0))||(k==='col'&&!Object.hasOwn(LED,v))?d:v}
+    const p={};for(const[k,d]of Object.entries(DEF[q.t].p)){const v=q.p?.[k];p[k]=typeof v!==typeof d||(typeof v==='number'&&(!Number.isFinite(v)||v<0))||(k==='col'&&!Object.hasOwn(LED,v))||(k==='wave'&&v!=='patrat')||(['f','C','L'].includes(k)&&!v)?d:v}
     if('k'in p)p.k=Math.min(100,p.k);
     c.parts.push({id:q.id,t:q.t,x:Math.round(q.x),y:Math.round(q.y),rot:((q.rot|0)%4+4)%4,p,...(q.broken===true?{broken:true}:{})});
   }
   const good=e=>Array.isArray(e)&&c.parts.some(p=>p.id===e[0]&&DEF[p.t].pins[e[1]]);
   for(const w of o.wires){if(!w||!good(w.a)||!good(w.b))return null;connect(c,w.a,w.b)}
+  if(Array.isArray(o.scope))c.scope=o.scope.filter(e=>Array.isArray(e)&&c.parts.some(p=>p.id===e[0])&&(e[1]==='U'||e[1]==='I')).slice(0,4).map(e=>[e[0],e[1]]);
   return c;
 }
 /* Interfața prin care lecțiile verifică un circuit. */
-function probe(c,env={}){
-  const x=clone(c),{s}=settle(x);
+function facade(x,s,env){
   const q={c:x,s,...env,all:t=>x.parts.filter(p=>p.t===t),I:p=>p?Math.abs(s.I[p.id]):0,U:p=>p&&s.U[p.id]!==null?Math.abs(s.U[p.id]):0,P:p=>p?Math.abs(s.P[p.id]):0,
     near:(a,t,tol=.03)=>Math.abs(a-t)<=Math.abs(t)*tol+1e-9,
     get req(){const e=q.all('bat')[0];return e&&q.I(e)>1e-9&&q.I(e)<SHORT_A?q.U(e)/q.I(e):Infinity},
-    get ok(){return q.all('bat').length>0&&q.all('bat').every(e=>q.I(e)<SHORT_A)&&!x.parts.some(p=>p.broken)},
-    sim(f){const y=clone(c);f(y);return probe(y,env)}};
+    get ok(){return q.all('bat').length>0&&q.all('bat').every(e=>q.I(e)<SHORT_A)&&!x.parts.some(p=>p.broken)}};
   return q;
 }
-return{DEF,LED,LED_MAX,SHORT_A,clone,key,rotate,pinPos,topo,solve,settle,fmt,parse,diagnose,explain,analysis,reduce,makeRouter,routeAll,addPart,connect,tapWire,tidy,removeParts,dropPlan,applyPlan,read,sanitize,probe};
+function probe(c,env={}){
+  const x=clone(c),{s}=settle(x),q=facade(x,s,env);
+  q.sim=f=>{const y=clone(c);f(y);return probe(y,env)};
+  q.tau=p=>p?timeInfo(c).tau[p.id]?.tau??Infinity:Infinity;
+  // Rulează circuitul de la zero timp de T secunde; ev = [[moment, schimbare]].
+  q.tran=({T,n=400,ev=[],set,theta=.55})=>{
+    const y=clone(c),out=[],todo=[...ev];set?.(y);let st={},k=2,now=clone(y);const h=T/n;
+    for(let i=1;i<=n;i++){const t=i*h;while(todo.length&&todo[0][0]<t){todo.shift()[1](y);k=2;now=clone(y)}
+      const{s,burned}=settle(y,{dt:h,state:st,t,theta:k-->0?1:theta});if(burned.length)now=clone(y);st=s.state;out.push({t,s,c:now})}
+    return out;
+  };
+  // Amplitudinea și valoarea eficace pe ultima perioadă, după ce regimul s-a stabilizat.
+  q.wave=(p,{of='U',f=q.all('ac')[0]?.p.f,n=12}={})=>{
+    if(!p||!f)return{amp:0,rms:0,P:0};
+    const v=q.tran({T:n/f,n:n*60,theta:.51,set:y=>y.parts.forEach(z=>{if(z.t==='ac')z.p.f=f})}).slice(-60),a=v.map(o=>o.s[of][p.id]||0);
+    return{amp:(Math.max(...a)-Math.min(...a))/2,rms:Math.sqrt(a.reduce((t,x)=>t+x*x,0)/60),P:v.reduce((t,o)=>t+o.s.P[p.id],0)/60};
+  };
+  return q;
+}
+return{DEF,LED,LED_MAX,SHORT_A,clone,key,rotate,pinPos,topo,solve,settle,fmt,parse,diagnose,explain,analysis,reduce,makeRouter,routeAll,addPart,connect,tapWire,tidy,removeParts,dropPlan,applyPlan,read,sanitize,probe,facade,isTime,timeInfo,analysisT};
 })();
 </script>
 <script id="lessons">
 /* ═══ LECȚIILE ═══
    start/solution: notația din Engine.read. goals[].f primește un Engine.probe.
-   once:true = obiectiv de tip acțiune, rămâne bifat după prima reușită. */
+   once:true = obiectiv de tip acțiune, rămâne bifat după prima reușită.
+   live:true = verificat pe simularea care rulează acum; act = [[moment, acțiune]], pașii prin care testele îl îndeplinesc. */
 const MODULES=[
   {id:'baze',icon:'🔋',t:'Primii pași',lvl:1},
   {id:'ohm',icon:'📐',t:'Legea lui Ohm',lvl:1},
   {id:'sp',icon:'🔀',t:'Serie și paralel',lvl:2},
   {id:'kirchhoff',icon:'⚖️',t:'Kirchhoff și divizoare',lvl:3},
   {id:'pro',icon:'🏆',t:'Provocări',lvl:4},
+  {id:'timp',icon:'⏱️',t:'Condensatoare și bobine',lvl:2},
+  {id:'ca',icon:'🌊',t:'Curent alternativ',lvl:3},
 ];
 const LEVELS={1:'Începător',2:'Intermediar',3:'Avansat',4:'Provocare'};
 const on=(q,p,min=.05)=>q.I(p)>min;
@@ -794,21 +893,114 @@ const LESSONS=[
  goals:[{t:'Becul luminează la tensiunea maximă',f:q=>q.ok&&q.all('bulb').some(l=>on(q,l)&&q.near(q.U(l),9,.01))},{t:'LED-ul e aprins, cu un curent sănătos (5–25 mA)',f:q=>q.ok&&q.all('led').some(d=>q.s.I[d.id]>.005&&q.s.I[d.id]<.025)},{t:'Întrerupătorul le controlează pe amândouă',f:q=>q.all('sw').length>0&&(x=>x.all('bulb').concat(x.all('led')).every(p=>!on(x,p,1e-6)))(q.sim(setSw(false)))}],
  hints:['Primul defect e un scurtcircuit: un fir unește cele două capete ale becului.','Al doilea: catodul LED-ului nu are drum de întoarcere la borna −.','Al treilea: LED-ul e montat invers. Selectează-l și apasă „Inversează”.'],
  quiz:{q:'Voltmetrul pe un întrerupător închis arată 9 V. Ce concluzie tragi?',a:['Întrerupătorul e bun','Contactul e defect: e întrerupt înăuntru','Bateria e goală'],ok:1,w:'Un contact bun are 0 V pe el. Dacă toată tensiunea cade acolo, acolo e întreruperea.'}},
+/* ── 6. timp ── */
+{id:'rezervor',m:'timp',t:'Condensatorul: un rezervor',
+ th:`<p>Condensatorul are două plăci separate de un izolator. Curentul nu trece <i>prin</i> el, dar îngrămădește sarcini pe plăci, iar tensiunea lui crește. E ca un rezervor care se umple.</p><div class="formula">Q = C · U</div><p>Se umple repede la început, apoi tot mai încet, pentru că tensiunea lui se apropie de cea a bateriei. Deconectat, <b>păstrează sarcina</b>.</p>
+ <div class="tip">Jos ai <b>osciloscopul</b>: desenează cum se schimbă valorile în timp. <kbd>P</kbd> pune pauză, iar „De la zero” descarcă tot și repornește.</div>`,
+ start:'E1 bat 0 0 3 V=9; K1 sw 5 -4 0 on=false; R1 res 12 -4 0 R=1000; C1 cap 17 0 1 C=0.001 | E1.1-K1.0 K1.1-R1.0 R1.1-C1.0 C1.1-E1.0 | C1.U R1.I',
+ sol:'E1 bat 0 0 3 V=9; K1 sw 5 -4 0 on=true; R1 res 12 -4 0 R=1000; C1 cap 17 0 1 C=0.001 | E1.1-K1.0 K1.1-R1.0 R1.1-C1.0 C1.1-E1.0 | C1.U R1.I',
+ act:[[0,setSw(true)],[4,setSw(false)]],
+ goals:[{t:'Închide K1 și încarcă C1 la peste 8 V',live:true,f:q=>q.all('sw').some(k=>k.p.on)&&q.all('cap').some(p=>q.U(p)>8)},{t:'Deschide K1: condensatorul rămâne încărcat',live:true,f:q=>q.all('sw').some(k=>!k.p.on)&&q.all('cap').some(p=>q.U(p)>7.5)}],
+ hints:['Click pe K1, apoi urmărește curba tensiunii pe osciloscop.','După câteva secunde, când tensiunea trece de 8 V, dă din nou click pe K1.'],
+ quiz:{q:'Ce curent trece după ce condensatorul s-a încărcat complet?',a:['Curentul maxim','Zero','Jumătate din cel inițial'],ok:1,w:'Are aceeași tensiune ca bateria, deci nu mai există diferență care să împingă curentul.'}},
+{id:'tau',m:'timp',t:'Constanta de timp τ',
+ th:`<p>Cât durează încărcarea? Depinde de cât de mare e rezervorul (C) și de cât de îngustă e țeava (R):</p><div class="formula">τ = R · C</div><ul><li>după <b>1τ</b> ajunge la 63%</li><li>după <b>3τ</b>, la 95%</li><li>după <b>5τ</b> e practic plin</li></ul><p>Cu R în ohmi și C în farazi, τ iese în secunde.</p>`,
+ start:'E1 bat 0 0 3 V=9; R1 res 5 -4 0 R=1000; C1 cap 10 0 1 C=0.001 | E1.1-R1.0 R1.1-C1.0 C1.1-E1.0 | C1.U R1.I',
+ sol:'E1 bat 0 0 3 V=9; R1 res 5 -4 0 R=2000; C1 cap 10 0 1 C=0.001 | E1.1-R1.0 R1.1-C1.0 C1.1-E1.0 | C1.U R1.I',
+ goals:[{t:'C1 rămâne la 1 mF (1000 µF)',f:q=>q.all('cap').length===1&&q.near(q.all('cap')[0].p.C,1e-3,.001)},{t:'Schimbă R1 ca să obții τ = 2 s',f:q=>q.ok&&q.near(q.tau(q.all('cap')[0]),2,.02)}],
+ hints:['R = τ / C.','2 s / 0,001 F = 2000 Ω.'],
+ quiz:{q:'R = 10 kΩ, C = 100 µF. În cât timp se încarcă practic complet?',a:['1 s','5 s','0,1 s'],ok:1,w:'τ = 10 000 · 0,0001 = 1 s, iar încărcarea completă durează circa 5τ = 5 s.'}},
+{id:'blitz',m:'timp',t:'Blitzul: încarcă încet, descarcă repede',
+ th:`<p>Un blitz adună energie încet dintr-o baterie mică și o eliberează dintr-odată. Condensatorul poate da, pentru scurt timp, un curent mult mai mare decât cel cu care a fost încărcat.</p><p>Comutatorul K1 leagă C1 fie la <b>încărcare</b> (prin R1), fie la <b>bec</b>.</p>`,
+ start:'E1 bat 0 2 3 V=9; R1 res 5 -2 0 R=100; K1 spdt 12 -5 0 pos=0; C1 cap 8 3 1 C=0.01; L1 bulb 22 2 1 R=30 P=3 | E1.1-R1.0 C1.1-E1.0 C1.0-K1.0 L1.1-C1.1 | C1.U L1.I',
+ sol:'E1 bat 0 2 3 V=9; R1 res 5 -2 0 R=100; K1 spdt 12 -5 0 pos=0; C1 cap 8 3 1 C=0.01; L1 bulb 22 2 1 R=30 P=3 | E1.1-R1.0 C1.1-E1.0 C1.0-K1.0 L1.1-C1.1 K1.1-R1.1 K1.2-L1.0 | C1.U L1.I',
+ act:[[6,c=>{c.parts.find(p=>p.id==='K1').p.pos=1}]],
+ goals:[{t:'Încarcă C1 la peste 8 V, cu becul stins',live:true,f:q=>q.all('cap').some(p=>q.U(p)>8)&&q.all('bulb').every(l=>q.I(l)<.001)},{t:'Comută pe bec: fulgeră cu peste 200 mA, fără ajutorul bateriei',live:true,f:q=>q.all('bulb').some(l=>q.I(l)>.2)&&q.all('bat').every(e=>q.I(e)<.001)}],
+ hints:['Poziția 1 a lui K1 merge la capătul liber al lui R1. Poziția 2 merge la bec.','Așteaptă până când C1 trece de 8 V, apoi dă click pe K1.'],
+ quiz:{q:'De ce se descarcă prin bec mai repede decât se încarcă?',a:['Becul atrage curentul','Rezistența becului e mai mică, deci τ e mai mic','Bateria îl ajută'],ok:1,w:'τ = R · C: 100 Ω la încărcare, doar 30 Ω la descărcare.'}},
+{id:'stingere',m:'timp',t:'Lumina care se stinge încet',
+ th:`<p>Un condensator pus <b>în paralel</b> cu un consumator îl alimentează câteva clipe după ce oprești sursa. Același truc netezește tensiunea în aproape orice alimentator.</p><p>Aici R2 limitează curentul de încărcare, iar LED-ul trebuie să mai lumineze după ce deschizi K1.</p>`,
+ start:'E1 bat 0 0 3 V=9; K1 sw 5 -4 0 on=true; R2 res 11 -4 0 R=10; R1 res 22 -4 1 R=470; D1 led 22 2 1 | E1.1-K1.0 K1.1-R2.0 R2.1-R1.0 R1.1-D1.0 D1.1-E1.0',
+ sol:'E1 bat 0 0 3 V=9; K1 sw 5 -4 0 on=true; R2 res 11 -4 0 R=10; R1 res 22 -4 1 R=470; D1 led 22 2 1; C1 cap 16 0 1 C=0.0022 | E1.1-K1.0 K1.1-R2.0 R2.1-R1.0 R1.1-D1.0 D1.1-E1.0 C1.0-R1.0 C1.1-D1.1 | C1.U D1.I',
+ goals:[{t:'Cu K1 închis, LED-ul luminează normal (R1 = 470 Ω)',f:q=>q.all('sw').length>0&&q.all('res').some(r=>r.id==='R1'&&q.near(r.p.R,470,.001))&&(x=>x.ok&&x.all('led').some(d=>x.s.I[d.id]>.01))(q.sim(setSw(true)))},
+  {t:'La 1 s după ce deschizi K1, prin LED trec încă peste 3 mA',f:q=>{const d=q.all('led')[0];if(!d||!q.all('sw').length||!q.all('cap').length)return false;const r=q.tran({T:4,n:240,ev:[[0,setSw(true)],[3,setSw(false)]]}).at(-1);return!r.c.parts.some(p=>p.broken)&&r.s.I[d.id]>.003}}],
+ hints:['Leagă un condensator între capătul din dreapta al lui R2 și borna −.','1000 µF nu ajunge: τ ≈ 470 Ω · C trebuie să fie de circa 1 s. Încearcă 2,2 mF.'],
+ quiz:{q:'Vrei ca LED-ul să rămână aprins de două ori mai mult. Ce faci?',a:['Dublezi C','Înjumătățești C','Dublezi tensiunea bateriei'],ok:0,w:'Durata e proporțională cu τ = R · C. Dublând C, dublezi timpul.'}},
+{id:'cond-paralel',m:'timp',t:'Condensatoare în paralel',
+ th:`<p>La condensatoare, regulile sunt <b>invers</b> decât la rezistențe:</p><ul><li>în <b>paralel</b> se adună: C = C₁ + C₂ (două rezervoare unul lângă altul)</li><li>în <b>serie</b> scad: 1/C = 1/C₁ + 1/C₂</li></ul><p>Ai doar condensatoare de 1 mF și o rezistență de 1 kΩ. Ai nevoie de τ = 3 s.</p>`,
+ start:'E1 bat 0 0 3 V=9; R1 res 5 -4 0 R=1000; C1 cap 10 0 1 C=0.001 | E1.1-R1.0 R1.1-C1.0 C1.1-E1.0 | C1.U R1.I',
+ sol:'E1 bat 0 0 3 V=9; R1 res 5 -4 0 R=1000; C1 cap 10 0 1 C=0.001; C2 cap 16 0 1 C=0.001; C3 cap 22 0 1 C=0.001 | E1.1-R1.0 R1.1-C1.0 C1.1-E1.0 C1.0-C2.0 C1.1-C2.1 C2.0-C3.0 C2.1-C3.1 | C1.U R1.I',
+ goals:[{t:'Folosește doar condensatoare de 1 mF și R1 = 1 kΩ',f:q=>q.all('cap').length>0&&q.all('cap').every(p=>q.near(p.p.C,1e-3,.001))&&q.all('res').length===1&&q.near(q.all('res')[0].p.R,1000,.001)},
+  {t:'C1 ajunge la 63% din tensiunea bateriei abia după 3 s',f:q=>{const p=q.all('cap')[0],e=q.all('bat')[0];if(!p||!e||!e.p.V||!q.ok)return false;const r=q.tran({T:3,n:200}).at(-1).s;return q.near(Math.abs(r.U[p.id]||0)/e.p.V,.632,.02)}}],
+ hints:['Ai nevoie de C = τ / R = 3 mF.','Trei condensatoare de 1 mF, toate cu aceleași două capete.'],
+ quiz:{q:'Două condensatoare de 10 µF în serie fac…',a:['20 µF','5 µF','10 µF'],ok:1,w:'În serie se calculează ca rezistențele în paralel: jumătate, 5 µF.'}},
+{id:'bobina',m:'timp',t:'Bobina: inerția curentului',
+ th:`<p>O bobină se opune <b>schimbării curentului</b>. Când închizi circuitul, curentul nu apare brusc, ci crește treptat, ca o roată grea care prinde viteză.</p><div class="formula">τ = L / R</div><p>După ce curentul s-a stabilizat, bobina ideală se comportă ca un fir. E perechea condensatorului: acela ține de <i>tensiune</i>, ea ține de <i>curent</i>.</p>`,
+ start:'E1 bat 0 0 3 V=9; R1 res 5 -4 0 R=10; B1 ind 10 0 1 L=5 | E1.1-R1.0 R1.1-B1.0 B1.1-E1.0 | B1.I B1.U',
+ sol:'E1 bat 0 0 3 V=9; R1 res 5 -4 0 R=10; B1 ind 10 0 1 L=10 | E1.1-R1.0 R1.1-B1.0 B1.1-E1.0 | B1.I B1.U',
+ goals:[{t:'Curentul final rămâne 0,9 A',f:q=>q.ok&&q.all('ind').some(p=>q.near(q.I(p),.9,.01))},{t:'Fă creșterea de două ori mai lentă: τ = 1 s',f:q=>q.near(q.tau(q.all('ind')[0]),1,.02)}],
+ hints:['Dacă schimbi R1, se schimbă și curentul final. Deci trebuie să schimbi L.','L = τ · R = 1 · 10 = 10 H.'],
+ quiz:{q:'Imediat după închiderea circuitului, bobina se comportă ca…',a:['un fir','un circuit întrerupt','o baterie descărcată'],ok:1,w:'Curentul nu poate sări brusc de la zero, deci în prima clipă toată tensiunea e pe bobină.'}},
+{id:'scanteie',m:'timp',t:'Scânteia bobinei',
+ th:`<p>Ce se întâmplă când oprești <b>brusc</b> curentul printr-o bobină? Ea îl împinge mai departe cu orice preț și produce o tensiune mare. Așa funcționează bujia unei mașini și tot așa se ard tranzistoarele care comandă motoare.</p><p>Aici becul din paralel îi oferă curentului un drum. Deschide K1 și urmărește tensiunea.</p>`,
+ start:'E1 bat 0 0 3 V=9; K1 sw 5 -4 0 on=false; R1 res 12 -4 0 R=10; B1 ind 18 0 1 L=5; L1 bulb 24 0 1 R=30 P=10 | E1.1-K1.0 K1.1-R1.0 R1.1-B1.0 B1.1-E1.0 B1.0-L1.0 B1.1-L1.1 | B1.I L1.U',
+ sol:'E1 bat 0 0 3 V=9; K1 sw 5 -4 0 on=true; R1 res 12 -4 0 R=10; B1 ind 18 0 1 L=5; L1 bulb 24 0 1 R=30 P=10 | E1.1-K1.0 K1.1-R1.0 R1.1-B1.0 B1.1-E1.0 B1.0-L1.0 B1.1-L1.1 | B1.I L1.U',
+ act:[[0,setSw(true)],[4,setSw(false)]],
+ goals:[{t:'Închide K1 și așteaptă peste 0,7 A prin bobină',live:true,f:q=>q.all('sw').some(k=>k.p.on)&&q.all('ind').some(p=>q.I(p)>.7)},{t:'Deschide K1: becul primește mai mult decât cei 9 V ai bateriei',live:true,f:q=>q.all('sw').some(k=>!k.p.on)&&q.all('bulb').some(l=>q.U(l)>9.5)}],
+ hints:['Lasă curentul să crească vreo 2 secunde înainte să deschizi K1.','Tensiunea de vârf e I · R = 0,9 A · 30 Ω = 27 V.'],
+ quiz:{q:'De unde vine energia fulgerului, dacă bateria e deconectată?',a:['Din câmpul magnetic al bobinei','Din bec','Din fire'],ok:0,w:'Bobina a adunat E = ½ · L · I² cât timp curentul creștea.'}},
+/* ── 7. curent alternativ ── */
+{id:'alternativ',m:'ca',t:'Curentul alternativ',
+ th:`<p>Generatorul își schimbă mereu polaritatea, iar curentul merge <b>înainte și înapoi</b>. La priză face asta de 50 de ori pe secundă (50 Hz).</p><div class="formula">T = 1 / f</div><p><b>Valoarea eficace</b> e tensiunea continuă care ar încălzi becul la fel de mult. Pentru o sinusoidă:</p><div class="formula">U<sub>ef</sub> = U<sub>max</sub> / √2</div><p>Cei 230 V de la priză sunt valoarea eficace. Vârful e de 325 V.</p><div class="tip">Simularea rulează cu încetinitorul. Viteza se schimbă din osciloscop.</div>`,
+ start:'G1 ac 0 0 3 V=12 f=50; L1 bulb 10 0 1 R=30 P=3 | G1.1-L1.0 L1.1-G1.0 | L1.U',
+ sol:'G1 ac 0 0 3 V=8.5 f=100; L1 bulb 10 0 1 R=30 P=3 | G1.1-L1.0 L1.1-G1.0 | L1.U',
+ goals:[{t:'Setează generatorul sinusoidal la perioada T = 10 ms',f:q=>q.all('ac').length===1&&q.all('ac')[0].p.wave==='sin'&&q.near(1/q.all('ac')[0].p.f,.01,.01)},{t:'Becul primește 6 V valoare eficace',f:q=>q.all('bulb').some(l=>q.near(q.wave(l,{n:2}).rms,6,.02))}],
+ hints:['f = 1 / T = 1 / 0,01 s = 100 Hz.','U_max = 6 · 1,41 ≈ 8,5 V.'],
+ quiz:{q:'Cât e valoarea medie (nu eficace) a unei sinusoide pe o perioadă?',a:['Zero','Jumătate din vârf','Vârful / √2'],ok:0,w:'Jumătatea pozitivă și cea negativă se anulează. De aceea folosim valoarea eficace.'}},
+{id:'reactanta',m:'ca',t:'Condensatorul în curent alternativ',
+ th:`<p>În curent continuu, condensatorul se încarcă și blochează curentul. În curent <b>alternativ</b> se încarcă și se descarcă fără oprire, deci curentul circulă mereu. Cât de ușor, spune <b>reactanța</b>:</p><div class="formula">X<sub>C</sub> = 1 / (2π · f · C)</div><p>Se măsoară în ohmi, dar nu încălzește nimic. Condensator mai mare sau frecvență mai mare înseamnă reactanță mai mică.</p>`,
+ start:'G1 ac 0 0 3 V=12 f=50; C1 cap 5 -4 0 C=0.00002; L1 bulb 10 0 1 R=30 P=3 | G1.1-C1.0 C1.1-L1.0 L1.1-G1.0 | G1.U L1.U',
+ sol:'G1 ac 0 0 3 V=12 f=50; C1 cap 5 -4 0 C=0.0003; L1 bulb 10 0 1 R=30 P=3 | G1.1-C1.0 C1.1-L1.0 L1.1-G1.0 | G1.U L1.U',
+ goals:[{t:'Generatorul rămâne la 12 V și 50 Hz, becul la 30 Ω, cu C1 în serie',f:q=>{const g=q.all('ac')[0],l=q.all('bulb')[0],p=q.all('cap')[0];return!!(g&&l&&p)&&q.near(g.p.V,12,.001)&&q.near(g.p.f,50,.001)&&q.near(l.p.R,30,.001)&&q.U(p)<.01&&q.near(q.wave(p,{of:'I'}).rms,q.wave(l,{of:'I'}).rms,.01)}},{t:'Becul primește în medie cel puțin 2 W',f:q=>q.wave(q.all('bulb')[0]).P>=2}],
+ hints:['Fără condensator ar avea 2,4 W. Ai nevoie de X_C mult mai mic decât 30 Ω.','Cu 300 µF, X_C ≈ 11 Ω.'],
+ quiz:{q:'Dublezi frecvența. Reactanța condensatorului…',a:['se dublează','se înjumătățește','rămâne la fel'],ok:1,w:'f e la numitor: frecvență dublă, reactanță pe jumătate.'}},
+{id:'trece-jos',m:'ca',t:'Filtrul trece-jos',
+ th:`<p>Un divizor de tensiune în care R2 e înlocuită cu un condensator. La frecvențe mici, condensatorul „se opune” și semnalul ajunge la ieșire. La frecvențe mari îl scurtcircuitează.</p><p>Limita dintre ele e <b>frecvența de tăiere</b>, unde rămâne 71% din amplitudine:</p><div class="formula">f<sub>t</sub> = 1 / (2π · R · C)</div><p>Așa scapi de țiuit într-un semnal audio sau de zgomot la un senzor.</p>`,
+ start:'G1 ac 0 0 3 V=10 f=50; R1 res 5 -4 0 R=1000; C1 cap 10 0 1 C=0.00001 | G1.1-R1.0 R1.1-C1.0 C1.1-G1.0 | G1.U C1.U',
+ sol:'G1 ac 0 0 3 V=10 f=50; R1 res 5 -4 0 R=1000; C1 cap 10 0 1 C=0.0000032 | G1.1-R1.0 R1.1-C1.0 C1.1-G1.0 | G1.U C1.U',
+ goals:[{t:'Generatorul rămâne la 10 V, 50 Hz, iar R1 la 1 kΩ',f:q=>(g=>g&&q.near(g.p.V,10,.001)&&q.near(g.p.f,50,.001))(q.all('ac')[0])&&q.all('res').some(r=>q.near(r.p.R,1000,.001))},{t:'Alege C1 ca frecvența de tăiere să fie 50 Hz (7,1 V la ieșire)',f:q=>q.near(q.wave(q.all('cap')[0]).amp,7.07,.03)}],
+ hints:['C = 1 / (2π · R · f).','1 / (6,28 · 1000 · 50) ≈ 3,2 µF.'],
+ quiz:{q:'Pe osciloscop, ieșirea filtrului apare mai târziu decât intrarea. De ce?',a:['Condensatorul are nevoie de timp ca să se încarce','Osciloscopul întârzie','Firele sunt lungi'],ok:0,w:'Întârzierea se numește defazaj. La frecvența de tăiere e de 45°, adică o optime de perioadă.'}},
+{id:'trece-sus',m:'ca',t:'Filtrul trece-sus',
+ th:`<p>Schimbi locurile: condensatorul în serie, ieșirea luată de pe <b>rezistență</b>. Acum trec frecvențele mari și sunt oprite cele mici. Un condensator pus așa în fața unui difuzor mic îl protejează de bași.</p><p>Vrei să oprești zumzetul de 50 Hz al rețelei, dar să lași să treacă un semnal de 5 kHz.</p><div class="tip">Schimbă frecvența generatorului ca să vezi ambele cazuri. Verificarea le încearcă singură pe amândouă.</div>`,
+ start:'G1 ac 0 0 3 V=10 f=50; C1 cap 5 -4 0 C=0.00001; R1 res 10 0 1 R=1000 | G1.1-C1.0 C1.1-R1.0 R1.1-G1.0 | G1.U R1.U',
+ sol:'G1 ac 0 0 3 V=10 f=50; C1 cap 5 -4 0 C=0.0000003; R1 res 10 0 1 R=1000 | G1.1-C1.0 C1.1-R1.0 R1.1-G1.0 | G1.U R1.U',
+ goals:[{t:'La 50 Hz, pe R1 ajunge sub 20% din semnal',f:q=>{const g=q.all('ac')[0],r=q.all('res')[0];return!!(g&&r&&g.p.V)&&q.all('cap').length>0&&q.wave(r,{f:50}).amp<.2*g.p.V}},{t:'La 5 kHz, pe R1 ajunge peste 90%',f:q=>{const g=q.all('ac')[0],r=q.all('res')[0];return!!(g&&r&&g.p.V)&&q.wave(r,{f:5000}).amp>.9*g.p.V}}],
+ hints:['Frecvența de tăiere trebuie să fie undeva între 50 Hz și 5 kHz, de exemplu 500 Hz.','C = 1 / (2π · 1000 · 500) ≈ 0,3 µF.'],
+ quiz:{q:'Ce face un filtru trece-sus cu o tensiune continuă?',a:['O lasă neschimbată','O blochează','O dublează'],ok:1,w:'Curentul continuu are frecvența 0, iar reactanța condensatorului devine infinită.'}},
+{id:'rezonanta',m:'ca',t:'Rezonanța',
+ th:`<p>Bobina și condensatorul se opun curentului în sensuri <b>contrare</b>. La o anumită frecvență, X<sub>L</sub> = X<sub>C</sub> și se anulează complet. Rămâne doar R, iar curentul e maxim:</p><div class="formula">f₀ = 1 / (2π · √(L · C))</div><p>E ca un leagăn împins exact în ritmul lui. Așa alege un radio un singur post din toate.</p>`,
+ start:'G1 ac 0 0 3 V=5 f=50; R1 res 5 -4 0 R=10; B1 ind 12 -4 0 L=0.1; C1 cap 17 0 1 C=0.00003 | G1.1-R1.0 R1.1-B1.0 B1.1-C1.0 C1.1-G1.0 | G1.U C1.U R1.I',
+ sol:'G1 ac 0 0 3 V=5 f=50; R1 res 5 -4 0 R=10; B1 ind 12 -4 0 L=0.1; C1 cap 17 0 1 C=0.0001 | G1.1-R1.0 R1.1-B1.0 B1.1-C1.0 C1.1-G1.0 | G1.U C1.U R1.I',
+ goals:[{t:'Păstrează generatorul (5 V, 50 Hz), R1 = 10 Ω și B1 = 100 mH',f:q=>{const g=q.all('ac')[0],r=q.all('res')[0],l=q.all('ind')[0];return!!(g&&r&&l)&&q.near(g.p.V,5,.001)&&q.near(g.p.f,50,.001)&&q.near(r.p.R,10,.001)&&q.near(l.p.L,.1,.001)}},{t:'Acordează C1 până când curentul maxim ajunge la 0,5 A',f:q=>q.all('cap').length>0&&(a=>a>.485&&a<.51)(q.wave(q.all('ind')[0],{of:'I'}).amp)}],
+ hints:['La rezonanță, C = 1 / ((2π · f)² · L).','1 / (314² · 0,1) ≈ 101 µF.','Compară tensiunea de pe C1 cu cea a generatorului: la rezonanță e de trei ori mai mare.'],
+ quiz:{q:'La rezonanță, tensiunea pe C1 depășește tensiunea generatorului. E posibil?',a:['Nu, e o eroare de simulare','Da, energia se plimbă între bobină și condensator','Doar în curent continuu'],ok:1,w:'Tensiunile pe L și C sunt mari, dar opuse, deci se anulează între ele. Energia se adună de la o perioadă la alta.'}},
 ];
 </script>
 <script id="app-js">
 /* ═══ INTERFAȚA ═══ */
 (()=>{
 const{DEF,LED,fmt,parse,pinPos,key,clone}=Engine,$=id=>document.getElementById(id),G=20,KEY='circuit-atlas-v1';
-const PAL=['bat','res','bulb','sw','led','am','vm','pot','fuse','spdt','gnd'],DIGIT='1234567890';
+const PAL=['bat','res','bulb','sw','led','am','vm','pot','fuse','spdt','cap','ind','ac','gnd'],DIGIT='1234567890';
+const SHORT={sw:'Întrerup.',am:'Amperm.',vm:'Voltm.',pot:'Potențiom.',cap:'Condens.',fuse:'Sigur.',spdt:'Comut.',ac:'Gener.',res:'Rezist.'};
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 
 /* ── stare ── */
-let mem={done:{},circ:{},quiz:{},cur:'primul',view:'real',vals:true,flow:1,theme:'dark',lvl:1};
+let mem={done:{},circ:{},quiz:{},cur:'primul',view:'real',vals:true,flow:1,theme:'dark',lvl:1,tab:'scope',rail:matchMedia('(max-width:1180px)').matches,lw:0};
 try{const m=JSON.parse(localStorage.getItem(KEY));if(m&&typeof m==='object')for(const k in mem)if(typeof m[k]===typeof mem[k])mem[k]=m[k]}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch{}};
 let c={parts:[],wires:[]},sol,routes={},sel=new Set(),selW=null,vw={x:0,y:0,k:1};
-let hist=[],hi=-1,drag=null,draft=null,plan=[],hints=0,once={},clip=null,mouse=[0,0],lastTap=null,solved=false;
+let range=[0,0],hist=[],hi=-1,drag=null,draft=null,plan=[],hints=0,once={},clip=null,mouse=[0,0],lastTap=null,solved=false;
 const lesson=()=>LESSONS.find(l=>l.id===mem.cur);
 const part=id=>c.parts.find(p=>p.id===id);
 
@@ -834,8 +1026,15 @@ const REAL={
   pot:p=>{const a=(-135+270*p.p.k/100)*Math.PI/180;return ln('M-40 0H-18M18 0H40M0 -18V-40')+`<circle r="19" fill="var(--case)" stroke="var(--metal)" stroke-width="2"/><circle r="12" fill="#3a6ea8"/>`+ln(`M0 0L${(10*Math.sin(a)).toFixed(2)} ${(-10*Math.cos(a)).toFixed(2)}`,'#fff',3)},
   fuse:p=>ln('M-40 0H-24M24 0H40')+`<rect x="-25" y="-9" width="50" height="18" rx="4" fill="rgba(170,200,240,.16)" stroke="var(--metal)"/><rect x="-27" y="-9" width="10" height="18" rx="2" fill="var(--metal)"/><rect x="17" y="-9" width="10" height="18" rx="2" fill="var(--metal)"/>`+(p.broken?ln('M-17 0L-7 4M8 -4L17 0','#777',2)+`<circle r="7" fill="#3338"/>`:ln('M-17 0Q-8 -5 0 0T17 0','#e8a92c',2)),
   am:(p,s)=>dial(p,s,'#c98a00'),vm:(p,s)=>dial(p,s,'#2f6fe0'),
+  cap:(p,s)=>{const q=charge(p,s),h=20*Math.abs(q);return ln('M-40 0H-24M24 0H40')+`<rect x="-25" y="-12" width="50" height="24" rx="5" fill="#27508f"/><rect x="${q<0?25-2.5*h:-25}" y="-12" width="${2.5*h}" height="24" rx="5" fill="#5fb0ff" opacity=".75"/><path d="M-7 -12V12M7 -12V12" stroke="#0b1730" stroke-width="3"/>`+(h>1?sign(p,-16,0,q>0,'#fff')+sign(p,16,0,q<0,'#fff'):'')},
+  ind:(p,s)=>mag(p,s)+ln('M-40 0H-24M24 0H40')+`<rect x="-24" y="-5" width="48" height="10" rx="3" fill="var(--metal)"/>`+[-20,-12,-4,4,12,20].map(x=>ln(`M${x-2} 10C${x-5} -14 ${x+5} -14 ${x+2} 10`,'#d9853b',3)).join(''),
+  ac:p=>ln('M-40 0H-20M20 0H40')+`<circle r="20" fill="#2b3346" stroke="#b07be0" stroke-width="3"/>`+upright(p,waveP(p,'#fff')),
   gnd:()=>ln('M0 0V12M-13 12H13M-8 18H8M-3 24H3','var(--sym)',2.5),
 };
+// Cât de „plin” e condensatorul, −1…1, față de tensiunea surselor din circuit.
+const charge=(p,s)=>s?Math.max(-1,Math.min(1,(s.U[p.id]||0)/Math.max(1,range[1]-Math.min(0,range[0])))):0;
+const mag=(p,s)=>{const a=s?Math.min(1,Math.sqrt(Math.abs(s.I[p.id]))):0;return a>.03?`<ellipse rx="38" ry="24" fill="none" stroke="#b07be0" stroke-width="2" opacity="${a*.8}"/><ellipse rx="32" ry="17" fill="#b07be0" opacity="${a*.25}"/>`:''};
+const waveP=(p,k)=>ln(p.p.wave==='patrat'?'M-11 6V-6H0V6H11V-6':'M-11 0C-7 -12 -4 -12 0 0S7 12 11 0',k,2.5);
 const dial=(p,s,k)=>ln('M-40 0H-18M18 0H40')+`<circle r="20" fill="var(--case)" stroke="${k}" stroke-width="3"/>`+(p.t==='vm'?sign(p,-31,-8,1)+sign(p,31,-8,0):'')+upright(p,`<text y="-5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--muted)">${p.t==='am'?'A':'V'}</text><text y="7" text-anchor="middle" font-size="${meter(p,s).length>7?7.5:9.5}" font-weight="700" fill="var(--text)">${meter(p,s)}</text>`);
 const Y=(d,w=2.5)=>ln(d,'var(--sym)',w),box=`<rect x="-22" y="-9" width="44" height="18" fill="var(--canvas)" stroke="var(--sym)" stroke-width="2.500"/>`;
 const SCH={
@@ -848,6 +1047,9 @@ const SCH={
   pot:()=>Y('M-40 0H40')+box+Y('M0 -40V-12M-5 -18L0 -11L5 -18'),
   fuse:p=>(p.broken?Y('M-40 0H-22M22 0H40'):'')+box+(p.broken?ln('M-8 -7L8 7M8 -7L-8 7','var(--red)',3):Y('M-40 0H40')),
   am:(p,s)=>circ(p,'A'),vm:(p,s)=>circ(p,'V'),gnd:REAL.gnd,
+  cap:(p,s)=>{const q=charge(p,s);return Y('M-40 0H-5M5 0H40')+Y('M-5 -15V15M5 -15V15',3.5)+(Math.abs(q)>.05?sign(p,-14,-11,q>0)+sign(p,14,-11,q<0):'')},
+  ind:(p,s)=>mag(p,s)+Y('M-40 0H-24a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0H40'),
+  ac:p=>Y('M-40 0H-17M17 0H40')+`<circle r="17" fill="var(--canvas)" stroke="var(--sym)" stroke-width="2.5"/>`+upright(p,waveP(p,'var(--sym)')),
 };
 const circ=(p,t)=>Y('M-40 0H-17M17 0H40')+`<circle r="17" fill="var(--canvas)" stroke="var(--sym)" stroke-width="2.500"/>`+upright(p,`<text y="6" text-anchor="middle" font-size="17" font-weight="700" fill="var(--sym)">${t}</text>`)+(p.t==='vm'?sign(p,-30,-9,1)+sign(p,30,-9,0):'');
 const art=(p,s)=>(mem.view==='schema'?SCH:REAL)[p.t](p,s);
@@ -856,10 +1058,37 @@ const art=(p,s)=>(mem.view==='schema'?SCH:REAL)[p.t](p,s);
 let geo='';
 const ignoreSet=()=>new Set(drag?.kind==='move'?[...drag.ids].filter(id=>!c.wires.some(w=>w.a[0]===id||w.b[0]===id)):[]);
 function reroute(){const g=JSON.stringify([c.parts.map(p=>[p.id,p.x,p.y,p.rot]),c.wires,[...ignoreSet()]]);if(g!==geo){geo=g;routes=Engine.routeAll(c,ignoreSet())}}
+const burnToast=l=>toast(l.map(x=>x.t==='fuse'?`Siguranța ${x.id} s-a ars`:`${x.id} s-a ars: prea mult curent`).join('. '));
 function update(){
-  const r=Engine.settle(c);sol=r.s;
-  if(r.burned.length)toast(r.burned.map(x=>x.t==='fuse'?`Siguranța ${x.id} s-a ars`:`${x.id} s-a ars: prea mult curent`).join('. '));
-  reroute();draw();dock();status();goals();buttons();
+  const was=live;live=Engine.isTime(c);
+  if(live){info=Engine.timeInfo(c);kick=2;if(!was)resetTime();tuneSpeed()}
+  const r=Engine.settle(c,live?{dt:info.h,state:st,t:tm,theta:1}:undefined);sol=r.s;
+  if(r.burned.length)burnToast(r.burned);
+  reroute();draw();scopeUI();dock();status();goals();buttons();
+}
+
+/* ── timpul: rulează doar dacă în circuit există condensatoare, bobine sau generator ── */
+let live=false,info=null,st={},tm=0,kick=2,paused=false,speed=1,autoSpd=true,buf=[],slowT=0;
+function resetTime(){st={};tm=0;buf=[];kick=2;paused=false;autoSpd=true;speed=0}
+const snap125=v=>{const e=10**Math.floor(Math.log10(v)),m=v/e;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*e};
+// Viteza automată se schimbă doar dacă circuitul a devenit mult mai lent sau mai rapid, ca să nu sară la fiecare comutare.
+function tuneSpeed(){
+  if(!autoSpd||(!info.known&&speed))return;
+  const want=info.span>.15&&info.span<4?1:snap125(info.span);if(!speed||want/speed>8||speed/want>8){speed=want;buf=[]}
+}
+const chans=()=>{const l=(c.scope||[]).filter(([id,q])=>part(id));if(c.scope)return l;
+  const pick=t=>c.parts.find(p=>p.t===t),x=[pick('ac')&&[pick('ac').id,'U'],pick('cap')&&[pick('cap').id,'U'],pick('ind')&&[pick('ind').id,'I']].filter(Boolean);return x.slice(0,4)};
+const flipU=id=>part(id)?.t==='ac'||part(id)?.t==='bat'?-1:1; // sursele se arată de la − la +
+const val=(s,[id,q])=>q==='U'?(s.U[id]||0)*flipU(id):s.I[id]||0;
+function advance(real){
+  const span=real*speed,n=Math.max(1,Math.min(120,Math.ceil(span/info.h))),h=Math.min(span/n,info.h*4),t0=performance.now(),ch=chans();
+  for(let i=0;i<n;i++){
+    tm+=h;const r=Engine.settle(c,{dt:h,state:st,t:tm,theta:kick-->0?1:.55});sol=r.s;st=sol.state;
+    buf.push([tm,...ch.map(x=>val(sol,x))]);
+    if(r.burned.length){burnToast(r.burned);change();return}
+    if(performance.now()-t0>14)break; // pe un calculator lent simularea încetinește, dar nu sacadează
+  }
+  const old=tm-speed*9;let k=0;while(k<buf.length&&buf[k][0]<old)k++;if(k>200||buf.length>20000)buf.splice(0,k||5000);
 }
 function commit(){
   const j=JSON.stringify(c);if(hist[hi]!==j){hist=hist.slice(0,hi+1);hist.push(j);if(hist.length>200)hist.shift();hi=hist.length-1}
@@ -873,9 +1102,9 @@ function pathD(r){
   let d=`M${p[0]}`;for(let i=1;i<p.length-1;i++){const[a,q,n]=[p[i-1],p[i],p[i+1]],t=(u,v)=>{const l=Math.hypot(v[0]-u[0],v[1]-u[1]),k=Math.min(8,l/2)/l;return[u[0]+(v[0]-u[0])*k,u[1]+(v[1]-u[1])*k]};d+=`L${t(q,a)}Q${q} ${t(q,n)}`}
   return d+`L${p.at(-1)}`;
 }
-let range=[0,0],mid=0;
+let mid=0;
 function tint(v){
-  if(v===null||range[1]-range[0]<1e-6)return'var(--wire)';const t=(v-range[0])/(range[1]-range[0]),A=[75,132,255],M=[176,123,224],B=[255,90,110],[p,q,u]=t<.5?[A,M,t*2]:[M,B,t*2-1];
+  if(v===null||range[1]-range[0]<1e-6)return'var(--wire)';const t=Math.max(0,Math.min(1,(v-range[0])/(range[1]-range[0]))),A=[75,132,255],M=[176,123,224],B=[255,90,110],[p,q,u]=t<.5?[A,M,t*2]:[M,B,t*2-1];
   return`rgb(${p.map((x,i)=>Math.round(x+(q[i]-x)*u))})`;
 }
 // Drumurile interne ale unei piese, pentru punctele care arată curentul.
@@ -885,35 +1114,47 @@ function inner(p){
   if(p.t==='spdt')return[[p.p.pos?'M-40 0H-18L18 20H40':'M-40 0H-18L18 -20H40',sol.I[p.id]]];
   return DEF[p.t].pins.length===2?[['M-40 0H40',sol.I[p.id]]]:[];
 }
-const dots=(d,I)=>Math.abs(I)>1e-8&&mem.flow?`<path class="fl" data-i="${I}" d="${d}" fill="none" stroke="${mem.flow>0?'var(--flow)':'var(--elec)'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 18" pointer-events="none"/>`:'';
+const dots=(d,I,k)=>(live||Math.abs(I)>1e-8)&&mem.flow?`<path class="fl" data-i="${I}" data-k="${k}" d="${d}" fill="none" stroke="${mem.flow>0?'var(--flow)':'var(--elec)'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 18" pointer-events="none"/>`:'';
 const above=p=>p.rot%2===0&&(p.t==='pot'?p.rot===2:p.y<mid);
 function label(p){
   if(p.t==='node'||p.t==='gnd')return'';
-  const q=p.p,val={bat:()=>fmt(q.V,'V'),res:()=>fmt(q.R,'Ω'),bulb:()=>fmt(q.R,'Ω'),pot:()=>fmt(q.R,'Ω')+' · '+Math.round(q.k)+'%',fuse:()=>fmt(q.Imax,'A'),am:()=>mem.view==='schema'?meter(p,sol):'',vm:()=>mem.view==='schema'?meter(p,sol):''}[p.t]?.()||'';
+  const q=p.p,val={bat:()=>fmt(q.V,'V'),res:()=>fmt(q.R,'Ω'),bulb:()=>fmt(q.R,'Ω'),pot:()=>fmt(q.R,'Ω')+' · '+Math.round(q.k)+'%',fuse:()=>fmt(q.Imax,'A'),cap:()=>fmt(q.C,'F'),ind:()=>fmt(q.L,'H'),ac:()=>`${fmt(q.V,'V')} · ${fmt(q.f,'Hz')}`,am:()=>mem.view==='schema'?meter(p,sol):'',vm:()=>mem.view==='schema'?meter(p,sol):''}[p.t]?.()||'';
   const I=Math.abs(sol.I[p.id]),U=Math.abs(sol.U[p.id]||0);
-  const live=!mem.vals||['am','vm','pot','sw','spdt','fuse'].includes(p.t)||I<1e-8?'':I>Engine.SHORT_A?'scurtcircuit':p.t==='bat'?fmt(I,'A'):`${fmt(U,'V')} · ${fmt(I,'A')}`;
+  const txt=!mem.vals||['am','vm','pot','sw','spdt','fuse'].includes(p.t)||(!live&&I<1e-8)?'':I>Engine.SHORT_A?'scurtcircuit':p.t==='bat'||p.t==='ac'?fmt(I,'A'):`${fmt(U,'V')} · ${fmt(I,'A')}`;
   let x=p.x*G,y=p.y*G,a='middle';const wide=p.t==='spdt';
-  if(p.rot%2){const left=p.t==='pot'&&p.rot===1;x+=(left?-1:1)*(wide?34:27);y+=live?-2:4;a=left?'end':'start'}else y+=above(p)?(live?-42:-27)-(wide?8:0):wide?44:36;
-  return`<text class="lab-t" x="${x}" y="${y}" text-anchor="${a}">${p.id}${val?` <tspan class="v">${val}</tspan>`:''}${live?`<tspan x="${x}" dy="15">${live}</tspan>`:''}</text>`;
+  if(p.rot%2){const left=p.t==='pot'&&p.rot===1;x+=(left?-1:1)*(wide?34:27);y+=txt?-2:4;a=left?'end':'start'}else y+=above(p)?(txt?-42:-27)-(wide?8:0):wide?44:36;
+  return`<text class="lab-t" x="${x}" y="${y}" text-anchor="${a}">${p.id}${val?` <tspan class="v">${val}</tspan>`:''}${txt?`<tspan x="${x}" dy="15">${txt}</tspan>`:''}</text>`;
 }
 function draw(){
   const vs=c.parts.flatMap(p=>DEF[p.t].pins.map((_,i)=>sol.V(p.id,i))).filter(v=>v!==null);range=[Math.min(0,...vs),Math.max(0,...vs)];if(vs.length){range=[Math.min(...vs),Math.max(...vs)]}
+  if(live){const a=c.parts.reduce((t,p)=>t+(p.t==='ac'?p.p.V:0),0),e=c.parts.reduce((t,p)=>t+(p.t==='bat'?p.p.V:0),0);range=[-a,a+e]}
   const hot=draft?.snap?.pin?key(...draft.snap.pin):'',planW=new Set(plan.filter(p=>p.k==='wire').map(p=>p.w));if(draft?.snap?.wire)planW.add(draft.snap.wire);
   const planP=new Set(plan.filter(p=>p.k==='pin').flatMap(p=>[key(...p.a),key(...p.b)]));
   const ys=c.parts.map(p=>p.y);mid=(Math.min(...ys)+Math.max(...ys))/2;
   let h='';
   for(const w of c.wires){const d=pathD(routes[w.id]);if(!d)continue;
-    h+=`<g class="wh" data-wire="${w.id}"><path d="${d}" fill="none" stroke="transparent" stroke-width="16"/>${selW===w.id||planW.has(w.id)?ln(d,'var(--accent)',10).replace('/>',' opacity=".45"/>'):''}${ln(d,tint(sol.V(...w.a)),4)}${dots(d,sol.wireI[w.id])}</g>`}
+    h+=`<g class="wh" data-wire="${w.id}"><path d="${d}" fill="none" stroke="transparent" stroke-width="16"/>${selW===w.id||planW.has(w.id)?ln(d,'var(--accent)',10).replace('/>',' opacity=".45"/>'):''}${ln(d,tint(sol.V(...w.a)),4).replace('<path','<path class="wm"')}${dots(d,sol.wireI[w.id],w.id)}</g>`}
   for(const p of c.parts){
     if(p.t==='node')continue;const wide=p.t==='spdt'?30:20;
-    h+=`<g class="pt" data-part="${p.id}" transform="translate(${p.x*G} ${p.y*G}) rotate(${90*p.rot})"><rect x="${p.t==='gnd'?-16:-32}" y="${p.t==='gnd'?2:-wide}" width="${p.t==='gnd'?32:64}" height="${p.t==='gnd'?26:2*wide}" rx="10" fill="${sel.has(p.id)?'color-mix(in srgb,var(--accent) 16%,transparent)':'transparent'}" stroke="${sel.has(p.id)?'var(--accent)':'none'}" stroke-width="1.500" stroke-dasharray="4 4"/>${inner(p).map(([d,I])=>dots(d,I)).join('')}${art(p,sol)}</g>`}
-  h+=c.parts.map(label).join('');
+    h+=`<g class="pt" data-part="${p.id}" transform="translate(${p.x*G} ${p.y*G}) rotate(${90*p.rot})"><rect x="${p.t==='gnd'?-16:-32}" y="${p.t==='gnd'?2:-wide}" width="${p.t==='gnd'?32:64}" height="${p.t==='gnd'?26:2*wide}" rx="10" fill="${sel.has(p.id)?'color-mix(in srgb,var(--accent) 16%,transparent)':'transparent'}" stroke="${sel.has(p.id)?'var(--accent)':'none'}" stroke-width="1.500" stroke-dasharray="4 4"/>${inner(p).map(([d,I],i)=>dots(d,I,p.id+'.'+i)).join('')}<g class="art">${art(p,sol)}</g></g>`}
+  h+=`<g id="labs">${c.parts.map(label).join('')}</g>`;
   const used=new Set(c.wires.flatMap(w=>[key(...w.a),key(...w.b)]));
   for(const p of c.parts)DEF[p.t].pins.forEach((_,i)=>{const[x,y]=px(pinPos(p,i)),k=key(p.id,i),n=p.t==='node';
     h+=`<g class="pin ${k===hot||planP.has(k)||(draft?.from&&key(...draft.from)===k)?'hot':''} ${used.has(k)?'':'free'}" data-pin="${k}"><circle cx="${x}" cy="${y}" r="13" fill="transparent"/><circle class="d" cx="${x}" cy="${y}" r="${n?5:4.5}" ${n?`style="fill:${sel.has(p.id)?'var(--accent)':tint(sol.V(p.id,0))}"`:''}/></g>`});
   if(draft&&draft.to)h+=`<g pointer-events="none" opacity=".9">${ln(draftPath(),'var(--accent)',4)}</g>`;
   if(drag?.kind==='box'){const[a,b]=[drag.s,drag.e];h+=`<rect x="${Math.min(a[0],b[0])}" y="${Math.min(a[1],b[1])}" width="${Math.abs(a[0]-b[0])}" height="${Math.abs(a[1]-b[1])}" fill="var(--accent)" fill-opacity=".1" stroke="var(--accent)"/>`}
-  $('world').innerHTML=h;flows=[...$('world').querySelectorAll('.fl')].map(e=>[e,+e.dataset.i]);paintFlow();camera();
+  $('world').innerHTML=h;flows=[...$('world').querySelectorAll('.fl')].map(e=>[e,+e.dataset.i,e.dataset.k]);paintFlow();camera();
+  wireEl=[...$('world').querySelectorAll('[data-wire]')].map(g=>[g.querySelector('.wm'),c.wires.find(w=>w.id===g.dataset.wire)]);
+  artEl=[...$('world').querySelectorAll('[data-part]')].map(g=>[g.querySelector('.art'),part(g.dataset.part)]);
+}
+// În timp real se schimbă doar culorile și valorile; pinii și firele rămân aceleași elemente, deci mouse-ul nu „pierde” nimic.
+let wireEl=[],artEl=[];
+const FAST=new Set(['bulb','led','cap','ind']),METER=new Set(['am','vm']);
+function tickDraw(slow){
+  for(const[e,w]of wireEl)e.setAttribute('stroke',tint(sol.V(...w.a)));
+  for(const[e,p]of artEl)if(FAST.has(p.t)||(slow&&METER.has(p.t)))e.innerHTML=art(p,sol);
+  const cur=new Map();for(const f of flows){const[a,i]=f[2].split('.');let I=cur.get(f[2]);if(I===undefined){I=i===undefined?sol.wireI[a]:inner(part(a))[+i][1];cur.set(f[2],I)}f[1]=I;f[0].style.opacity=Math.abs(I)>1e-6?1:0}
+  if(slow)$('labs').innerHTML=c.parts.map(label).join('');
 }
 function camera(){
   $('world').setAttribute('transform',`translate(${vw.x} ${vw.y}) scale(${vw.k})`);
@@ -928,22 +1169,32 @@ function camera(){
 }
 let flows=[],phase=0,last=0;
 const offs=I=>(I<0?-1:1)*Math.min(150,240*Math.sqrt(Math.abs(I)));
-// Faza e comună și integrată pe fiecare curent, ca punctele să nu sară la redesenare.
+// Faza se integrează pentru fiecare fir, ca punctele să nu sară la redesenare sau când se schimbă curentul.
 const phases=new Map();
-function paintFlow(){for(const[e,I]of flows)e.style.strokeDashoffset=-(phases.get(I.toPrecision(4))||0)}
-function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(mem.flow&&flows.length){const seen=new Set();for(const[,I]of flows){const k=I.toPrecision(4);if(seen.has(k))continue;seen.add(k);phases.set(k,((phases.get(k)||0)+offs(I)*dt*mem.flow)%18)}if(phases.size>400)for(const k of phases.keys())if(!seen.has(k))phases.delete(k);paintFlow()}requestAnimationFrame(frame)}
+function paintFlow(){for(const[e,,k]of flows)e.style.strokeDashoffset=-(phases.get(k)||0)}
+function frame(t){
+  const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(live&&!paused&&drag?.kind!=='move'&&dt>0){
+    advance(dt);slowT+=dt;const slow=slowT>.2;
+    if(live){tickDraw(slow);drawScope();goals(true);if(slow){slowT=0;chipVals();dock();status()}}
+  }
+  if(mem.flow&&flows.length&&!(live&&paused)){const seen=new Set();for(const[,I,k]of flows){if(seen.has(k))continue;seen.add(k);phases.set(k,((phases.get(k)||0)+offs(I)*dt*mem.flow)%18)}if(phases.size>400)for(const k of phases.keys())if(!seen.has(k))phases.delete(k);paintFlow()}
+  requestAnimationFrame(frame);
+}
 requestAnimationFrame(frame);
 
 /* ── cameră ── */
 const toW=e=>{const r=$('svg').getBoundingClientRect();return[(e.clientX-r.left-vw.x)/vw.k,(e.clientY-r.top-vw.y)/vw.k]};
 const grid=([x,y])=>[Math.round(x/G),Math.round(y/G)];
-function zoom(f,cx=$('stage').clientWidth/2,cy=$('stage').clientHeight/2){const k=Math.max(.3,Math.min(3,vw.k*f));vw.x=cx-(cx-vw.x)*k/vw.k;vw.y=cy-(cy-vw.y)*k/vw.k;vw.k=k;camera()}
+let auto=true; // cât timp nu ai mișcat tu vederea, circuitul se reîncadrează singur
+function zoom(f,cx=$('stage').clientWidth/2,cy=$('stage').clientHeight/2){auto=false;const k=Math.max(.3,Math.min(3,vw.k*f));vw.x=cx-(cx-vw.x)*k/vw.k;vw.y=cy-(cy-vw.y)*k/vw.k;vw.k=k;camera()}
 function fit(){
-  const T=$('status').offsetHeight+50;
+  auto=true;
+  const T=Math.max(36,$('status').offsetHeight)+50;
   const W=$('stage').clientWidth,H=$('stage').clientHeight,pts=c.parts.flatMap(p=>[[p.x-1,p.y-1],[p.x+2,p.y+2],...DEF[p.t].pins.map((_,i)=>pinPos(p,i))]).concat(...Object.values(routes));
   if(!pts.length){vw={x:W/2,y:H/2,k:1.2};return camera()}
   const xs=pts.map(p=>p[0]*G),ys=pts.map(p=>p[1]*G),a=Math.min(...xs),b=Math.max(...xs)+40,d=Math.min(...ys),e=Math.max(...ys);
-  const k=Math.max(.3,Math.min(1.6,(W-100)/(b-a||1),(H-T-60)/(e-d||1)));vw={k,x:W/2-(a+b)/2*k,y:(H+T-16)/2-(d+e)/2*k};camera();
+  const k=Math.max(.3,Math.min(1.15,(W-100)/(b-a||1),(H-T-60)/(e-d||1)));vw={k,x:W/2-(a+b)/2*k,y:(H+T-16)/2-(d+e)/2*k};camera();
 }
 
 /* ── fire ── */
@@ -1000,7 +1251,7 @@ window.addEventListener('pointermove',e=>{
   const w=toW(e);mouse=w;
   if(draft&&$('menu').hidden){if(draft.down&&!draft.moved&&Math.hypot(e.clientX-draft.s[0],e.clientY-draft.s[1])<5)return;draft.moved=true;moveDraft(w);return}
   if(!drag){hover(e,w);return}
-  if(drag.kind==='pan'){vw.x+=e.clientX-drag.x;vw.y+=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;svg.classList.add('pan');camera()}
+  if(drag.kind==='pan'){auto=false;vw.x+=e.clientX-drag.x;vw.y+=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;svg.classList.add('pan');camera()}
   else if(drag.kind==='box'){drag.e=w;draw()}
   else if(drag.kind==='wire'){if(Math.hypot(e.clientX-drag.s[0],e.clientY-drag.s[1])>5&&drag.at){draft={tap:{wire:drag.id,at:drag.at},down:true,moved:true};drag=null;moveDraft(w)}}
   else if(drag.kind==='new'){
@@ -1057,6 +1308,7 @@ function addFree(t){
   const ok=(x,y)=>{for(let a=-3;a<=3;a++)for(let b=-1;b<=1;b++)if(busy.has((x+a)+','+(y+b)))return false;return true};
   let at=[x0,y0];out:for(let r=0;r<30;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++)if(Math.max(Math.abs(a),Math.abs(b))===r&&ok(x0+a,y0+b)){at=[x0+a,y0+b];break out}
   sel=new Set([Engine.addPart(c,t,...at).id]);selW=null;change();
+  const X=at[0]*G*vw.k+vw.x,Z=at[1]*G*vw.k+vw.y,m=50*vw.k;if(X<m||Z<m||X>W-m||Z>H-m)fit();
 }
 function rotateSel(){for(const id of sel){const p=part(id);if(p)p.rot=(p.rot+1)%4}change()}
 // Întoarce piesa cu 180°, dar lasă firele unde sunt: exact ca atunci când o scoți și o pui invers.
@@ -1081,7 +1333,7 @@ window.addEventListener('keydown',e=>{
   if(e.altKey)return;
   const focusBtn=e.target.closest?.('button');
   if(k==='delete'||k==='backspace'){e.preventDefault();del()}
-  else if(k==='r')sel.size&&rotateSel();else if(k==='f')flip();else if(k==='s')setView(mem.view==='real'?'schema':'real');
+  else if(k==='r')sel.size&&rotateSel();else if(k==='f')flip();else if(k==='b')rail(!mem.rail);else if(k==='p')pause();else if(k==='s')setView(mem.view==='real'?'schema':'real');
   else if(k===' '&&!focusBtn){e.preventDefault();toggle(part([...sel][0]))}
   else if(k==='?')help();else if(k==='+'||k==='=')zoom(1.2);else if(k==='-')zoom(1/1.2);else if(k==='h')fit();
   else if(DIGIT.includes(k)&&PAL[DIGIT.indexOf(k)])addFree(PAL[DIGIT.indexOf(k)]);
@@ -1094,31 +1346,42 @@ const FIELDS={
   res:[{k:'R',l:'Rezistență',u:'Ω',min:1,max:1e6,log:1,lo:.01,hi:1e8,pre:[100,220,330,470,1000,10000]}],
   bulb:[{k:'R',l:'Rezistența filamentului',u:'Ω',min:1,max:1000,log:1,lo:.01,hi:1e6},{k:'P',l:'Putere nominală',u:'W',min:.1,max:100,log:1,lo:.001,hi:1e4}],
   pot:[{k:'k',l:'Poziția cursorului',u:'%',min:0,max:100,st:1,hi:100},{k:'R',l:'Rezistență totală',u:'Ω',min:100,max:1e6,log:1,lo:1,hi:1e8,pre:[1000,10000,100000]}],
+  cap:[{k:'C',l:'Capacitate',u:'F',min:1e-8,max:.1,log:1,lo:1e-12,hi:10,pre:[1e-7,1e-6,1e-5,1e-4,1e-3]}],
+  ind:[{k:'L',l:'Inductanță',u:'H',min:1e-4,max:20,log:1,lo:1e-7,hi:1000,pre:[.01,.1,1]}],
+  ac:[{k:'V',l:'Amplitudine (vârf)',u:'V',min:0,max:24,st:.1,hi:1000},{k:'f',l:'Frecvență',u:'Hz',min:.1,max:1e4,log:1,lo:.01,hi:1e6,pre:[1,50,1000]}],
   fuse:[{k:'Imax',l:'Se arde peste',u:'A',min:.01,max:10,log:1,lo:.001,hi:100,pre:[.1,.5,1,2]}],
 };
 let editKey='';
 const toS=(f,v)=>f.log?Math.log10(Math.max(v,f.min)):v;
 const nice=v=>Number(v.toPrecision(2));
 function dock(){
-  const p=sel.size===1&&part([...sel][0]),ed=$('edit'),k=p?[p.id,p.t,!!p.broken,p.p.on,p.p.pos,p.p.col].join():selW?'w'+selW:'n'+sel.size+c.parts.length;
+  const p=sel.size===1&&part([...sel][0]),ed=$('edit'),k=p?[p.id,p.t,!!p.broken,p.p.on,p.p.pos,p.p.col,p.p.wave,live&&chans()].join():selW?'w'+selW:'n'+sel.size+c.parts.length;
   if(k!==editKey){editKey=k;
     if(!p)ed.innerHTML=sel.size>1?`<h2>${sel.size} piese selectate</h2><p class="muted" style="margin-top:6px">Trage de oricare ca să le muți împreună.</p>`:selW?'<h2>Fir</h2><p class="muted" style="margin-top:6px">Trage de el ca să pornești o ramură nouă. <kbd>Delete</kbd> îl șterge.</p>':`<h2>Nicio piesă selectată</h2><p class="muted" style="margin-top:6px">Click pe o piesă ca să îi schimbi valoarea și să vezi ce se întâmplă în ea.</p>`;
     else ed.innerHTML=`<h2>${DEF[p.t].n}${p.t==='node'?'':' '+p.id}</h2>`+(p.broken?'<div class="row"><button class="btn pri" data-fix>Înlocuiește piesa arsă</button></div>':'')+
       (p.t==='sw'||p.t==='spdt'?`<div class="row"><button class="btn pri" data-tg>${p.t==='spdt'?'Schimbă poziția':p.p.on?'Deschide':'Închide'}</button><span class="muted" style="align-self:center">sau click pe piesă</span></div>`:'')+
       (p.t==='led'?`<div class="f"><label>Culoare</label><div class="pre">${Object.entries(LED).map(([n,d])=>`<button data-col="${n}" ${p.p.col===n?'style="border-color:var(--accent)"':''}><i style="background:${d.c}"></i>${d.n}</button>`).join('')}</div></div>`:'')+
+      (p.t==='ac'?`<div class="pre" style="margin-top:8px">${[['sin','Sinusoidă'],['patrat','Undă pătrată']].map(([w,n])=>`<button data-wave="${w}" ${p.p.wave===w?'style="border-color:var(--accent)"':''}>${n}</button>`).join('')}</div>`:'')+
+      (live&&!['node','gnd','pot','spdt','sw'].includes(p.t)?`<div class="pre" style="margin-top:8px"><span class="muted">Pe osciloscop:</span>${[['U','Tensiune'],['I','Curent']].map(([q,n])=>{const on=chans().some(x=>x[0]===p.id&&x[1]===q);return`<button data-ch="${q}" aria-pressed="${on}" ${on?'style="border-color:var(--accent)"':''}>${on?'✓ ':''}${n}</button>`}).join('')}</div>`:'')+
       (FIELDS[p.t]||[]).map(f=>`<div class="f"><label><span>${f.l}</span><input type="text" data-k="${f.k}" aria-label="${f.l} (${f.u})"/></label><input type="range" data-k="${f.k}" aria-label="${f.l}" min="${toS(f,f.min)}" max="${toS(f,f.max)}" step="${f.log?.01:f.st}"/>${f.pre?`<div class="pre">${f.pre.map(v=>`<button data-k="${f.k}" data-v="${v}">${fmt(v,f.u)}</button>`).join('')}</div>`:''}</div>`).join('')+
       (p.t==='node'?'<p class="muted" style="margin-top:6px">Punctul în care se întâlnesc mai multe fire.</p>':'');
   }
   if(p)for(const f of FIELDS[p.t]||[])for(const i of ed.querySelectorAll(`input[data-k=${f.k}]`)){if(i.type==='range'){if(document.activeElement!==i||!i.matches(':active'))i.value=toS(f,p.p[f.k])}else if(document.activeElement!==i){i.value=fmt(p.p[f.k],f.u);i.classList.remove('bad')}}
-  const lv=mem.lvl,head=t=>`<div class="hd"><h2>${t}</h2><div class="seg" role="group" aria-label="Nivelul explicației">${['Pe scurt','Formulă','Pas cu pas'].map((n,i)=>`<button data-l="${i+1}" class="${lv===i+1?'on':''}" aria-pressed="${lv===i+1}">${n}</button>`).join('')}</div></div>`;
+  const lv=mem.lvl;let hd='';const head=t=>{hd=`<div class="hd"><h2>${t}</h2><div class="seg" role="group" aria-label="Nivelul explicației">${['Pe scurt','Formulă','Pas cu pas'].map((n,i)=>`<button data-l="${i+1}" class="${lv===i+1?'on':''}" aria-pressed="${lv===i+1}">${n}</button>`).join('')}</div><button class="btn tab" data-s="scope" style="padding:3px 10px;font-size:12.5px">Osciloscop</button></div>`;return''};
   const ol=a=>a.length?`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`:'<p class="muted">Aici nu trece curent, deci nu e nimic de calculat.</p>';
   let h;
-  if(p){const x=Engine.explain(c,sol,p.id);h=head('Ce se întâmplă în '+(p.t==='node'?'nod':p.id))+`<p class="simple">${x.simple}</p>`+(lv>1?x.formula.map(f=>`<div class="fm">${f}</div>`).join(''):'')+(lv>2?ol(x.steps):'')}
+  if(p){const x=Engine.explain(c,sol,p.id,info);h=head('Ce se întâmplă în '+(p.t==='node'?'nod':p.id))+`<p class="simple">${x.simple}</p>`+(lv>1?x.formula.map(f=>`<div class="fm">${f}</div>`).join(''):'')+(lv>2?ol(x.steps):'')}
+  else if(live){
+    const G=c.parts.find(q=>q.t==='ac'),T=Object.entries(info.tau).filter(([,x])=>Number.isFinite(x.tau)&&x.R>1e-3&&x.R<1e9);
+    h=head('Circuitul întreg')+`<p class="simple">${G?'Tensiunea și curentul se schimbă mereu. Simularea merge cu încetinitorul, ca să le poți urmări pe osciloscop.':'Circuitul se schimbă în timp. Curbele de pe osciloscop arată cum ajunge, treptat, la starea finală.'}</p>`+
+      (lv>1?(G?`<div class="fm">T = 1 / f = ${fmt(1/G.p.f,'s')}</div>`:T.map(([k,x])=>`<div class="fm">τ(${k}) = ${x.C?'R · C':'L / R'} = <b>${fmt(x.tau,'s')}</b></div>`).join('')||'<div class="fm">Acum nu există un drum prin care să se încarce sau să se descarce.</div>'):'')+(lv>2?ol(Engine.analysisT(c,sol,info)):'');
+  }
   else{
     const B=c.parts.filter(q=>q.t==='bat'),I=B.reduce((t,q)=>t+Math.abs(sol.I[q.id]),0),one=B.length===1&&I>1e-8&&I<Engine.SHORT_A;
     h=head('Circuitul întreg')+`<p class="simple">${!c.parts.length?'Pune prima piesă pe masă: trage-o din bara de sus sau apasă o cifră.':one?`Bateria livrează ${fmt(I,'A')}. Pentru ea, tot circuitul arată ca o singură rezistență.`:I>1e-8?(I<Engine.SHORT_A?`Bateriile lucrează împreună. Click pe o piesă pentru detalii.`:'Curentul e periculos de mare. Vezi mesajul de sus.'):'Acum nu circulă curent. Mesajul de pe masa de lucru îți spune de ce.'}</p>`+
       (lv>1&&one?`<div class="fm">R<sub>echivalent</sub> = U / I = ${fmt(sol.U[B[0].id]&&Math.abs(sol.U[B[0].id]),'V')} / ${fmt(I,'A')} = <b>${fmt(Math.abs(sol.U[B[0].id])/I,'Ω')}</b></div>`:'')+(lv>2&&c.parts.length?ol(Engine.analysis(c,sol)):'');
   }
+  if($('whyH').dataset.h!==hd){$('whyH').innerHTML=hd;$('whyH').dataset.h=hd}
   if($('why').dataset.h!==h){$('why').innerHTML=h;$('why').dataset.h=h}
 }
 const setProp=(k,v)=>{const p=part([...sel][0]);if(!p)return;p.p[k]=v;update()};
@@ -1131,8 +1394,61 @@ $('edit').addEventListener('focusout',()=>setTimeout(dock));
 $('edit').addEventListener('focusin',e=>{if(e.target.type==='text')e.target.select()});
 $('edit').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.type==='text'){e.target.blur();svg.focus()}});
 $('edit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=part([...sel][0]);if(!p)return;
-  if('fix'in b.dataset){delete p.broken;change()}else if('tg'in b.dataset)toggle(p);else if(b.dataset.col){p.p.col=b.dataset.col;change()}else if(b.dataset.v){setProp(b.dataset.k,+b.dataset.v);commit()}});
-$('why').addEventListener('click',e=>{const l=e.target.dataset.l;if(l){mem.lvl=+l;save();dock()}});
+  if('fix'in b.dataset){delete p.broken;change()}else if('tg'in b.dataset)toggle(p);else if(b.dataset.ch)channel(p.id,b.dataset.ch);else if(b.dataset.wave){p.p.wave=b.dataset.wave;change()}else if(b.dataset.col){p.p.col=b.dataset.col;change()}else if(b.dataset.v){setProp(b.dataset.k,+b.dataset.v);commit()}});
+$('whyH').addEventListener('click',e=>{const l=e.target.dataset.l;if(l){mem.lvl=+l;save();dock()}});
+
+/* ── osciloscopul ── */
+const TRACE={dark:['#fbbf24','#38bdf8','#f472b6','#4ade80'],light:['#a86400','#0272ad','#c0267e','#12843c']};
+let chKey='',curX=null;
+function channel(id,q){
+  const l=clone(chans()),i=l.findIndex(x=>x[0]===id&&x[1]===q);if(i>=0)l.splice(i,1);else{if(l.length>=4)return toast('Osciloscopul are 4 canale. Scoate unul cu un click pe el.');l.push([id,q])}
+  c.scope=l;update();commit();
+}
+function scopeUI(){
+  const d=$('dock');d.classList.toggle('t',live);d.classList.toggle('sc',mem.tab==='scope');d.classList.toggle('both',d.clientWidth>=980);if(!live)return;
+  const k=JSON.stringify(chans())+mem.theme;if(k!==chKey){if(chKey&&k.slice(0,k.lastIndexOf(']'))!==chKey.slice(0,chKey.lastIndexOf(']')))buf=[];chKey=k;
+    $('chips').innerHTML=chans().map(([id,q],i)=>`<button class="chp" data-i="${i}" title="Scoate canalul"><i style="background:${TRACE[mem.theme][i]}"></i>${q==='U'?'Tensiune':'Curent'} ${id}: <b></b></button>`).join('')||'<span class="muted">Selectează o piesă și alege ce să apară aici.</span>'}
+  $('sPause').textContent=paused?'Continuă':'Pauză';$('sSpd').textContent=speed===1?'timp real':`1 s = ${fmt(speed,'s')}`;chipVals();drawScope();
+}
+// Valorile din etichete: la poziția mouse-ului, dacă e pe grafic; altfel cele de acum.
+function rowAt(){if(curX===null||!buf.length)return null;const t=tm-speed*8*(1-curX);return buf.reduce((m,r)=>Math.abs(r[0]-t)<Math.abs(m[0]-t)?r:m)}
+function chipVals(){
+  const row=rowAt(),T=info?.f?1/info.f:0;
+  $('chips').querySelectorAll('.chp b').forEach((e,i)=>{const x=chans()[i];if(!x)return;const u=x[1]==='U'?'V':'A';let t=fmt(row?row[i+1]:val(sol,x),u);
+    if(T&&!row){const a=buf.filter(r=>r[0]>tm-T);if(a.length>20&&tm>T)t=`vârf ${fmt(Math.max(...a.map(r=>Math.abs(r[i+1]))),u)} · ef. ${fmt(Math.sqrt(a.reduce((s,r)=>s+r[i+1]**2,0)/a.length),u)}`}
+    if(e.textContent!==t)e.textContent=t});
+}
+function drawScope(){
+  const cv=$('cv'),W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;const k=devicePixelRatio||1;if(cv.width!==Math.round(W*k)||cv.height!==Math.round(H*k)){cv.width=Math.round(W*k);cv.height=Math.round(H*k)}
+  const g=cv.getContext('2d'),cs=getComputedStyle(document.documentElement),col=n=>cs.getPropertyValue(n).trim(),ch=chans(),span=speed*8,t0=tm-span,L=58,R=8;
+  g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,W,H);g.font='11px system-ui,sans-serif';
+  const rows=['U','I'].filter(q=>ch.some(x=>x[1]===q)),X=t=>L+(t-t0)/span*(W-L-R),B=16;
+  g.strokeStyle=col('--line');g.lineWidth=1;g.beginPath();for(let i=Math.ceil(t0/speed);i*speed<=tm;i++){if(i<0)continue;const x=Math.round(X(i*speed))+.5;g.moveTo(x,4);g.lineTo(x,H-B)}g.stroke();
+  // Tensiunile și curenții au grafice separate: același timp, scări diferite.
+  rows.forEach((q,ri)=>{
+    const h=(H-B-4)/rows.length,y0=4+ri*h+7,y1=4+(ri+1)*h-8,id=ch.map((x,i)=>x[1]===q?i:-1).filter(i=>i>=0);
+    let lo=0,hi=0;for(const r of buf)if(r[0]>=t0)for(const i of id){const v=r[i+1];if(v<lo)lo=v;if(v>hi)hi=v}
+    const top=v=>v<=1e-9?0:(e=>[1,1.5,2,3,5,7.5,10].find(m=>m*e>=v*.999)*e)(10**Math.floor(Math.log10(v)));
+    hi=top(hi);lo=-top(-lo);if(info?.f&&lo<0&&hi>0){hi=Math.max(hi,-lo);lo=-hi}if(hi-lo<1e-9)hi=1;if(lo<0&&hi>0){if(hi<-lo*.15)hi=0;else if(-lo<hi*.15)lo=-hi*.15}
+    const Yv=v=>y1-(v-lo)/(hi-lo)*(y1-y0),u=q==='U'?'V':'A';
+    g.fillStyle=col('--muted');g.textAlign='right';g.textBaseline='middle';g.strokeStyle=col('--line2');
+    for(const v of[hi,0,lo]){if(v&&v===lo&&lo===-hi*.15)continue;const y=Yv(v);g.globalAlpha=v?.5:1;g.beginPath();g.moveTo(L,Math.round(y)+.5);g.lineTo(W-R,Math.round(y)+.5);g.stroke();g.globalAlpha=1;g.fillText(fmt(v,u),L-6,y)}
+    g.save();g.beginPath();g.rect(L,y0-3,W-L-R,y1-y0+6);g.clip();g.lineWidth=2;g.lineJoin='round';
+    const every=Math.max(1,Math.floor(buf.length/(W*2)));
+    for(const i of id){g.strokeStyle=TRACE[mem.theme][i];g.beginPath();let first=true;for(let j=0;j<buf.length;j+=every){const r=buf[j];if(r[0]<t0-span*.02)continue;first?g.moveTo(X(r[0]),Yv(r[i+1])):g.lineTo(X(r[0]),Yv(r[i+1]));first=false}g.stroke()}
+    g.restore();
+  });
+  const row=rowAt();if(row){g.strokeStyle=col('--text');g.globalAlpha=.6;g.beginPath();g.moveTo(X(row[0]),4);g.lineTo(X(row[0]),H-B);g.stroke();g.globalAlpha=1}
+  g.fillStyle=col('--muted');g.textAlign='left';g.textBaseline='alphabetic';g.fillText(`o diviziune = ${fmt(speed,'s')}`,L,H-3);g.textAlign='right';g.fillText('acum',W-R,H-3);
+}
+function pause(v=!paused){if(!live)return;paused=v;scopeUI()}
+$('dock').addEventListener('click',e=>{
+  const a=e.target.closest('[data-s]')?.dataset.s,chip=e.target.closest('.chp');if(chip){const x=chans()[chip.dataset.i];if(x)channel(...x);return}
+  if(a==='why'||a==='scope'){mem.tab=a;save();scopeUI()}else if(a==='pause')pause();else if(a==='zero'){const s=speed,u=autoSpd;resetTime();speed=s;autoSpd=u;update()}
+  else if(a==='slow'||a==='fast'){autoSpd=false;const l=[];for(let x=-6;x<=1;x++)for(const m of[1,2,5])l.push(Number((m*10**x).toPrecision(1)));const i=l.reduce((b,v,j)=>Math.abs(Math.log(v/speed))<Math.abs(Math.log(l[b]/speed))?j:b,0);speed=l[Math.max(0,Math.min(l.length-1,i+(a==='fast'?1:-1)))];buf=[];scopeUI()}
+});
+$('cv').onpointermove=e=>{const r=$('cv').getBoundingClientRect();curX=Math.max(0,Math.min(1,(e.clientX-r.left-58)/(r.width-66)));chipVals();drawScope()};
+$('cv').onpointerleave=()=>{curX=null;chipVals();drawScope()};
 
 /* ── mesajele „de ce” ── */
 let dg=[];
@@ -1145,10 +1461,17 @@ function status(){
 $('status').onclick=e=>{const b=e.target.closest('.dg');if(!b)return;const ids=dg[b.dataset.i].ids.filter(part);if(ids.length){sel=new Set(ids);selW=null;update()}};
 
 /* ── lecția ── */
-function goals(){
-  const l=lesson();if(!l)return;
-  const q=Engine.probe(c,{view:mem.view}),r=l.goals.map((g,i)=>{let ok=false;try{ok=!!g.f(q)}catch{}if(g.once&&ok)once[i]=true;return ok||!!once[i]});
-  const was=solved;solved=r.every(Boolean);
+let lastR=[];
+// tick = doar obiectivele care urmăresc simularea în curs; celelalte depind numai de circuit, nu de moment.
+function goals(tick){
+  const l=lesson();if(!l||(tick&&!l.goals.some(g=>g.live)))return;
+  const q=tick?null:Engine.probe(c,{view:mem.view}),now=live?Engine.facade(c,sol,{}):null;
+  const had=Object.keys(once).length,r=l.goals.map((g,i)=>{
+    if(g.live){if(tick&&now&&!once[i]&&l.goals.slice(0,i).every((x,j)=>!x.live||once[j]))try{if(g.f(now))once[i]=true}catch{}return!!once[i]}
+    if(tick)return!!lastR[i];
+    let ok=false;try{ok=!!g.f(q)}catch{}if(g.once&&ok)once[i]=true;return ok||!!once[i]});
+  if(tick&&Object.keys(once).length===had)return; // rulează la fiecare cadru: un fulger durează puțin
+  const was=solved;lastR=r;solved=r.every(Boolean);
   document.querySelectorAll('.goal').forEach((e,i)=>{e.classList.toggle('ok',r[i]);e.firstChild.textContent=r[i]?'✓':''});
   if(solved&&!was&&!drag&&!mem.done[l.id]){mem.done[l.id]=1;save();nav();toast('Misiune îndeplinită!')}
   const w=$('win');if(w){w.hidden=!solved&&!mem.done[l.id];if(solved&&!was&&!drag)w.scrollIntoView({block:'nearest'})}
@@ -1169,16 +1492,16 @@ $('lesson').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=
   else({hint(){hints++;renderLesson();goals()},sol(){const s=Engine.read(l.sol);c=s;sel.clear();selW=null;change();fit()},prev(){open(LESSONS[i-1].id)},next(){open(LESSONS[i+1]?.id||'atelier')}})[b.dataset.a]?.()};
 function nav(){
   const n=LESSONS.filter(l=>mem.done[l.id]).length;$('progT').textContent=`${n} din ${LESSONS.length} misiuni îndeplinite`;$('progB').style.width=100*n/LESSONS.length+'%';
-  $('nav').innerHTML=MODULES.map(m=>{const ls=LESSONS.filter(l=>l.m===m.id);return`<div class="mod"><span>${m.icon}</span><span>${m.t}</span><span>${ls.filter(l=>mem.done[l.id]).length}/${ls.length}</span></div>`+ls.map(l=>`<button class="les ${l.id===mem.cur?'on':''} ${mem.done[l.id]?'done':''}" data-l="${l.id}" ${l.id===mem.cur?'aria-current="page"':''}><i>${mem.done[l.id]?'✓':''}</i>${l.t}</button>`).join('')}).join('');
+  $('nav').innerHTML=MODULES.map(m=>{const ls=LESSONS.filter(l=>l.m===m.id);return`<div class="mod" title="${m.t}"><span>${m.icon}</span><span>${m.t}</span><span>${ls.filter(l=>mem.done[l.id]).length}/${ls.length}</span></div>`+ls.map(l=>`<button class="les ${l.id===mem.cur?'on':''} ${mem.done[l.id]?'done':''}" data-l="${l.id}" title="${l.t}" aria-label="${l.t}${mem.done[l.id]?', îndeplinită':''}" ${l.id===mem.cur?'aria-current="page"':''}><i>${mem.done[l.id]?'✓':LESSONS.indexOf(l)+1}</i><span>${l.t}</span></button>`).join('')}).join('');
   $('shop').classList.toggle('on',!lesson());
 }
-$('nav').onclick=e=>{const b=e.target.closest('.les');if(b)open(b.dataset.l)};$('shop').onclick=()=>open('atelier');
+$('nav').onclick=e=>{const b=e.target.closest('.les');if(!b)return;open(b.dataset.l);if(!mem.rail&&matchMedia('(max-width:1180px)').matches)rail(true)};$('shop').onclick=()=>open('atelier');
 const SHOP='E1 bat 0 0 3 V=9; K1 sw 5 -4 0; L1 bulb 10 0 1 | E1.1-K1.0 K1.1-L1.0 L1.1-E1.0';
-function load(x){c=x;sel.clear();selW=null;draft=null;drag=null;plan=[];$('menu').hidden=true;editKey='';update();fit()}
+function load(x){c=x;resetTime();chKey='';sel.clear();selW=null;draft=null;drag=null;plan=[];$('menu').hidden=true;editKey='';update();fit()}
 function open(id){
   mem.cur=LESSONS.some(l=>l.id===id)?id:'atelier';hints=0;once={};solved=false;hist=[];hi=-1;const l=lesson();
   for(const b of['bEx','bSave','bLoad'])$(b).hidden=!!l;$('bReset').textContent=l?'Ia-o de la capăt':'Golește masa';
-  renderLesson();$('lesson').scrollTop=0;load(Engine.sanitize(mem.circ[mem.cur])||Engine.read(l?l.start:SHOP));commit();nav();
+  renderLesson();layout();$('lesson').scrollTop=0;load(Engine.sanitize(mem.circ[mem.cur])||Engine.read(l?l.start:SHOP));commit();nav();
   document.querySelector('.les.on')?.scrollIntoView({block:'nearest'});
 }
 
@@ -1188,13 +1511,25 @@ function setView(v){mem.view=v;save();chrome();update()}
 function chrome(){
   document.documentElement.dataset.theme=mem.theme;document.querySelectorAll('#view button').forEach(b=>{b.classList.toggle('on',b.dataset.v===mem.view);b.setAttribute('aria-pressed',b.dataset.v===mem.view)});
   $('bVals').classList.toggle('on',mem.vals);$('bVals').setAttribute('aria-pressed',mem.vals);$('bFlow').textContent=mem.flow>0?'Curent: + → −':mem.flow<0?'Electroni: − → +':'Curent: ascuns';$('bFlow').classList.toggle('on',!!mem.flow);
-  $('palette').innerHTML=PAL.map((t,i)=>{const p={id:'',t,rot:0,p:{...DEF[t].p,...(t==='bulb'?{}:{})}};return`<button class="pal" data-t="${t}" title="${DEF[t].n}: trage pe masă sau click">${i<10?`<kbd>${DIGIT[i]}</kbd>`:''}<svg viewBox="-42 -${t==='gnd'?14:26} 84 52">${art(p,null)}</svg>${DEF[t].n}</button>`}).join('');
+  $('palette').innerHTML=PAL.map((t,i)=>{const p={id:'',t,rot:0,p:{...DEF[t].p,...(t==='bulb'?{}:{})}};return`<button class="pal" data-t="${t}" title="${DEF[t].n}: trage pe masă sau click">${i<10?`<kbd>${DIGIT[i]}</kbd>`:''}<svg viewBox="-42 -${t==='gnd'?14:26} 84 52">${art(p,null)}</svg><span class="w">${DEF[t].n}</span><span class="s">${SHORT[t]||DEF[t].n}</span></button>`}).join('');
 }
 $('palette').addEventListener('pointerdown',e=>{const b=e.target.closest('.pal');if(b&&!e.button){hideMenu();draft=null;drag={kind:'new',t:b.dataset.t,s:[e.clientX,e.clientY]}}});
 $('palette').addEventListener('keydown',e=>{const b=e.target.closest('.pal');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();addFree(b.dataset.t)}});
 $('view').onclick=e=>{const v=e.target.dataset.v;if(v)setView(v)};
 $('bVals').onclick=()=>{mem.vals=!mem.vals;save();chrome();draw()};$('bFlow').onclick=()=>{mem.flow=mem.flow>0?-1:mem.flow<0?0:1;save();chrome();draw()};
-$('bTheme').onclick=()=>{mem.theme=mem.theme==='dark'?'light':'dark';save();chrome()};$('bSide').onclick=()=>{$('app').classList.toggle('noside');fit()};
+$('bTheme').onclick=()=>{mem.theme=mem.theme==='dark'?'light':'dark';save();chrome();scopeUI()};$('bSide').onclick=()=>rail(!mem.rail);
+function rail(v){mem.rail=v;save();layout();document.querySelector('.les.on')?.scrollIntoView({block:'nearest'})}
+// Lățimea lecției: 0 = cea implicită; altfel cea aleasă, cât să rămână loc și de masa de lucru.
+function layout(){
+  $('app').classList.toggle('rail',mem.rail);$('bSide').setAttribute('aria-expanded',!mem.rail);$('grip').hidden=!lesson();
+  $('lesson').style.width=mem.lw?Math.max(260,Math.min(mem.lw,$('lesson').parentElement.clientWidth-420))+'px':'';
+}
+{const g=$('grip');let on=null;
+  g.onpointerdown=e=>{if(e.button)return;on=[e.clientX,$('lesson').offsetWidth];g.setPointerCapture(e.pointerId);g.classList.add('on');e.preventDefault()};
+  g.onpointermove=e=>{if(on&&e.clientX!==on[0]){mem.lw=Math.max(260,on[1]+e.clientX-on[0]);layout()}};
+  g.onpointerup=g.onpointercancel=()=>{if(!on)return;on=null;g.classList.remove('on');if(mem.lw)mem.lw=$('lesson').offsetWidth;save()};
+  g.ondblclick=()=>{mem.lw=0;layout();save()};
+  g.onkeydown=e=>{const d={ArrowLeft:-24,ArrowRight:24}[e.key];if(d){e.preventDefault();mem.lw=$('lesson').offsetWidth+d;layout();save()}}}
 $('bUndo').onclick=()=>go(-1);$('bRedo').onclick=()=>go(1);$('zIn').onclick=()=>zoom(1.25);$('zOut').onclick=()=>zoom(.8);$('zFit').onclick=fit;
 $('bReset').onclick=()=>{const l=lesson();load(l?Engine.read(l.start):{parts:[],wires:[]});once={};solved=false;goals();commit();toast(l?'Circuit resetat. Ctrl+Z îl aduce înapoi.':'Masa e goală. Ctrl+Z aduce circuitul înapoi.')};
 $('bSave').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(c,null,1)],{type:'application/json'}));a.download='circuit.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
@@ -1205,13 +1540,14 @@ $('bEx').onclick=()=>{dlg.innerHTML=`<h2>Exemple</h2><p class="muted" style="mar
   dlg.querySelector('.ex').onclick=e=>{const l=LESSONS.find(x=>x.id===e.target.dataset.e);if(l){dlg.close();load(Engine.read(l.sol));commit()}}};
 function help(){
   const r=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`,k=s=>s.split('+').map(x=>`<kbd>${x}</kbd>`).join(' + ');
-  dlg.innerHTML=`<h2>Cum lucrezi</h2><table>${[['Leagă două piese','Trage de la un capăt la altul sau click pe unul, apoi pe celălalt'],['Ramură nouă','Trage direct dintr-un fir'],['Piesă la capătul firului','Lasă firul în gol și alege din meniu'],['Inserează în serie','Lasă piesa peste un fir'],['Adaugă rapid','Cifrele '+k('1')+' – '+k('0')+' sau dublu-click pe masă'],['Rotește / inversează capetele',k('R')+' / '+k('F')],['Duplică / copiază / lipește',k('Ctrl+D')+', '+k('Ctrl+C')+', '+k('Ctrl+V')],['Anulează / refă',k('Ctrl+Z')+', '+k('Ctrl+Y')],['Piese sau schemă',k('S')],['Acționează întrerupătorul','Click pe el sau '+k('Space')],['Selectează mai multe',k('Shift')+' + click sau '+k('Shift')+' + trage'],['Mută masa / mărește / încadrează','Trage de fundal / rotița / '+k('H')]].map(x=>r(...x)).join('')}</table>
+  dlg.innerHTML=`<h2>Cum lucrezi</h2><table>${[['Leagă două piese','Trage de la un capăt la altul sau click pe unul, apoi pe celălalt'],['Ramură nouă','Trage direct dintr-un fir'],['Piesă la capătul firului','Lasă firul în gol și alege din meniu'],['Inserează în serie','Lasă piesa peste un fir'],['Adaugă rapid','Cifrele '+k('1')+' – '+k('0')+' sau dublu-click pe masă'],['Rotește / inversează capetele',k('R')+' / '+k('F')],['Duplică / copiază / lipește',k('Ctrl+D')+', '+k('Ctrl+C')+', '+k('Ctrl+V')],['Anulează / refă',k('Ctrl+Z')+', '+k('Ctrl+Y')],['Piese sau schemă',k('S')],['Pauză în timp',k('P')],['Restrânge cuprinsul',k('B')],['Lățește lecția','Trage de marginea ei din dreapta'],['Acționează întrerupătorul','Click pe el sau '+k('Space')],['Selectează mai multe',k('Shift')+' + click sau '+k('Shift')+' + trage'],['Mută masa / mărește / încadrează','Trage de fundal / rotița / '+k('H')]].map(x=>r(...x)).join('')}</table>
   <p class="muted" style="margin-top:12px">Firele, ampermetrul și întrerupătorul sunt ideale (0 Ω). Becul are rezistență constantă, iar un bec real are mai puțin la rece. Progresul se salvează în acest browser.</p><div class="row"><button class="btn pri" data-x>Am înțeles</button></div>`;dlg.showModal();
 }
 $('bHelp').onclick=help;
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3200)}
-let rw;new ResizeObserver(()=>{const w=$('stage').clientWidth;if(rw&&rw!==w)camera();rw=w}).observe($('stage'));
-if(matchMedia('(max-width:1180px)').matches)$('app').classList.add('noside');
+let rw;new ResizeObserver(()=>{const w=$('stage').clientWidth,h=$('stage').clientHeight;if(rw&&(rw[0]!==w||rw[1]!==h)){if(auto)fit();else{vw.x+=(w-rw[0])/2;vw.y+=(h-rw[1])/2;camera()}}rw=[w,h]}).observe($('stage'));
+addEventListener('resize',layout);
+new ResizeObserver(()=>{$('palette').classList.toggle('tight',$('palette').clientWidth<1150);scopeUI()}).observe($('dock'));
 chrome();open(mem.cur);
 })();
 </script>

@@ -52,7 +52,7 @@ test('voltmetrul ideal citește tensiunea pe un întrerupător deschis', () => {
   close(s.U.V1, 9); assert.equal(s.I.R1, 0);
   assert.equal(solve(read('E1 bat 0 0 3; V1 vm 9 0 1 | E1.1-V1.0')).U.V1, null);
 });
-test('regim tranzitoriu (pentru etapa 2): RC și RL după o constantă de timp', () => {
+test('regim tranzitoriu: RC și RL după o constantă de timp', () => {
   const run = (c, dt, n) => { let st = {}, s; for (let i = 0; i < n; i++) { s = solve(c, { dt, state: st }); st = s.state; } return s; };
   close(run(read('E1 bat 0 0 3 V=10; R1 res 5 -4 0 R=1000; C1 cap 10 0 1 C=0.001 | E1.1-R1.0 R1.1-C1.0 C1.1-E1.0'), .001, 1000).U.C1, 10 * (1 - Math.exp(-1)), .002);
   close(run(read('E1 bat 0 0 3 V=10; R1 res 5 -4 0 R=10; B1 ind 10 0 1 L=1 | E1.1-R1.0 R1.1-B1.0 B1.1-E1.0'), 1e-4, 1000).I.B1, 1 - Math.exp(-1), .002);
@@ -95,10 +95,15 @@ test('lecțiile: pornirea nu e rezolvată, soluția e', () => {
   assert.equal(new Set(LESSONS.map(l => l.id)).size, LESSONS.length);
   for (const l of LESSONS) {
     assert.ok(MODULES.some(m => m.id === l.m)); assert.ok(l.quiz.a[l.quiz.ok]);
-    const run = (src, view) => { const q = probe(read(src), { view }); return l.goals.map(g => !!g.f(q)); };
+    const run = (src, view) => {
+      const q = probe(read(src), { view });
+      const live = l.act ? q.tran({ T: l.act.at(-1)[0] + 1, n: 600, ev: l.act }).map(o => Engine.facade(o.c, o.s, {})) : [];
+      // obiectivele live se îndeplinesc în ordine, ca în interfață; la pornire nu acționează nimeni
+      return l.goals.map(g => g.live ? src === l.sol && live.some(x => g.f(x)) : !!g.f(q));
+    };
     assert.ok(run(l.sol, 'schema').every(Boolean), `${l.id} soluție: ${run(l.sol, 'schema')}`);
     assert.ok(!run(l.start, 'real').every(Boolean), `${l.id} e rezolvată din start`);
-    for (const g of l.goals) assert.doesNotThrow(() => g.f(probe({ parts: [], wires: [] })), `${l.id} pe masă goală`);
+    for (const g of l.goals) assert.doesNotThrow(() => assert.ok(!g.f(probe({ parts: [], wires: [] }))), `${l.id} pe masă goală`);
   }
 });
 test('explicații fără NaN/undefined', () => {
@@ -116,4 +121,37 @@ test('import: refuză date greșite, curăță valori', () => {
   assert.equal(Engine.sanitize({ parts: [{ id: '<img>', t: 'bat', x: 0, y: 0 }], wires: [] }), null);
   assert.equal(Engine.sanitize({ parts: [{ id: 'R1', t: 'constructor', x: 0, y: 0 }], wires: [] }), null);
   assert.equal(Engine.sanitize({ parts: [{ id: 'R1', t: 'res', x: 0, y: 0, p: { R: 'x' } }], wires: [] }).parts[0].p.R, 100);
+});
+
+test('curent alternativ: amplitudine, valoare eficace, defazaj RC', () => {
+  const q = probe(read('G1 ac 0 0 3 V=10 f=50; R1 res 5 -4 0 R=1000; C1 cap 10 0 1 C=0.000003183 | G1.1-R1.0 R1.1-C1.0 C1.1-G1.0'));
+  close(q.wave(q.all('ac')[0]).rms, 10 / Math.SQRT2, .01); close(q.wave(q.all('cap')[0]).amp, 10 / Math.SQRT2, .01);
+});
+test('oscilația LC își păstrează amplitudinea și frecvența', () => {
+  const c = read('C1 cap 0 0 1 C=0.0001; B1 ind 6 0 1 L=0.1 | C1.0-B1.0 C1.1-B1.1'), T = 2 * Math.PI * Math.sqrt(1e-5);
+  let st = { C1: { v: 10, i: 0 } }, s; st.C1.i = 0;
+  for (let i = 0; i < 1000; i++) { s = solve(c, { dt: T / 200, state: st, theta: .55 }); st = s.state; }
+  assert.ok(s.U.C1 > 9 && s.U.C1 < 10.1, `după 5 perioade: ${s.U.C1}`);
+});
+test('constanta de timp: serie, paralel, circuit deschis', () => {
+  const i = src => Engine.timeInfo(read(src)).tau;
+  close(i(LESSONS.find(l => l.id === 'tau').sol).C1.tau, 2); close(i(LESSONS.find(l => l.id === 'cond-paralel').sol).C1.tau, 3);
+  close(i(LESSONS.find(l => l.id === 'bobina').sol).B1.tau, 1); assert.equal(i(LESSONS.find(l => l.id === 'rezervor').start).C1.tau, Infinity);
+});
+test('vârful de tensiune al bobinei la deschidere: I · R', () => {
+  const l = LESSONS.find(l => l.id === 'scanteie'), v = probe(read(l.sol)).tran({ T: 4.2, n: 8000, ev: l.act }).map(o => Math.abs(o.s.U.L1));
+  close(Math.max(...v), 27, .03);
+});
+test('osciloscopul și generatorul supraviețuiesc salvării, valorile stricate nu', () => {
+  const c = read(LESSONS.find(l => l.id === 'rezonanta').sol); assert.deepEqual(Engine.sanitize(clone(c)), c);
+  const x = Engine.sanitize({ parts: [{ id: 'G1', t: 'ac', x: 0, y: 0, p: { f: 0, wave: '<b>' } }], wires: [], scope: [['G1', 'U'], ['X9', 'U'], ['G1', 'Z']] });
+  assert.equal(x.parts[0].p.f, 50); assert.equal(x.parts[0].p.wave, 'sin'); assert.deepEqual(x.scope, [['G1', 'U']]);
+  assert.equal(parse('4,7 µF'), 4.7e-6); assert.equal(parse('50 Hz'), 50); assert.equal(parse('100mH'), .1); assert.equal(fmt(3e-7, 'F'), '300 nF');
+});
+test('diagnostic în timp: încărcare, deconectat cu sarcină, vârf de curent', () => {
+  const l = LESSONS.find(l => l.id === 'blitz'), o = probe(read(l.sol)).tran({ T: 6.2, n: 1200, ev: l.act });
+  const d = x => diagnose(x.c, x.s).map(m => m.t).join(' ');
+  assert.match(d(o[200]), /C1<\/b> se încarcă/); assert.match(d(o.at(-1)), /C1<\/b> alimentează circuitul/);
+  const c = read('E1 bat 0 0 3 V=9; C1 cap 8 0 1 C=0.001 | E1.1-C1.0 C1.1-E1.0');
+  assert.match(diagnose(c, settle(c, { dt: 1e-4, theta: 1 }).s)[0].t, /Vârf de curent/);
 });
