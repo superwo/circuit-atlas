@@ -155,3 +155,41 @@ test('diagnostic în timp: încărcare, deconectat cu sarcină, vârf de curent'
   const c = read('E1 bat 0 0 3 V=9; C1 cap 8 0 1 C=0.001 | E1.1-C1.0 C1.1-E1.0');
   assert.match(diagnose(c, settle(c, { dt: 1e-4, theta: 1 }).s)[0].t, /Vârf de curent/);
 });
+const sol = id => read(LESSONS.find(l => l.id === id).sol), start = id => read(LESSONS.find(l => l.id === id).start);
+test('diodă: cădere directă, blocare, ardere fără limitare', () => {
+  const s = solve(sol('dioda')); assert.ok(s.U.D1 > .65 && s.U.D1 < .95, `${s.U.D1}`); assert.ok(s.converged);
+  assert.equal(settle(read('E1 bat 0 0 3 V=9; D1 dio 8 0 1 | E1.1-D1.0 D1.1-E1.0')).burned[0].id, 'D1');
+});
+test('tranzistor: β în zona activă, saturație, conservarea curentului', () => {
+  const s = solve(sol('beta')), [c, b] = s.ei.Q1; close(c.I / b.I, 100, .001); close(s.I.Q1, .02, .02);
+  const t = solve(sol('npn')); assert.ok(t.U.Q1 < .3 && t.converged); assert.equal(Engine.modeOf(sol('npn').parts.find(p => p.id === 'Q1'), t), 'saturat');
+  close(Math.abs(t.I.E1), t.I.L1 + t.I.K1, 1e-4);
+  const p = solve(sol('pnp')); assert.ok(p.I.Q1 > .28 && p.U.Q1 < .3 && p.converged); close(Math.abs(p.I.E1), p.I.Q1 + p.ei.Q1[1].I, 1e-4);
+});
+test('MOSFET: zona de saturație respectă legea pătratică', () => {
+  const s = solve(read('E1 bat 0 0 3 V=9; E2 bat 8 4 3 V=2.5; R1 res 16 -5 1 R=10; Q1 nmos 16 1 0 | E1.1-R1.0 R1.1-Q1.0 Q1.1-E1.0 E2.1-Q1.2 E2.0-E1.0'));
+  close(s.I.Q1, .125, .001); assert.ok(s.converged);
+});
+test('amplificator op.: câștig, saturație, histerezis', () => {
+  close(solve(sol('inversor')).U.AO1, -5, .001);
+  const c = sol('inversor'); c.parts.find(p => p.id === 'E1').p.V = 5; close(solve(c).U.AO1, -12, .02);
+  const h = 'AO1 op 13 0 0; R2 res 13 5 0 R=10000; R3 res 10 9 1 R=10000; E1 bat 4 4 3 V=1; GND1 gnd 10 13 0 | AO1.1-R2.0 R2.1-AO1.2 R3.0-R2.0 R3.1-GND1.0 E1.1-AO1.0 E1.0-GND1.0';
+  assert.ok(solve(read(h), { state: { AO1: { reg: 1 } } }).U.AO1 > 11); assert.ok(solve(read(h), { state: { AO1: { reg: -1 } } }).U.AO1 < -11);
+});
+test('toate lecțiile converg, și static, și în timp', () => {
+  for (const l of LESSONS) for (const src of [l.start, l.sol]) {
+    const c = read(src); assert.ok(settle(c).s.converged, l.id);
+    if (Engine.isTime(c)) { const T = Engine.timeInfo(c).span * 2; assert.ok(probe(c).tran({ T, n: 200 }).every(o => o.s.converged), l.id + ' în timp'); }
+  }
+});
+test('dioda rezistă la vârful de încărcare, oricând ai adăuga condensatorul, dar nu la un scurtcircuit', () => {
+  for (let k = 0; k < 10; k++) {
+    const r = probe(start('filtraj')).tran({ T: .1, n: 1000, ev: [[.02 + k * .002, c => { const p = Engine.addPart(c, 'cap', 50, 50, 1, { C: .001 }); Engine.connect(c, [p.id, 0], ['R1', 0]); Engine.connect(c, [p.id, 1], ['R1', 1]); }]] });
+    assert.ok(!r.at(-1).c.parts.some(p => p.broken), `la ${k}`);
+  }
+  const s = probe(start('filtraj')).tran({ T: .1, n: 1000, ev: [[.02, c => Engine.connect(c, ['R1', 0], ['R1', 1])]] });
+  assert.ok(s.at(-1).c.parts.some(p => p.broken));
+});
+test('sursa de semnal a unui amplificator nu e raportată ca circuit deschis', () => {
+  const c = sol('neinversor'); assert.doesNotMatch(diagnose(c, settle(c, { dt: 1e-4, t: .005, theta: 1 }).s).map(d => d.t).join(), /nu e închis/);
+});
