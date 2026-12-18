@@ -240,3 +240,23 @@ test('piesele digitale supraviețuiesc salvării, butonul se salvează neapăsat
   for (const id of ['cronometru', 'registru', 'vot']) assert.deepEqual(Engine.sanitize(clone(sol(id))), sol(id));
   const c = sol('pulldown'); c.parts.find(p => p.t === 'btn').p.on = true; assert.equal(Engine.sanitize(clone(c)).parts.find(p => p.t === 'btn').p.on, false);
 });
+
+/* ── borna ── */
+const DIV = 'E1 bat 0 6 3 V=12; R1 res 8 2 1 R=1000; R2 res 8 10 1 R=1000; X1 out 14 6 0 | E1.1-R1.0 R1.1-R2.0 R2.1-E1.0 X1.0-R2.0';
+test('borna: tensiunea față de masă, fără să încarce circuitul', () => {
+  const s = solve(read(DIV));close(s.U.X1, 6); close(s.I.E1, .006); assert.equal(s.I.X1, 0);
+  // Cu masa la mijlocul divizorului, aceeași bornă arată 0 V, iar una la borna − arată −6 V.
+  const m = solve(read(DIV.replace(' |', '; X2 out 0 14 0; GND1 gnd 5 5 0 |') + ' GND1.0-R2.0 X2.0-E1.0'));
+  assert.ok(Math.abs(m.U.X1) < 1e-9); close(m.U.X2, -6);
+  assert.match(codes(read(DIV)), /^ok:/);
+});
+test('borna: nelegată sau într-un circuit fără masă nu arată nimic', () => {
+  assert.equal(solve(read('E1 bat 0 0 0; X1 out 8 0 0 |')).U.X1, null);
+  const c = read(DIV.replace(' |', '; E2 bat 30 0 3; R3 res 38 0 1; GND1 gnd 30 9 0 |') + ' E2.1-R3.0 R3.1-E2.0 GND1.0-E2.0');
+  assert.equal(solve(c).U.X1, null); assert.match(codes(c), /info:Borna <b>X1<\/b>/);
+  for (const x of [c, read(DIV)]) assert.ok(explain(x, solve(x), 'X1').simple);
+});
+test('borna: numele supraviețuiește salvării, dar e limitat', () => {
+  const c = read(DIV), nm = v => { c.parts.find(p => p.t === 'out').p.nm = v; return Engine.sanitize(clone(c)).parts.find(p => p.t === 'out').p.nm; };
+  assert.equal(nm('Semnal 1'), 'Semnal 1'); assert.equal(nm('a'.repeat(99)).length, 16); assert.equal(nm(5), 'Ieșire');
+});
