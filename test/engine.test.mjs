@@ -260,3 +260,45 @@ test('borna: numele supraviețuiește salvării, dar e limitat', () => {
   const c = read(DIV), nm = v => { c.parts.find(p => p.t === 'out').p.nm = v; return Engine.sanitize(clone(c)).parts.find(p => p.t === 'out').p.nm; };
   assert.equal(nm('Semnal 1'), 'Semnal 1'); assert.equal(nm('a'.repeat(99)).length, 16); assert.equal(nm(5), 'Ieșire');
 });
+
+/* ── multimetrul ── */
+const ohmOf = src => { const c = read(src), { s } = settle(c); return Engine.ohm(c, s, 'M1'); };
+test('multimetru: pe V și pe A arată exact ca voltmetrul și ampermetrul', () => {
+  const s = solve(read('E1 bat 0 0 3 V=9; M1 mm 5 -4 0 mode=A; R1 res 10 0 1 R=90; M2 mm 14 0 1 mode=V | E1.1-M1.0 M1.1-R1.0 R1.1-E1.0 M2.0-R1.0 M2.1-R1.1'));
+  close(s.I.M1, .1); close(s.U.M2, 9); assert.equal(s.I.M2, 0);
+});
+test('multimetru pe Ω: piesă, serie, paralel, fir, drum întrerupt', () => {
+  close(ohmOf('R1 res 0 0 0 R=470; M1 mm 0 4 0 mode=Ω | M1.0-R1.0 M1.1-R1.1').R, 470);
+  close(ohmOf('R1 res 0 0 0 R=1000000; M1 mm 0 4 0 mode=Ω | M1.0-R1.0 M1.1-R1.1').R, 1e6);
+  close(ohmOf('R1 res 0 0 0 R=100; R2 res 6 0 0 R=200; M1 mm 3 4 0 mode=Ω | R1.1-R2.0 M1.0-R1.0 M1.1-R2.1').R, 300);
+  close(ohmOf('R1 res 0 0 0 R=100; R2 res 0 -4 0 R=100; M1 mm 0 4 0 mode=Ω | R1.0-R2.0 R1.1-R2.1 M1.0-R1.0 M1.1-R1.1').R, 50);
+  assert.equal(ohmOf('K1 sw 0 0 0 on=true; M1 mm 0 4 0 mode=Ω | M1.0-K1.0 M1.1-K1.1').R, 0);
+  for (const x of ['K1 sw 0 0 0', 'C1 cap 0 0 0', 'D1 led 0 0 0', 'D1 dio 0 0 0', 'D1 dio 0 0 2']) assert.equal(ohmOf(`${x}; M1 mm 0 4 0 mode=Ω | M1.0-${x.slice(0, 2)}.0 M1.1-${x.slice(0, 2)}.1`).R, Infinity, x);
+  assert.equal(ohmOf('M1 mm 0 0 0 mode=Ω').R, Infinity);
+});
+test('multimetru pe Ω: nu măsoară sub tensiune, nu schimbă circuitul și avertizează', () => {
+  const src = 'E1 bat 0 0 3 V=9; K1 sw 5 -4 0 on=true; R1 res 10 0 1 R=90; M1 mm 14 0 1 mode=Ω | E1.1-K1.0 K1.1-R1.0 R1.1-E1.0 M1.0-R1.0 M1.1-R1.1';
+  assert.equal(ohmOf(src).hot, true); close(solve(read(src)).I.R1, .1); assert.match(codes(read(src)), /warn:<b>M1<\/b> nu poate măsura/);
+  const off = src.replace(' on=true', ''); close(ohmOf(off).R, 90); assert.doesNotMatch(codes(read(off)), /nu poate măsura/);
+  // Generatorul dă 0 V la t = 0, dar circuitul tot e sub tensiune.
+  assert.equal(ohmOf('G1 ac 0 0 3 V=9; R1 res 8 0 1; M1 mm 12 0 1 mode=Ω | G1.1-R1.0 R1.1-G1.0 M1.0-R1.0 M1.1-R1.1').hot, true);
+  assert.match(codes(read('R1 res 0 0 0 R=470; M1 mm 0 4 0 mode=Ω | M1.0-R1.0 M1.1-R1.1')), /^ok:<b>M1<\/b> măsoară <b>470 Ω/);
+});
+test('multimetru: diagnostic pe A și pe V, explicații în toate modurile, salvare', () => {
+  assert.match(codes(read('E1 bat 0 0 3 V=9; M1 mm 8 0 1 mode=A | E1.1-M1.0 M1.1-E1.0')), /prin multimetrul <b>M1<\/b>, pus pe A/);
+  assert.match(codes(read('E1 bat 0 0 3 V=9; M1 mm 5 -4 0; L1 bulb 10 0 1 | E1.1-M1.0 M1.1-L1.0 L1.1-E1.0')), /M1<\/b>, pus pe V, e în serie/);
+  assert.match(codes(read('E1 bat 0 0 3 V=9; M1 mm 5 -4 0 mode=A; R1 res 10 0 1; M2 mm 14 0 1 mode=A | E1.1-M1.0 M1.1-R1.0 R1.1-E1.0 M2.0-R1.0 M2.1-R1.1')), /prin multimetrul <b>M2/);
+  const series = codes(read('E1 bat 0 0 3 V=9; M1 mm 5 -4 0 mode=Ω; L1 bulb 10 0 1 | E1.1-M1.0 M1.1-L1.0 L1.1-E1.0'));
+  assert.match(series, /nu poate măsura/); assert.doesNotMatch(series, /nu e închis/);
+  for (const m of Engine.MODES) for (const bat of ['', 'E1.1-R1.0 E1.0-R1.1 ']) {
+    const c = read(`E1 bat 0 0 3 V=9; R1 res 8 0 1; M1 mm 12 0 1 mode=${m} | ${bat}M1.0-R1.0 M1.1-R1.1`), x = explain(c, settle(c).s, 'M1');
+    assert.ok(x.simple); assert.doesNotMatch(JSON.stringify(x), /NaN|undefined|Infinity/);
+    assert.deepEqual(Engine.sanitize(clone(c)), c);
+  }
+  assert.equal(Engine.sanitize({ parts: [{ id: 'M1', t: 'mm', x: 0, y: 0, p: { mode: '<b>' } }], wires: [] }).parts[0].p.mode, 'V');
+});
+test('lecțiile acceptă multimetrul în loc de ampermetru și voltmetru', () => {
+  const l = LESSONS.find(l => l.sol.includes('A1 am') && l.sol.includes('V1 vm')), c = read(l.sol);
+  for (const p of c.parts) if (p.t === 'am' || p.t === 'vm') { p.p = { mode: p.t === 'am' ? 'A' : 'V' }; p.t = 'mm'; }
+  assert.ok(l.goals.every(g => g.f(probe(c, { view: 'schema' }))), l.id);
+});
