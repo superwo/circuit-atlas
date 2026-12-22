@@ -6,7 +6,13 @@ import vm from 'node:vm';
 
 const html = readFileSync(new URL('../circuit-atlas-interactiv.html', import.meta.url), 'utf8');
 const script = id => html.match(new RegExp(`<script id="${id}">([\\s\\S]*?)</script>`))[1];
-const { Engine, LESSONS, MODULES } = vm.runInThisContext(`(()=>{${script('engine')}\n${script('lessons')}\nreturn{Engine,LESSONS,MODULES}})()`);
+// Limba se citește din localStorage la încărcare, deci fiecare limbă are propria copie a codului.
+const boot = lang => {
+  Object.defineProperty(globalThis, 'localStorage', { value: { getItem: () => lang }, configurable: true, writable: true });
+  return vm.runInThisContext(`(()=>{${['i18n', 'engine', 'lessons', 'theory'].map(script).join('\n')}\nreturn{Engine,LESSONS,MODULES,LEVELS,Theory,LANG}})()`);
+};
+const RO = boot('ro'), EN = boot(null);
+const { Engine, LESSONS, MODULES } = RO;
 const { read, solve, settle, probe, diagnose, explain, reduce, routeAll, fmt, parse, clone } = Engine;
 const close = (a, b, tol = 1e-4) => assert.ok(Math.abs(a - b) <= Math.abs(b) * tol + 1e-9, `${a} ≠ ${b}`);
 const codes = c => { const { s } = settle(c); return diagnose(c, s).map(d => d.sev + ':' + d.t).join('\n'); };
@@ -301,4 +307,76 @@ test('lecțiile acceptă multimetrul în loc de ampermetru și voltmetru', () =>
   const l = LESSONS.find(l => l.sol.includes('A1 am') && l.sol.includes('V1 vm')), c = read(l.sol);
   for (const p of c.parts) if (p.t === 'am' || p.t === 'vm') { p.p = { mode: p.t === 'am' ? 'A' : 'V' }; p.t = 'mm'; }
   assert.ok(l.goals.every(g => g.f(probe(c, { view: 'schema' }))), l.id);
+});
+
+/* ── limba și teoria ── */
+const ROMANIAN = /[ăâîșțĂÂÎȘȚ„]/;
+const texts = l => [l.t, l.th, ...l.goals.map(g => g.t), ...l.hints, l.quiz.q, ...l.quiz.a, l.quiz.w];
+test('engleza e implicită, româna doar la alegere', () => {
+  assert.equal(EN.LANG, 'en'); assert.equal(RO.LANG, 'ro'); assert.equal(boot('xx').LANG, 'en');
+  assert.equal(EN.Engine.fmt(4700, 'Ω'), '4.7 kΩ'); assert.equal(RO.Engine.fmt(4700, 'Ω'), '4,7 kΩ');
+  assert.equal(EN.Engine.parse('10,000'), 10000); assert.equal(EN.Engine.parse('4,7k'), 4700); assert.equal(RO.Engine.parse('4,7k'), 4700);
+});
+test('lecțiile au aceeași structură în ambele limbi, fără resturi românești în engleză', () => {
+  assert.equal(EN.LESSONS.length, RO.LESSONS.length);
+  EN.LESSONS.forEach((l, i) => {
+    const r = RO.LESSONS[i]; assert.equal(l.id, r.id); assert.equal(l.start, r.start); assert.equal(l.sol, r.sol); assert.equal(l.quiz.ok, r.quiz.ok);
+    assert.equal(texts(l).length, texts(r).length, l.id); assert.notEqual(l.th, r.th, l.id);
+    for (const x of texts(l)) { assert.ok(x, l.id); assert.doesNotMatch(x, ROMANIAN, l.id); }
+  });
+  for (const m of EN.MODULES) assert.doesNotMatch(m.t, ROMANIAN);
+});
+test('diagnosticele, explicațiile și numele pieselor merg în engleză pe toate circuitele', () => {
+  for (const [t, d] of Object.entries(EN.Engine.DEF)) for (const x of [d.n, ...(d.pn || [])]) assert.doesNotMatch(x, ROMANIAN, t);
+  for (const l of EN.LESSONS) for (const src of [l.start, l.sol]) {
+    const c = EN.Engine.read(src), { s } = EN.Engine.settle(c), out = EN.Engine.diagnose(c, s).map(d => d.t);
+    for (const p of c.parts) if (p.t !== 'node') out.push(JSON.stringify(EN.Engine.explain(c, s, p.id)));
+    for (const x of out) { assert.doesNotMatch(x || '', ROMANIAN, l.id); assert.doesNotMatch(x || '', /undefined|NaN/, l.id); }
+  }
+});
+test('fiecare lecție are o pagină de teorie, cu aceeași structură în ambele limbi', () => {
+  assert.deepEqual(EN.Theory.ids, LESSONS.map(l => l.id));
+  const sign = t => t.trim().split('\n').map(l => l[0] === '|' ? '|' + l.split('|').length : l[0] === '[' ? l : '#->$!='.includes(l[0]) ? l[0] : 'p');
+  for (const id of EN.Theory.ids) {
+    const { en, ro, figs } = EN.Theory.src[id];
+    assert.deepEqual(sign(en), sign(ro), id); assert.doesNotMatch(en, ROMANIAN, id);
+    for (const s of ['>', '!', '=']) assert.ok(sign(en).includes(s), `${id}: lipsește ${s}`);
+    figs.forEach((f, i) => assert.ok(en.includes(`[${i + 1}]`), `${id}: figura ${i + 1} nu e folosită`));
+    for (const T of [EN.Theory, RO.Theory]) assert.doesNotMatch(T.html(id), /undefined|NaN|\*/, id);
+    assert.doesNotMatch(EN.Theory.html(id), ROMANIAN, id);
+  }
+});
+test('schemele din teorie se citesc, se rezolvă și au toate firele trasate', () => {
+  let n = 0;
+  for (const id of EN.Theory.ids) for (const [, src] of EN.Theory.html(id).matchAll(/data-src="([^"]+)"/g)) {
+    const c = read(src), { s, burned = [] } = settle(c); n++;
+    assert.ok(s.converged !== false, id); assert.deepEqual([...burned], [], id);
+    assert.deepEqual(diagnose(c, s).filter(d => d.sev === 'err').map(d => d.t), [], id);
+    assert.equal(Object.keys(routeAll(c)).length, c.wires.length, id);
+  }
+  assert.ok(n > 25);
+});
+test('cifrele scrise în legendele teoriei ies și din simulare', () => {
+  const sim = (id, k = 0) => settle(read([...EN.Theory.html(id).matchAll(/data-src="([^"]+)"/g)][k][1])).s;
+  let s = sim('serie'); close(s.I.A1, .03); close(s.U.V1, 6);
+  s = sim('paralel'); close(s.I.A1, .09); s = sim('mixt'); close(s.I.E1, .2);
+  s = sim('kcl'); close(s.I.A1, .08); close(s.I.A2, .06); close(s.I.A3, .02);
+  close(sim('divizor').U.V1, 4); close(sim('pot').U.V1, 5); assert.ok(Math.abs(sim('punte').U.V1) < 1e-6);
+  close(sim('inversor').U.V1, -3, 1e-3);
+});
+test('soluția se poate spune în cuvinte: la fiecare lecție se vede ce se schimbă', () => {
+  const d = id => { const l = LESSONS.find(l => l.id === id); return Engine.compare(read(l.start), read(l.sol)); };
+  for (const l of LESSONS) { const x = d(l.id); assert.ok(x.set.length + x.add.length + x.del.length + x.on.length + x.off.length, l.id); }
+  assert.deepEqual(d('siguranta'), { set: [{ id: 'F1', k: 'Imax', from: 5, to: .5 }], add: [], del: [], wires: [], on: [], off: [] });
+  assert.equal(d('primul').on.length, 2); assert.equal(d('scurt').on.length, 0); assert.ok(d('scurt').off.length);
+  assert.deepEqual(d('intrerupator').add, ['K1']);
+});
+test('siguranța: limita bună e între curentul normal și cel de defect', () => {
+  const l = LESSONS.find(l => l.id === 'siguranta'), g = (Imax, on = false, broken = false) => { const c = read(l.start); for (const p of c.parts) { if (p.t === 'fuse') { p.p.Imax = Imax; if (broken) p.broken = true; } if (p.t === 'sw') p.p.on = on; } return l.goals.map(x => !!x.f(probe(c))); };
+  assert.deepEqual(g(5), [true, false]); assert.deepEqual(g(.2), [false, true]); assert.deepEqual(g(.5), [true, true]);
+  assert.deepEqual(g(.5, true, true), [true, true], 'rămâne rezolvată după ce încerci defectul');
+});
+test('referințele duc doar la lecții anterioare și au un rezumat', () => {
+  const ids = LESSONS.map(l => l.id);
+  ids.forEach((id, i) => { if (i) assert.ok(RO.Theory.refs(id).length, id); for (const r of RO.Theory.refs(id)) { assert.ok(ids.indexOf(r) >= 0 && ids.indexOf(r) < i, `${id} → ${r}`); assert.ok(RO.Theory.brief(r).keep, r); } });
 });
