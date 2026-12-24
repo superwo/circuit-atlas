@@ -350,8 +350,10 @@ test('schemele din teorie se citesc, se rezolvă și au toate firele trasate', (
   let n = 0;
   for (const id of EN.Theory.ids) for (const [, src] of EN.Theory.html(id).matchAll(/data-src="([^"]+)"/g)) {
     const c = read(src), { s, burned = [] } = settle(c); n++;
-    assert.ok(s.converged !== false, id); assert.deepEqual([...burned], [], id);
-    assert.deepEqual(diagnose(c, s).filter(d => d.sev === 'err').map(d => d.t), [], id);
+    assert.ok(s.converged !== false, id);
+    // Două figuri arată intenționat un pericol: un om curentat și un disjunctor care a sărit la un defect.
+    assert.deepEqual(burned.map(x => x.id), id === 'pamantare' ? ['Q1'] : [], id);
+    if (id !== 'soc' && id !== 'pamantare') assert.deepEqual(diagnose(c, s).filter(d => d.sev === 'err').map(d => d.t), [], id);
     assert.equal(Object.keys(routeAll(c)).length, c.wires.length, id);
   }
   assert.ok(n > 25);
@@ -379,4 +381,140 @@ test('siguranța: limita bună e între curentul normal și cel de defect', () =
 test('referințele duc doar la lecții anterioare și au un rezumat', () => {
   const ids = LESSONS.map(l => l.id);
   ids.forEach((id, i) => { if (i) assert.ok(RO.Theory.refs(id).length, id); for (const r of RO.Theory.refs(id)) { assert.ok(ids.indexOf(r) >= 0 && ids.indexOf(r) < i, `${id} → ${r}`); assert.ok(RO.Theory.brief(r).keep, r); } });
+});
+
+/* ── electricianul: instalația casei ── */
+const met = (id, c) => LESSONS.find(l => l.id === id).goals.map(g => !!g.f(probe(c, { view: 'real' })));
+const wires = (src, ...sw) => read(sw.reduce((s, [a, b]) => { assert.ok(s.includes(a), a); return s.replace(a, b); }, LESSONS.find(l => l.id === src).sol));
+test('rețeaua: 230 V, curentul se întoarce pe nul, nimic pe împământare', () => {
+  const s = solve(sol('faza')); close(s.U.L1, 230, .001); close(s.I.RT1, 230 / 529, .001); assert.ok(Math.abs(s.ei.RT1[1].I) < 1e-9);
+  assert.deepEqual(met('faza', wires('faza', ['RT1.1-L1.1', 'RT1.2-L1.1'])), [true, false], 'întoarcerea prin PE nu e acceptată');
+});
+test('masa e pământul: un om care atinge faza primește 153 mA, nulul nu îl curentează', () => {
+  const om = pin => solve(read(`RT1 mains 0 0 0; OM1 om 12 0 1; GND1 gnd 12 6 0 | RT1.${pin}-OM1.0 OM1.1-GND1.0`)).I.OM1;
+  close(om(0), .153, .01); assert.ok(Math.abs(om(1)) < 1e-6); assert.ok(Math.abs(om(2)) < 1e-6);
+});
+test('disjunctorul: ține la 1,4 · In, sare la 1,5 · In și la scurtcircuit; pe nul nu e acceptat', () => {
+  const run = k => settle(read(`RT1 mains 0 0 0; Q1 mcb 7 -2 0; L1 bulb 14 0 1 R=${230 / (16 * k) - .1} | RT1.0-Q1.0 Q1.1-L1.0 L1.1-RT1.1`)).burned.map(x => x.id);
+  assert.deepEqual(run(1.4), []); assert.deepEqual(run(1.5), ['Q1']); assert.deepEqual(run(80), ['Q1']);
+  const n = read('RT1 mains 0 0 0; Q1 mcb 7 0 0 In=10; L1 bulb 15 0 1 R=529 P=100; K1 sw 21 0 1 | RT1.0-L1.0 L1.1-Q1.1 Q1.0-RT1.1 L1.0-K1.0 L1.1-K1.1');
+  assert.deepEqual(met('disjunctor', n), [true, false]);
+});
+test('disjunctorul: selectivitate, sare cel mic', () => {
+  assert.deepEqual(settle(read('RT1 mains 0 0 0; Q1 mcb 7 -2 0 In=32; Q2 mcb 13 -2 0 In=10; K1 sw 19 0 1 on=true | RT1.0-Q1.0 Q1.1-Q2.0 Q2.1-K1.0 K1.1-RT1.1')).burned.map(x => x.id), ['Q2']);
+});
+test('diferențialul: 0 la sarcină normală, sare la om și la nul ocolit, nu la scurtcircuit L–N', () => {
+  const s = settle(read(LESSONS.find(l => l.id === 'diferential').sol.replace('OM1.0-AP1.0 ', '')));
+  assert.deepEqual(s.burned, []); assert.ok(Engine.leak(s.s, 'QD1') < 1e-6);
+  assert.deepEqual(settle(sol('diferential')).burned.map(x => x.id), ['QD1']);
+  assert.deepEqual(met('diferential', wires('diferential', ['QD1.3-AP1.1', 'RT1.1-AP1.1'])), [true, false]);
+  const c = sol('diferential'); c.parts.find(p => p.t === 'rcd').p.Idn = .1; assert.equal(met('diferential', c)[0], false, '100 mA nu protejează oameni');
+  assert.deepEqual(settle(read('RT1 mains 0 0 0; QD1 rcd 9 -1 0; Q1 mcb 16 -2 0; K1 sw 22 0 1 on=true | RT1.0-QD1.0 RT1.1-QD1.1 QD1.2-Q1.0 Q1.1-K1.0 K1.1-QD1.3')).burned.map(x => x.id), ['Q1']);
+});
+test('cablul: Iz după secțiune; arde doar dacă disjunctorul e prea mare', () => {
+  assert.deepEqual([1.5, 2.5, 4, 6, 10].map(Engine.izOf), [14.5, 19.5, 26, 34, 46]);
+  const g = (In, S) => { const c = sol('cablu'); for (const p of c.parts) { if (p.t === 'mcb') p.p.In = In; if (p.t === 'cab') p.p.S = S; } return met('cablu', c); };
+  assert.deepEqual(g(16, 2.5), [true, true]); assert.deepEqual(g(16, 4), [true, true]);
+  assert.equal(g(25, 2.5)[1], false); assert.equal(g(16, 1.5).every(Boolean), false); assert.equal(g(10, 2.5)[0], false);
+  const c = start('cablu'); c.parts.find(p => p.id === 'AP2').p.on = true; assert.deepEqual(settle(c).burned.map(x => x.id), ['CB1']);
+});
+test('împărțirea consumatorilor: doar perechea sub 16 A e acceptată, nu și un disjunctor mai mare', () => {
+  assert.deepEqual(met('incarcare', wires('incarcare', ['Q2.1-AP2.0', 'Q1.1-AP2.0'], ['Q1.1-AP3.0', 'Q2.1-AP3.0'])), [true, false]);
+  const c = start('incarcare'); c.parts.find(p => p.id === 'Q1').p.In = 32; assert.deepEqual(met('incarcare', c), [true, false]);
+});
+test('împământarea: fără PE carcasa e la 230 V și disjunctorul tace; cu PE sare', () => {
+  const s = settle(start('pamantare')); assert.deepEqual(s.burned, []); close(Math.abs(s.s.V('AP1', 2)), 230, .01); assert.match(codes(start('pamantare')), /Carcasa lui <b>AP1<\/b> e sub tensiune/);
+  assert.deepEqual(settle(sol('pamantare')).burned.map(x => x.id), ['Q1']);
+});
+test('priza: recunoaște fiecare greșeală de legare', () => {
+  const k = w => { const c = read('RT1 mains 0 0 0; PZ1 prz 12 0 0 | ' + w); return Engine.socket(solve(c), 'PZ1'); };
+  assert.equal(k('RT1.0-PZ1.0 RT1.1-PZ1.1 RT1.2-PZ1.2'), 'ok'); assert.equal(k('RT1.1-PZ1.0 RT1.0-PZ1.1 RT1.2-PZ1.2'), 'swap');
+  assert.equal(k('RT1.0-PZ1.0 RT1.1-PZ1.1'), 'noPE'); assert.equal(k('RT1.0-PZ1.0 RT1.2-PZ1.2'), 'noN'); assert.equal(k('RT1.0-PZ1.2 RT1.1-PZ1.1'), 'livePE'); assert.equal(k(''), 'dead');
+});
+test('tabloul: fiecare greșeală se vede separat', () => {
+  const x = met('tabloul', start('tabloul')); assert.deepEqual(x, [false, false, false]);
+  const c = start('tabloul'); c.parts.find(p => p.id === 'Q1').p.In = 10; assert.deepEqual(met('tabloul', c), [false, true, false]);
+  const d = sol('tabloul'); d.parts.find(p => p.id === 'Q1').p.In = 16; assert.deepEqual(met('tabloul', d), [true, false, true]);
+});
+test('trifazat: 400 V între faze și nul fără curent, în orice ordine a fazelor', () => {
+  const c = sol('trifazat'); c.parts.find(p => p.id === 'G2').p.ph = 240; c.parts.find(p => p.id === 'G3').p.ph = 120; assert.deepEqual(met('trifazat', c), [true, true]);
+});
+test('rețeaua: multimetrul pe Ω și piesele electronice sunt semnalate; piesele supraviețuiesc salvării', () => {
+  assert.match(codes(read('RT1 mains 0 0 0; M1 mm 8 0 1 mode=Ω | RT1.0-M1.0 RT1.1-M1.1')), /pus pe Ω într-un circuit sub tensiune/);
+  assert.match(codes(read('RT1 mains 0 0 0; D1 led 8 0 1 | RT1.0-D1.0 RT1.1-D1.1')), /nu are ce căuta/);
+  assert.match(codes(read('RT1 mains 0 0 0; K1 sw 8 0 1 on=true | RT1.0-K1.0 RT1.1-K1.1')), /Scurtcircuit în rețea/);
+  for (const id of ['tabloul', 'pamantare', 'masoara230', 'trifazat']) assert.deepEqual(Engine.sanitize(clone(sol(id))), sol(id));
+});
+test('diferențialul lăsat peste cele două fire se leagă singur, cum spune indiciul', () => {
+  const c = start('diferential'), rt = routeAll(c), p = c.parts.find(x => x.id === 'QD1'); p.y = -1;
+  const plan = Engine.dropPlan(c, new Set(['QD1']), rt); assert.equal(plan.length, 2); Engine.applyPlan(c, plan);
+  assert.deepEqual(met('diferential', c), [true, true]);
+});
+
+/* ── circuitele casei și depanarea ── */
+const goalsOf = (id, f) => { const c = sol(id); f?.(c); return LESSONS.find(l => l.id === id).goals.map(g => !!g.f(probe(c, { view: 'real' }))); };
+const P = (c, id) => c.parts.find(p => p.id === id);
+test('întrerupătorul pe nul lasă lampa sub tensiune și curentează; pe fază, nu', () => {
+  const s = settle(start('pefaza')).s; close(s.I.OM1, .153, .02); assert.ok(Engine.hotAt(s, 'L1', 0));
+  assert.deepEqual(met('pefaza', start('pefaza')), [true, false]); assert.ok(settle(sol('pefaza')).s.I.OM1 < 1e-6);
+});
+test('cap-cruce: inversează perechile, iar comunul greșit la cap-scară e respins', () => {
+  const s = pos => solve(read(`RT1 mains 0 0 0; K3 crs 9 -1 0 pos=${pos}; L1 bulb 18 0 1 R=529 | RT1.0-K3.0 K3.2-L1.0 L1.1-RT1.1`));
+  close(s(0).I.L1, .43, .02); assert.ok(Math.abs(s(1).I.L1) < 1e-9);
+  assert.equal(met('capscara', start('capscara'))[0], false); assert.equal(met('capcruce', start('capcruce'))[0], false);
+  // K3 cu un fir de la intrare schimbat cu unul de la ieșire nu mai e o pereche.
+  assert.equal(met('capcruce', wires('capcruce', ['K1.2-K3.1', 'K1.2-K3.2'], ['K3.2-K2.2', 'K3.1-K2.2']))[0], false);
+});
+test('camera: fiecare greșeală se vede separat', () => {
+  assert.deepEqual(met('camera', start('camera')), [false, false, false]);
+  assert.deepEqual(met('camera', wires('camera', ['RT1.2-PZ2.2', ''])), [true, true, false]);
+  assert.deepEqual(met('camera', wires('camera', ['Q2.1-PZ2.0', 'Q2.1-PZ2.1'], ['RT1.1-PZ2.1', 'RT1.1-PZ2.0'])), [true, false, true]);
+});
+test('clema: întreruptă oprește curentul, slăbită pierde căldură fără să sară nimic', () => {
+  assert.equal(solve(start('prizamoarta')).V('PZ1', 0), null);
+  const { s, burned } = settle(start('borna')); assert.deepEqual(burned, []); close(Math.abs(s.U.DZ3), 8.4, .02); close(Math.abs(s.P.DZ3), 70, .03);
+  assert.match(codes(start('borna')), /warn:Miroase a ars/); assert.doesNotMatch(codes(start('borna')), /DZ3/, 'nu numește vinovata');
+  assert.ok(!JSON.stringify(explain(start('borna'), s, 'DZ3')).includes('slăbită'));
+});
+test('depanarea cere măsurarea clemei vinovate, nu a oricărui punct', () => {
+  const m = (id, ...sw) => met(id, wires(id, ...sw));
+  assert.deepEqual(m('prizamoarta', ['M1.1-DZ2.0', 'M1.1-DZ1.0']), [false, true, true]);
+  assert.deepEqual(m('prizamoarta', ['TS1.0-DZ2.1', 'TS1.0-PZ1.0']), [true, false, true]);
+  assert.deepEqual(m('nulrupt', ['TS1.0-DZ1.1', 'TS1.0-RT1.1']), [true, false, true]);
+  assert.deepEqual(m('borna', ['M1.0-DZ3.0', 'M1.0-DZ2.0'], ['M1.1-DZ3.1', 'M1.1-DZ2.1']), [false, true]);
+  // Măsurat înainte de reparație, fiecare punct contează singur.
+  const c = start('prizamoarta'); Engine.connect(c, ['TS1', 0], ['DZ2', 1]); assert.deepEqual(met('prizamoarta', c), [false, true, false]);
+});
+test('nul întrerupt: firul albastru ajunge la 230 V prin aparatul pornit', () => {
+  const s = solve(start('nulrupt')); close(s.V('AP1', 1), 230, .01); assert.equal(Engine.socket(s, 'PZ1'), 'noN');
+});
+test('aparate defecte: scurtcircuitul face să sară disjunctorul, scurgerea doar diferențialul', () => {
+  assert.deepEqual(settle(start('saredisj')).burned.map(x => x.id), ['Q1']); assert.deepEqual(settle(start('saredif')).burned.map(x => x.id), ['QD1']);
+  assert.deepEqual(settle(start('vizita')).burned.map(x => x.id), ['QD1']);
+  assert.equal(goalsOf('saredisj', c => { P(c, 'Q1').p.In = 32; })[1], false);
+  assert.equal(goalsOf('saredif', c => { P(c, 'M1').p.mode = 'V'; })[0], false);
+  assert.equal(goalsOf('saredif', c => { Engine.removeParts(c, ['QD1']); Engine.connect(c, ['RT1', 0], ['AP1', 0]); Engine.connect(c, ['RT1', 1], ['AP1', 1]); })[1], false, 'fără diferențial nu e acceptat');
+  const c = sol('saredif'), { s } = settle(c); close(Engine.ohm(c, s, 'M1').R, 4600, .001);
+  P(c, 'AP3').p.fx = ''; assert.equal(Engine.ohm(c, settle(c).s, 'M1').R, Infinity);
+});
+test('cablul e protejat doar de disjunctorul lui, nu de unul mai mic de pe alt circuit', () => {
+  assert.deepEqual(met('vizita', start('vizita')), [false, false, false]);
+  assert.equal(goalsOf('tabloul', c => { P(c, 'Q1').p.In = 16; P(c, 'Q2').p.In = 10; })[1], false);
+});
+test('înlocuirea: legat sub tensiune sau fără împământare nu e acceptat', () => {
+  assert.equal(goalsOf('inlocuire', c => { P(c, 'Q1').p.on = true; })[2], false);
+  assert.equal(met('inlocuire', wires('inlocuire', ['RT1.2-AP1.2', '']))[2], false);
+  assert.equal(goalsOf('inlocuire', c => { P(c, 'K1').p.on = false; })[1], false, 'cu K1 deschis, firul stins nu dovedește nimic');
+});
+test('defectele ascunse supraviețuiesc salvării, valorile stricate nu', () => {
+  for (const id of ['prizamoarta', 'borna', 'saredisj', 'saredif', 'capcruce']) assert.deepEqual(Engine.sanitize(clone(start(id))), start(id));
+  const bad = Engine.sanitize({ parts: [{ id: 'DZ1', t: 'clm', x: 0, y: 0, p: { st: '<b>' } }, { id: 'AP1', t: 'apl', x: 9, y: 0, p: { fx: 'x' } }], wires: [] });
+  assert.equal(bad.parts[0].p.st, 'ok'); assert.equal(bad.parts[1].p.fx, '');
+});
+test('fișele rapide: aceeași structură în ambele limbi, cifrele din motor', () => {
+  const sign = t => t.split('\n').map(l => l[0] === '|' ? '|' + l.split('|').length : '#->$!'.includes(l[0]) ? l[0] : 'p');
+  EN.Theory.sheets.forEach((x, i) => { assert.deepEqual(sign(x.en), sign(x.ro), x.id); assert.doesNotMatch(x.en + x.t, ROMANIAN, x.id); assert.notEqual(x.t, RO.Theory.sheets[i].t);
+    for (const T of [EN.Theory, RO.Theory]) assert.doesNotMatch(T.sheet(x.id), /undefined|NaN|\*/, x.id); });
+  const rows = [...EN.Theory.sheets.find(x => x.id === 'sectiuni').en.matchAll(/\|([\d.]+) mm²\|([\d.]+) A\|(\d+) A\|/g)]; assert.equal(rows.length, 4);
+  for (const [, S, Iz, In] of rows) { assert.equal(Engine.izOf(+S), +Iz); assert.ok(+In <= +Iz); }
 });
