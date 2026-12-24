@@ -36,6 +36,7 @@ code{font:.9em var(--mono);color:var(--accent)}[hidden]{display:none!important}
 .prog{padding:0 18px 12px;font-size:12px;color:var(--muted)}.bar{height:6px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .5s}
 .shop{display:flex;gap:10px;align-items:center;margin:0 12px 10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);text-align:left;font-weight:650}.shop small{display:block;font-weight:400;color:var(--muted)}
 .shop:hover{background:var(--raise)}.shop.on{border-color:var(--accent)}
+#bProg{width:100%;margin-top:9px;padding:4px 6px;font-size:12px;color:var(--text)}.rail #bProg .tx{display:none}
 nav{flex:1;overflow:auto;padding:0 10px 16px}
 .sec{margin:0 12px 6px;flex:none}.sec button{flex:1;padding:7px 6px}.rail .sec{flex-direction:column;margin:0 9px 6px}.rail .sec span{display:none}
 .mod{font-size:12px;font-weight:700;color:var(--muted);padding:12px 8px 5px;display:flex;gap:7px}.mod span:last-of-type{margin-left:auto;font-weight:500}.mbk{border:0;background:none;padding:0 3px;border-radius:5px;font-size:12px;line-height:1.5;opacity:.65}.mbk:hover{opacity:1;background:var(--raise)}.rail .mbk{display:none}
@@ -128,7 +129,7 @@ select.btn{appearance:auto}.btn.th{display:flex;align-items:center;gap:8px;width
 <div class="app" id="app">
 <aside class="sidebar" aria-label="Contents" data-ro-aria-label="Cuprins">
   <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fbbf24"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#231a02"/></svg><div><b>Circuit Atlas</b><small data-ro="De la primul bec la tabloul casei">From the first bulb to the fuse box</small></div></div>
-  <div class="prog"><span id="progT"></span><div class="bar"><i id="progB"></i></div></div>
+  <div class="prog"><span id="progT"></span><div class="bar"><i id="progB"></i></div><button class="btn" id="bProg" title="Export or import your progress" data-ro-title="Exportă sau importă progresul" aria-label="Export or import your progress" data-ro-aria-label="Exportă sau importă progresul"><span aria-hidden="true">⇅</span><span class="tx" data-ro=" Exportă / importă progresul"> Export / import progress</span></button><input type="file" id="fProg" accept=".json,application/json" hidden></div>
   <button class="shop" id="shop" title="Free workshop" data-ro-title="Atelier liber" aria-label="Free workshop" data-ro-aria-label="Atelier liber"><span aria-hidden="true">🛠️</span><span class="tx" data-ro="Atelier liber&lt;small&gt;Construiește orice, fără misiuni&lt;/small&gt;">Free workshop<small>Build anything, no missions</small></span></button>
   <button class="shop" id="sheets" title="Quick sheets" data-ro-title="Fișe rapide" aria-label="Quick sheets" data-ro-aria-label="Fișe rapide" hidden><span aria-hidden="true">📋</span><span class="tx" data-ro="Fișe rapide&lt;small&gt;Culori, secțiuni, simptom → cauză&lt;/small&gt;">Quick sheets<small>Colours, sections, symptom → cause</small></span></button>
   <button class="shop" id="drill" title="Calculation practice" data-ro-title="Antrenament de calcul" aria-label="Calculation practice" data-ro-aria-label="Antrenament de calcul" hidden><span aria-hidden="true">🎯</span><span class="tx" data-ro="Antrenament de calcul&lt;small&gt;Exerciții cu valori noi, oricâte vrei&lt;/small&gt;">Calculation practice<small>New values every time, as many as you like</small></span></button>
@@ -1150,6 +1151,23 @@ function sanitize(o){
   if(Array.isArray(o.scope))c.scope=o.scope.filter(e=>Array.isArray(e)&&c.parts.some(p=>p.id===e[0])&&(e[1]==='U'||e[1]==='I')).slice(0,4).map(e=>[e[0],e[1]]);
   return c;
 }
+/* Progresul dintr-un fișier: păstrează doar lecțiile cunoscute (ids) și valorile bune. null = nu e un fișier de progres. */
+function readProgress(o,ids){
+  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};if(obj(o).app!=='circuit-atlas'||o.kind!=='progress'||obj(o.done)!==o.done)return null;
+  const r={done:{},circ:{},quiz:{},drill:{},cur:ids.includes(o.cur)?o.cur:'',date:Number.isFinite(Date.parse(o.date))?String(o.date):''},has=(k,id)=>Object.hasOwn(obj(o[k]),id),int=v=>Number.isInteger(v)&&v>=0;
+  for(const id of ids){
+    if(has('done',id)&&[1,2].includes(o.done[id]))r.done[id]=o.done[id];
+    if(has('quiz',id)&&int(o.quiz[id])&&o.quiz[id]<10)r.quiz[id]=o.quiz[id];
+    if(has('circ',id)){const c=sanitize(o.circ[id]);if(c)r.circ[id]=c}
+  }
+  const{n,ok}=obj(o.drill);if(int(n)&&int(ok)&&ok<=n)r.drill={n,ok};
+  return r;
+}
+/* Unește două progrese. La aceeași lecție rămâne ce e aici, în afară de cazul în care doar cealaltă parte a terminat-o. */
+function mergeProgress(a,b){
+  const circ={...b.circ,...a.circ};for(const id in b.circ)if(b.done[id]&&!a.done[id])circ[id]=b.circ[id];
+  return{done:{...b.done,...a.done},quiz:{...b.quiz,...a.quiz},circ,drill:(b.drill.n||0)>(a.drill.n||0)?b.drill:a.drill};
+}
 /* Interfața prin care lecțiile verifică un circuit. */
 function facade(x,s,env){
   const q={c:x,s,...env,bit:(id,i=0)=>{const d=s.dig[id];return!d?null:d.o.length?d.o[i]:d.v[i]==null||(d.v[i]>=2&&d.v[i]<=3)?null:d.i[i]},
@@ -1197,7 +1215,7 @@ function compare(a,b){
   return{set,add:[...B.keys()].filter(i=>!A.has(i)),del:[...A.keys()].filter(i=>!B.has(i)),wires:fresh(lb,nets(a)).map(l=>l.w.id),
     on:uniq(lb,nets(a)),off:uniq(la.filter(l=>B.has(l.a[0])&&B.has(l.b[0])),nets(b))};
 }
-return{hasMains,surge,SURGE,WITHSTAND,spdU,izOf,CU,leak,socket,shock,hotAt,compare,DEF,MODES,isA,isOhm,ohm:readOhm,LED,LED_MAX,SHORT_A,clone,key,rotate,pinPos,topo,solve,settle,warm,fmt,parse,diagnose,explain,analysis,digSteps,reduce,makeRouter,routeAll,addPart,connect,tapWire,tidy,removeParts,dropPlan,applyPlan,read,sanitize,probe,facade,SEMI,LOGIC,GNAME,isDig,segVal,modeOf,isTime,timeInfo,analysisT};
+return{hasMains,surge,SURGE,WITHSTAND,spdU,izOf,CU,leak,socket,shock,hotAt,compare,DEF,MODES,isA,isOhm,ohm:readOhm,LED,LED_MAX,SHORT_A,clone,key,rotate,pinPos,topo,solve,settle,warm,fmt,parse,diagnose,explain,analysis,digSteps,reduce,makeRouter,routeAll,addPart,connect,tapWire,tidy,removeParts,dropPlan,applyPlan,read,sanitize,readProgress,mergeProgress,probe,facade,SEMI,LOGIC,GNAME,isDig,segVal,modeOf,isTime,timeInfo,analysisT};
 })();
 </script>
 <script id="lessons">
@@ -7467,12 +7485,38 @@ function restart(l){
 $('bReset').onclick=()=>{
   const l=lesson();if(l){delete mem.done[l.id];delete mem.quiz[l.id]}restart(l);
   toast(l?$t('Lesson restarted from the beginning. Ctrl+Z brings your circuit back.','Lecția a fost luată de la capăt. Ctrl+Z aduce înapoi circuitul tău.'):$t('The bench is empty. Ctrl+Z brings the circuit back.','Masa e goală. Ctrl+Z aduce circuitul înapoi.'))};
-$('bSave').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(c,null,1)],{type:'application/json'}));a.download='circuit.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+const download=(o,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('bSave').onclick=()=>download(c,'circuit.json');
 $('bLoad').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let x=null;try{x=Engine.sanitize(JSON.parse(await f.text()))}catch{}if(!x)return toast($t('The file does not contain a valid circuit.','Fișierul nu conține un circuit valid.'));load(x);commit()};
 const dlg=$('dlg');dlg.onclick=e=>{if(e.target===dlg||e.target.dataset.x!==undefined)dlg.close()};
 $('bEx').onclick=()=>{dlg.innerHTML=`<h2>${$t('Examples','Exemple')}</h2><p class="muted" style="margin-bottom:12px">${$t('They open in the workshop, replacing the current circuit. Ctrl+Z takes you back.','Se deschid în atelier, în locul circuitului de acum. Poți reveni cu Ctrl+Z.')}</p><div class="ex">${ALL.map(l=>`<button data-e="${l.id}">${l.t}</button>`).join('')}</div><div class="row"><button class="btn" data-x>${$t('Close','Închide')}</button></div>`;dlg.showModal();
   dlg.querySelector('.ex').onclick=e=>{const l=ALL.find(x=>x.id===e.target.dataset.e);if(l){dlg.close();load(Engine.read(l.sol));commit()}}};
+// Progresul: tot ce ține de lecții, fără temă și dimensiunile panourilor, care țin de calculatorul acesta.
+const PROG_IDS=[...ALL.map(l=>l.id),'atelier'],doneN=m=>ALL.filter(l=>m.done[l.id]).length;
+// Fiecare lecție deschisă are un circuit salvat; cele neatinse nu contează la import.
+const touched=()=>Object.fromEntries(PROG_IDS.flatMap(id=>{const x=Engine.sanitize(mem.circ[id]),l=ALL.find(l=>l.id===id);return x&&JSON.stringify(x)!==JSON.stringify(Engine.sanitize(Engine.read(l?l.start:SHOP)))?[[id,x]]:[]}));
+function progress(msg=''){
+  dlg.innerHTML=`<h2>${$t('Your progress','Progresul tău')}</h2><p class="muted">${$t('Progress is kept in this browser. To continue on another computer, export it to a file and import the file there. The file has the ticks, the circuits, the quiz answers and the practice score.','Progresul stă în acest browser. Ca să continui pe alt calculator, exportă-l într-un fișier și importă fișierul acolo. Fișierul are bifele, circuitele, răspunsurile la întrebări și scorul de la antrenament.')}</p>
+  <div class="hint" role="alert" ${msg?'':'hidden'}>${msg}</div><div class="row"><button class="btn pri" data-pg="out">${$t('Export','Exportă')}</button><button class="btn" data-pg="in">${$t('Import a file…','Importă un fișier…')}</button><button class="btn" data-x>${$t('Close','Închide')}</button></div>`;
+  if(!dlg.open)dlg.showModal();
+  dlg.querySelector('[data-pg=in]').onclick=()=>$('fProg').click();
+  dlg.querySelector('[data-pg=out]').onclick=()=>{const{done,circ,quiz,drill,cur}=mem,d=new Date(),day=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+    download({app:'circuit-atlas',kind:'progress',v:1,date:d.toISOString(),done,circ,quiz,drill,cur},`circuit-atlas-${$t('progress','progres')}-${day}.json`);dlg.close();toast($t('Progress exported to a file.','Progresul a fost exportat într-un fișier.'))};
+}
+$('bProg').onclick=()=>progress();
+$('fProg').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;let x=null;try{x=Engine.readProgress(JSON.parse(await f.text()),PROG_IDS)}catch{}
+  if(!x)return progress($t('This is not a progress file from Circuit Atlas. Nothing was changed.','Acesta nu e un fișier de progres din Circuit Atlas. Nu s-a schimbat nimic.'));
+  const mine={done:mem.done,quiz:mem.quiz,drill:mem.drill,circ:touched()},empty=!doneN(mine)&&!mem.drill.n&&!Object.keys(mine.circ).length&&!Object.keys(mem.quiz).length;
+  const row=(a,m,d)=>`<tr><td>${a}</td><td>${$t(`${doneN(m)} of ${ALL.length} missions`,`${doneN(m)} din ${ALL.length} misiuni`)}${d?` · ${new Date(d).toLocaleDateString(LANG)}`:''}</td></tr>`;
+  dlg.innerHTML=`<h2>${$t('Import progress','Importă progresul')}</h2><table>${row($t('In the file','În fișier'),x,x.date)}${row($t('In this browser','În acest browser'),mine)}</table>${empty?'':`<p class="muted" style="margin-top:12px">${$t('<b>Combine</b> keeps the ticks from both. Where both have a circuit, yours stays, unless only the file has the lesson done.<br><b>Replace</b> erases the progress in this browser and cannot be undone.','<b>Combină</b> păstrează bifele din ambele. Unde ambele au un circuit, rămâne al tău, în afară de cazul în care doar în fișier lecția e făcută.<br><b>Înlocuiește</b> șterge progresul din acest browser și nu se poate anula.')}</p>`}
+  <div class="row">${empty?`<button class="btn pri" data-pg="all">${$t('Import','Importă')}</button>`:`<button class="btn pri" data-pg="mix">${$t('Combine','Combină')}</button><button class="btn" data-pg="all">${$t('Replace','Înlocuiește')}</button>`}<button class="btn" data-x>${$t('Cancel','Renunță')}</button></div>`;
+  if(!dlg.open)dlg.showModal();
+  dlg.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{
+    const all=b.dataset.pg==='all',{done,quiz,circ,drill}=all?x:Engine.mergeProgress(mine,x);Object.assign(mem,{done,quiz,circ,drill});
+    for(const id in undone)delete undone[id];dlg.close();open(all&&x.cur||mem.cur);save();toast($t('Progress imported.','Progresul a fost importat.'))});
+};
 // Fișele rapide ale electricianului: tabele de consultat, nu lecții.
 let shId='';
 function sheets(id){
@@ -7516,7 +7560,7 @@ $('sheets').onclick=()=>sheets();
 function help(){
   const r=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`,k=s=>s.split('+').map(x=>`<kbd>${x}</kbd>`).join(' + ');
   dlg.innerHTML=`<h2>${$t('How to work','Cum lucrezi')}</h2><table>${[[$t('Connect two parts','Leagă două piese'),$t('Drag from one end to the other, or click one and then the other','Trage de la un capăt la altul sau click pe unul, apoi pe celălalt')],[$t('New branch','Ramură nouă'),$t('Drag straight from a wire','Trage direct dintr-un fir')],[$t('Part at the end of a wire','Piesă la capătul firului'),$t('Drop the wire on empty space and pick from the menu','Lasă firul în gol și alege din meniu')],[$t('Insert in series','Inserează în serie'),$t('Drop the part onto a wire','Lasă piesa peste un fir')],[$t('Quick add','Adaugă rapid'),$t('Digits ','Cifrele ')+k('1')+' – '+k('0')+$t(' or double-click the bench',' sau dublu-click pe masă')],[$t('Rotate / swap ends','Rotește / inversează capetele'),k('R')+' / '+k('F')],[$t('Duplicate / copy / paste','Duplică / copiază / lipește'),k('Ctrl+D')+', '+k('Ctrl+C')+', '+k('Ctrl+V')],[$t('Undo / redo','Anulează / refă'),k('Ctrl+Z')+', '+k('Ctrl+Y')],[$t('Parts or schematic','Piese sau schemă'),k('S')],[$t('Theory for this topic','Teoria acestei teme'),k('T')],[$t('Pause time','Pauză în timp'),k('P')],[$t('Collapse the contents','Restrânge cuprinsul'),k('B')],[$t('Widen the lesson','Lățește lecția'),$t('Drag its right edge','Trage de marginea ei din dreapta')],[$t('Enlarge the bottom panel','Mărește panoul de jos'),k('E')+$t(' or drag its top edge',' sau trage de marginea lui de sus')],[$t('Go through a lesson again','Mai treci o dată o lecție'),$t('Click its ✓ in the contents','Click pe ✓ din cuprins')],[$t('Flip a switch','Acționează întrerupătorul'),$t('Click it or ','Click pe el sau ')+k('Space')],[$t('Press a button','Apasă butonul'),$t('Hold it down or hold ','Ține apăsat pe el sau ține ')+k('Space')],[$t('Select several','Selectează mai multe'),k('Shift')+$t(' + click or ',' + click sau ')+k('Shift')+$t(' + drag',' + trage')],[$t('Pan / zoom / fit','Mută masa / mărește / încadrează'),$t('Drag the background / wheel / ','Trage de fundal / rotița / ')+k('H')]].map(x=>r(...x)).join('')}</table>
-  <p class="muted" style="margin-top:12px">${$t('Wires, ammeters and switches are ideal (0 Ω). The multimeter, in the “Advanced” group, measures V, A or Ω. On Ω, take the source out of the circuit first. Digital parts are powered internally at 5 V. The bulb has a constant resistance; a real one has less when cold. In the “Home” group, the mains is calculated in RMS values and the breakers trip at once, not after minutes. It is for learning: never work on a live installation. Progress is saved in this browser.','Firele, ampermetrul și întrerupătorul sunt ideale (0 Ω). Multimetrul, din grupa „Avansate”, măsoară V, A sau Ω. Pe Ω, scoate întâi sursa din circuit. Piesele digitale sunt alimentate intern la 5 V. Becul are rezistență constantă, iar un bec real are mai puțin la rece. În grupa „Casă”, rețeaua e calculată în valori eficace, iar disjunctoarele sar imediat, nu după minute. E pentru învățat: nu lucra niciodată la o instalație sub tensiune. Progresul se salvează în acest browser.')}</p><div class="row"><button class="btn pri" data-x>${$t('Got it','Am înțeles')}</button></div>`;dlg.showModal();
+  <p class="muted" style="margin-top:12px">${$t('Wires, ammeters and switches are ideal (0 Ω). The multimeter, in the “Advanced” group, measures V, A or Ω. On Ω, take the source out of the circuit first. Digital parts are powered internally at 5 V. The bulb has a constant resistance; a real one has less when cold. In the “Home” group, the mains is calculated in RMS values and the breakers trip at once, not after minutes. It is for learning: never work on a live installation. Progress is saved in this browser; the button under the progress bar exports it to a file.','Firele, ampermetrul și întrerupătorul sunt ideale (0 Ω). Multimetrul, din grupa „Avansate”, măsoară V, A sau Ω. Pe Ω, scoate întâi sursa din circuit. Piesele digitale sunt alimentate intern la 5 V. Becul are rezistență constantă, iar un bec real are mai puțin la rece. În grupa „Casă”, rețeaua e calculată în valori eficace, iar disjunctoarele sar imediat, nu după minute. E pentru învățat: nu lucra niciodată la o instalație sub tensiune. Progresul se salvează în acest browser; butonul de sub bara de progres îl exportă într-un fișier.')}</p><div class="row"><button class="btn pri" data-x>${$t('Got it','Am înțeles')}</button></div>`;dlg.showModal();
 }
 $('bHelp').onclick=help;$('bBook').onclick=()=>openBook();
 $('bLang').value=LANG;$('bLang').onchange=e=>{try{localStorage.setItem(LANG_KEY,e.target.value)}catch{}location.reload()};

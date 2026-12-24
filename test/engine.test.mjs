@@ -659,3 +659,14 @@ test('fiecare piesă de pe masa unei lecții are rolul scris, în ambele limbi',
   }
   assert.deepEqual(Object.keys(Engine.DEF).filter(t => t !== 'node' && !RO.WHAT[t]), []);
 });
+test('progresul se exportă, se verifică la import și se unește', () => {
+  const ids = ['primul', 'mixt', 'atelier'], c = read(LESSONS[0].sol), d = read(LESSONS[0].start), rp = o => Engine.readProgress(o, ids);
+  const file = { app: 'circuit-atlas', kind: 'progress', v: 1, date: '2026-12-24T10:00:00.000Z', done: { primul: 1 }, circ: { primul: c, atelier: c }, quiz: { primul: 0 }, drill: { n: 5, ok: 3 }, cur: 'primul' };
+  const x = rp(JSON.parse(JSON.stringify(file)));
+  for (const k of ['done', 'circ', 'quiz', 'drill', 'cur', 'date']) assert.deepEqual(x[k], file[k], k);
+  for (const bad of [null, [], 'x', c, {}, { ...file, app: 'x' }, { ...file, done: null }, { ...file, done: [] }]) assert.equal(rp(bad), null);
+  const y = rp({ ...file, done: { primul: '<b>', strain: 1 }, circ: { primul: { parts: 1 } }, quiz: { primul: -1 }, drill: { n: 1, ok: 9 }, cur: 'strain', date: '<b>' });
+  assert.deepEqual(y, { done: {}, circ: {}, quiz: {}, drill: {}, cur: '', date: '' });
+  const m = Engine.mergeProgress({ done: { mixt: 2 }, circ: { primul: d, atelier: d }, quiz: { primul: 1 }, drill: {} }, x);
+  assert.deepEqual(m, { done: { primul: 1, mixt: 2 }, circ: { primul: c, atelier: d }, quiz: { primul: 1 }, drill: { n: 5, ok: 3 } });
+});

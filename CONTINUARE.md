@@ -1,6 +1,6 @@
 # De unde continuăm (24.12.2026)
 
-Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node --test test/engine.test.mjs` (92, toate trec).
+Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node --test test/engine.test.mjs` (93, toate trec).
 
 ## Ce e gata
 - 70 de lecții de electronică, 29 de electrician, 12 exerciții de laborator și antrenamentul de calcul, în română și engleză.
@@ -38,4 +38,4 @@ Rescrise mai simplu până acum: condensatorul, τ, blitzul. Celelalte se rescri
 - Normativul ANRE, Cartea I (hotărârea 783/2025), dă alți curenți pentru cabluri decât tabelul românesc A1 (de exemplu 25 A la 2,5 mm², cablu cu două conductoare în țeavă). Aplicația folosește valorile românești, mai prudente. Nu am verificat data intrării lui în vigoare.
 - Necitite: NCM G.02.02 (protecția la trăsnet) și SM SR HD 60364-7-701 (băi). Zonele băii din lecție vin din I7.
 
-Progresul din lecții (bifele, circuitele) stă în browser și nu trece pe alt calculator.
+Progresul din lecții (bifele, circuitele) stă în browser. Pe alt calculator se mută cu „Exportă / importă progresul”, sub bara de progres (`Engine.readProgress`, `Engine.mergeProgress`).
