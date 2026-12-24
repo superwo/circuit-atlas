@@ -287,6 +287,18 @@ const LIMITS={
   cab:{f:(p,s)=>Math.abs(s.I[p.id])/(1.45*izOf(p.p.S)),t:$t('its insulation melted from too much current. The breaker in front of it is too big for this section.','izolația i s-a topit de la prea mult curent. Disjunctorul din fața lui e prea mare pentru această secțiune.')},
 };
 LIMITS.pnp=LIMITS.npn;
+/* Căldura la suprasarcină: disjunctorul și cablul cedează după un timp, nu imediat. Ora din realitate e strânsă
+   în câteva secunde. Ambele urmează aceeași curbă, deci cedează întâi piesa cea mai depășită, la fel ca în settle fără căldură. */
+const SLOW=new Set(['mcb','cab']),INSTANT=5/1.45,HEAT_S=8; // de la 5 · In în sus trage magnetul, pe loc
+function warm(c,s,heat,dt){
+  let trip=false;
+  for(const id of heat.keys())if(!c.parts.some(p=>p.id===id&&SLOW.has(p.t)))heat.delete(id);
+  for(const p of c.parts){if(!SLOW.has(p.t))continue;
+    const over=p.broken?0:LIMITS[p.t].f(p,s),h=(heat.get(p.id)||0)+dt/HEAT_S*(over>1+1e-6?over*over:-1);
+    if(h>0)heat.set(p.id,Math.min(1,h));else heat.delete(p.id);
+    if(h>=1&&over>1+1e-6)trip=true}
+  return trip;
+}
 const LED_MAX=.04, SHORT_A=20, RMIN=1e-6;
 
 const RON=10,ROFF=1e12;
@@ -527,13 +539,14 @@ function solve(c,{dt=0,state={},t=0,theta=.55,off=false}={}){
   }
   return{I,U,P,ei,wireI,pole,els,net,V:(id,i)=>V(net(id,i)),state:next,converged,dig,osc};
 }
-/* Rezolvă și arde ce e suprasolicitat, pe rând, începând cu piesa cea mai depășită. */
+/* Rezolvă și arde ce e suprasolicitat, pe rând, începând cu piesa cea mai depășită.
+   Fără opt.heat dă starea finală (așa verifică lecțiile); cu opt.heat, suprasarcina așteaptă să se adune căldura. */
 function settle(c,opt){
   const burned=[];
   for(;;){
     const s=solve(c,opt);let w=null,m=1;
     // Siguranța e cea mai rapidă: dacă a depășit limita, se arde înaintea tuturor.
-    for(const p of c.parts){if(p.broken||!LIMITS[p.t])continue;const over=LIMITS[p.t].f(p,s),r=over*(p.t==='fuse'?1e6:1);if(over>1+1e-6&&r>m){m=r;w=p}}
+    for(const p of c.parts){if(p.broken||!LIMITS[p.t])continue;const over=LIMITS[p.t].f(p,s),r=over*(p.t==='fuse'?1e6:1);if(opt?.heat&&SLOW.has(p.t)&&over<INSTANT&&!(opt.heat.get(p.id)>=1))continue;if(over>1+1e-6&&r>m){m=r;w=p}}
     if(!w)return{s,burned};
     w.broken=true;burned.push({id:w.id,t:w.t,I:Math.abs(s.I[w.id])});
   }
@@ -1140,7 +1153,7 @@ function compare(a,b){
   return{set,add:[...B.keys()].filter(i=>!A.has(i)),del:[...A.keys()].filter(i=>!B.has(i)),wires:fresh(lb,nets(a)).map(l=>l.w.id),
     on:uniq(lb,nets(a)),off:uniq(la.filter(l=>B.has(l.a[0])&&B.has(l.b[0])),nets(b))};
 }
-return{hasMains,izOf,CU,leak,socket,shock,hotAt,compare,DEF,MODES,isA,isOhm,ohm:readOhm,LED,LED_MAX,SHORT_A,clone,key,rotate,pinPos,topo,solve,settle,fmt,parse,diagnose,explain,analysis,digSteps,reduce,makeRouter,routeAll,addPart,connect,tapWire,tidy,removeParts,dropPlan,applyPlan,read,sanitize,probe,facade,SEMI,LOGIC,GNAME,isDig,segVal,modeOf,isTime,timeInfo,analysisT};
+return{hasMains,izOf,CU,leak,socket,shock,hotAt,compare,DEF,MODES,isA,isOhm,ohm:readOhm,LED,LED_MAX,SHORT_A,clone,key,rotate,pinPos,topo,solve,settle,warm,fmt,parse,diagnose,explain,analysis,digSteps,reduce,makeRouter,routeAll,addPart,connect,tapWire,tidy,removeParts,dropPlan,applyPlan,read,sanitize,probe,facade,SEMI,LOGIC,GNAME,isDig,segVal,modeOf,isTime,timeInfo,analysisT};
 })();
 </script>
 <script id="lessons">
@@ -2024,7 +2037,7 @@ const LESSONS=[
  hints:[$t('Calculate the currents: 2000 W → 8.7 A, 2200 W → 9.6 A, 1500 W → 6.5 A.','Calculează curenții: 2000 W → 8,7 A, 2200 W → 9,6 A, 1500 W → 6,5 A.'),$t('Which pair stays below 16 A? 8.7 + 9.6 = 18.3 is too much. 8.7 + 6.5 = 15.2 fits.','Ce pereche rămâne sub 16 A? 8,7 + 9,6 = 18,3 e prea mult. 8,7 + 6,5 = 15,2 încape.'),$t('So AP2 moves to Q2: delete its phase wire and connect L of AP2 to the output of Q2.','Deci AP2 se mută pe Q2: șterge-i firul de fază și leagă L al lui AP2 la ieșirea lui Q2.')],
  quiz:{q:$t('You plug a 2000 W heater and a 2200 W kettle into the same extension lead, rated 10 A. What gives way first?','Bagi un calorifer de 2000 W și un fierbător de 2200 W în același prelungitor de 10 A. Ce cedează primul?'),a:[$t('The 16 A breaker, at once','Disjunctorul de 16 A, imediat'),$t('The extension lead, which overheats','Prelungitorul, care se încinge'),$t('Nothing','Nimic')],ok:1,w:$t('18 A is nearly double what the lead can carry, while the breaker may hold for a long time at 18 A. Heating appliances go straight into the wall.','18 A înseamnă aproape dublu față de cât duce prelungitorul, iar disjunctorul poate ține mult timp la 18 A. Aparatele care încălzesc se bagă direct în perete.')}},
 {id:'cablu',m:'tablou',t:$t('The breaker protects the cable','Disjunctorul protejează cablul'),
- th:$t(`<p>A cable heats up with the current. Above a limit, <b>I<sub>z</sub></b>, its insulation ages, then melts, inside the wall. The breaker must act first:</p><div class="formula">I<sub>load</sub> ≤ I<sub>breaker</sub> ≤ I<sub>z</sub></div><p>AP1 (3500 W) runs through CB1, a 1.5 mm² cable, behind a 25 A breaker. Click AP2 to start it too: the cable melts and the breaker sees nothing.</p><p>Choose the section of CB1 and the rating of Q1.</p>`,`<p>Cablul se încălzește de la curent. Peste o limită, <b>I<sub>z</sub></b>, izolația îmbătrânește, apoi se topește, în perete. Disjunctorul trebuie să acționeze primul:</p><div class="formula">I<sub>consumatori</sub> ≤ I<sub>disjunctor</sub> ≤ I<sub>z</sub></div><p>AP1 (3500 W) merge prin CB1, un cablu de 1,5 mm², în spatele unui disjunctor de 25 A. Dă click pe AP2 ca să îl pornești și pe el: cablul se topește, iar disjunctorul nu vede nimic.</p><p>Alege secțiunea lui CB1 și curentul lui Q1.</p>`),
+ th:$t(`<p>A cable heats up with the current. Above a limit, <b>I<sub>z</sub></b>, its insulation ages, then melts, inside the wall. The breaker must act first:</p><div class="formula">I<sub>load</sub> ≤ I<sub>breaker</sub> ≤ I<sub>z</sub></div><p>AP1 (3500 W) runs through CB1, a 1.5 mm² cable, behind a 25 A breaker. Click AP2 to start it too: after a few seconds the cable melts and the breaker sees nothing.</p><p>Choose the section of CB1 and the rating of Q1.</p>`,`<p>Cablul se încălzește de la curent. Peste o limită, <b>I<sub>z</sub></b>, izolația îmbătrânește, apoi se topește, în perete. Disjunctorul trebuie să acționeze primul:</p><div class="formula">I<sub>consumatori</sub> ≤ I<sub>disjunctor</sub> ≤ I<sub>z</sub></div><p>AP1 (3500 W) merge prin CB1, un cablu de 1,5 mm², în spatele unui disjunctor de 25 A. Dă click pe AP2 ca să îl pornești și pe el: după câteva secunde cablul se topește, iar disjunctorul nu vede nimic.</p><p>Alege secțiunea lui CB1 și curentul lui Q1.</p>`),
  start:'RT1 mains 0 0 0; Q1 mcb 7 -4 0 In=25; CB1 cab 14 -4 0 S=1.5; AP1 apl 24 -2 0 P=3500; AP2 apl 24 7 0 P=2500 on=false | RT1.0-Q1.0 Q1.1-CB1.0 CB1.1-AP1.0 CB1.1-AP2.0 RT1.1-AP1.1 RT1.1-AP2.1 RT1.2-AP1.2 RT1.2-AP2.2',
  sol:'RT1 mains 0 0 0; Q1 mcb 7 -4 0 In=16; CB1 cab 14 -4 0 S=2.5; AP1 apl 24 -2 0 P=3500; AP2 apl 24 7 0 P=2500 on=false | RT1.0-Q1.0 Q1.1-CB1.0 CB1.1-AP1.0 CB1.1-AP2.0 RT1.1-AP1.1 RT1.1-AP2.1 RT1.2-AP1.2 RT1.2-AP2.2',
  goals:[{t:$t('AP1 runs alone without overloading the cable or the breaker','AP1 merge singur fără să suprasolicite cablul sau disjunctorul'),f:q=>{const x=q.sim(c=>{rearm(c);aplOn(c,'AP2',false);aplOn(c,'AP1',true)}),b=x.all('cab')[0];return!!b&&x.all('mcb').length>0&&loads(x,'AP1')&&x.I(b)<=Engine.izOf(b.p.S)&&x.all('mcb').every(p=>x.I(p)<=p.p.In)}},{t:$t('With AP2 on as well, the breaker trips and the cable survives','Cu AP2 pornit, sare disjunctorul, iar cablul scapă'),f:q=>{const x=q.sim(c=>{rearm(c);aplOn(c,'AP2',true);aplOn(c,'AP1',true)});return x.all('apl').length>1&&x.all('mcb').some(p=>p.broken&&x.all('cab').length&&x.all('cab').every(k=>p.p.In<=Engine.izOf(k.p.S)))&&!x.all('cab').some(p=>p.broken)}}],
@@ -5308,7 +5321,7 @@ A short circuit pushes hundreds of amps through a small coil, which pulls the le
 # The patient eye: the metal strip
 A small overload is not an emergency, so it gets time.
 $ holds for an hour at 1.13 · I_n,  trips within an hour at 1.45 · I_n
-A 16 A breaker may therefore carry 18 A for a very long time. The simulator doesn't make you wait: it trips as soon as the limit of 1.45 is passed.
+A 16 A breaker may therefore carry 18 A for a very long time. The simulator squeezes that hour into a few seconds: above 1.45 the “heat” next to the breaker climbs, and at 100% it trips. The larger the overload, the faster it climbs. If you lift the lever while it is still hot, it trips again sooner.
 # Reading the label
 “B16” means curve B and a rated current of 16 A. “6000” in a box is the largest short circuit, in amps, that it can safely interrupt.
 # How to approach the mission
@@ -5328,7 +5341,7 @@ Un scurtcircuit împinge sute de amperi printr-o bobină mică, care trage manet
 # Ochiul răbdător: lamela metalică
 O suprasarcină mică nu e o urgență, deci primește timp.
 $ ține o oră la 1,13 · I_n,  sare în cel mult o oră la 1,45 · I_n
-Un disjunctor de 16 A poate deci duce 18 A foarte mult timp. Simulatorul nu te pune să aștepți: sare imediat ce treci de limita de 1,45.
+Un disjunctor de 16 A poate deci duce 18 A foarte mult timp. Simulatorul strânge ora în câteva secunde: peste 1,45 crește „căldura” de lângă disjunctor, iar la 100% sare. Cu cât suprasarcina e mai mare, cu atât crește mai repede. Dacă ridici maneta cât e încă fierbinte, sare din nou mai devreme.
 # Cum citești eticheta
 „B16” înseamnă curba B și curent nominal de 16 A. „6000” într-un chenar e cel mai mare scurtcircuit, în amperi, pe care îl poate întrerupe în siguranță.
 # Cum abordezi misiunea
@@ -6462,14 +6475,15 @@ const burnToast=l=>toast(l.map(x=>x.t==='mcb'||x.t==='rcd'?$t(`${x.id} tripped`,
 function update(){
   const was=live;live=Engine.isTime(c);
   if(live){info=Engine.timeInfo(c);kick=2;if(!was)resetTime();tuneSpeed()}
-  const r=Engine.settle(c,live?{dt:info.h,state:st,t:tm,theta:1}:{state:st});sol=r.s;if(!live)st=sol.state;
+  const r=Engine.settle(c,live?{dt:info.h,state:st,t:tm,theta:1,heat}:{state:st,heat});sol=r.s;if(!live)st=sol.state;
   if(r.burned.length)burnToast(r.burned);
   reroute();draw();scopeUI();dock();status();goalsSoon();buttons();
 }
 
 /* ── timpul: rulează doar dacă în circuit există condensatoare, bobine sau generator ── */
+const heat=new Map();let heatT=0; // cât de aproape de declanșare e fiecare disjunctor și cablu, de la 0 la 1
 let live=false,info=null,st={},tm=0,kick=2,paused=false,speed=1,autoSpd=true,buf=[],slowT=0;
-function resetTime(){st={};tm=0;buf=[];kick=2;paused=false;autoSpd=true;speed=0}
+function resetTime(){heat.clear();st={};tm=0;buf=[];kick=2;paused=false;autoSpd=true;speed=0}
 const snap125=v=>{const e=10**Math.floor(Math.log10(v)),m=v/e;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*e};
 // Viteza automată se schimbă doar dacă circuitul a devenit mult mai lent sau mai rapid, ca să nu sară la fiecare comutare.
 function tuneSpeed(){
@@ -6483,19 +6497,25 @@ const val=(s,[id,q])=>q==='U'?(s.U[id]||0)*flipU(id):s.I[id]||0;
 function advance(real){
   const span=real*speed,n=Math.max(1,Math.min(120,Math.ceil(span/info.h))),h=Math.min(span/n,info.h*4),t0=performance.now(),ch=chans();
   for(let i=0;i<n;i++){
-    tm+=h;const r=Engine.settle(c,{dt:h,state:st,t:tm,theta:kick-->0?1:.55});sol=r.s;st=sol.state;
+    tm+=h;const r=Engine.settle(c,{dt:h,state:st,t:tm,theta:kick-->0?1:.55,heat});sol=r.s;st=sol.state;
     buf.push([tm,...ch.map(x=>val(sol,x))]);
     if(r.burned.length){burnToast(r.burned);change();return}
     if(performance.now()-t0>14)break; // pe un calculator lent simularea încetinește, dar nu sacadează
   }
   const old=tm-speed*9;let k=0;while(k<buf.length&&buf[k][0]<old)k++;if(k>200||buf.length>20000)buf.splice(0,k||5000);
 }
+// Declanșarea întârziată intră în pasul de istoric care a provocat-o, ca „Anulează” să anuleze cauza.
+function heatTick(dt){
+  const had=heat.size>0,trip=Engine.warm(c,sol,heat,dt);
+  if(trip&&!live){update();if(hi>=0)hist[hi]=JSON.stringify(c);mem.circ[mem.cur]=clone(c);save();return}
+  heatT+=dt;if((had||heat.size)&&(heatT>.12||!heat.size)){heatT=0;const l=$('labs');if(l)l.innerHTML=c.parts.map(label).join('')}
+}
 function commit(){
   const j=JSON.stringify(c);if(hist[hi]!==j){hist=hist.slice(0,hi+1);hist.push(j);if(hist.length>200)hist.shift();hi=hist.length-1}
   mem.circ[mem.cur]=clone(c);save();buttons();
 }
 const change=()=>{marks.clear();update();commit()};
-function go(d){if(!hist[hi+d])return;hi+=d;c=JSON.parse(hist[hi]);for(const p of c.parts)if(p.t==='btn')p.p.on=false;sel=new Set([...sel].filter(part));selW=null;draft=null;hideMenu();update();mem.circ[mem.cur]=clone(c);save()}
+function go(d){if(!hist[hi+d])return;hi+=d;c=JSON.parse(hist[hi]);heat.clear();for(const p of c.parts)if(p.t==='btn')p.p.on=false;sel=new Set([...sel].filter(part));selW=null;draft=null;hideMenu();update();mem.circ[mem.cur]=clone(c);save()}
 const px=([x,y])=>[x*G,y*G];
 function pathD(r){
   if(!r||r.length<2)return'';const p=r.map(px).filter((q,i,a)=>!i||i===a.length-1||(a[i-1][0]-q[0])*(q[1]-a[i+1][1])!==(a[i-1][1]-q[1])*(q[0]-a[i+1][0]));
@@ -6533,7 +6553,7 @@ function label(p){
   if(p.t==='out'){const l=p.rot===2;return`<text class="lab-t" x="${p.x*G+(l?-14:14)}" y="${p.y*G+4}" text-anchor="${l?'end':'start'}">${nameOf(p)} <tspan class="v">${meter(p,sol)}</tspan></text>`}
   const q=p.p,val={bat:()=>fmt(q.V,'V'),res:()=>fmt(q.R,'Ω'),bulb:()=>fmt(q.R,'Ω'),pot:()=>fmt(q.R,'Ω')+' · '+Math.round(q.k)+'%',fuse:()=>fmt(q.Imax,'A'),zen:()=>fmt(q.Vz,'V'),npn:()=>'β '+q.beta,pnp:()=>'β '+q.beta,cap:()=>fmt(q.C,'F'),ind:()=>fmt(q.L,'H'),ac:()=>`${fmt(q.V,'V')} · ${fmt(q.f,'Hz')}`,clk:()=>fmt(q.f,'Hz'),am:()=>mem.view==='schema'?meter(p,sol):'',vm:()=>mem.view==='schema'?meter(p,sol):'',mm:()=>mem.view==='schema'?meter(p,sol):'',mcb:()=>fmt(q.In,'A'),rcd:()=>fmt(q.Idn,'A'),cab:()=>fmt(q.S,'mm²'),apl:()=>fmt(q.P,'W'),mains:()=>'230 V'}[p.t]?.()||'';
   const I=Math.abs(sol.I[p.id]),U=Math.abs(sol.U[p.id]||0);
-  const txt=!mem.vals||['am','vm','mm','pot','sw','btn','spdt','crs','clm','fuse','mcb','rcd','cab','prz','tst'].includes(p.t)||isDig(p)||(!live&&I<1e-8)?'':I>(isMains()?200:Engine.SHORT_A)?$t('short circuit','scurtcircuit'):['bat','ac','mains','apl','om'].includes(p.t)?fmt(I,'A'):`${fmt(p.t==='op'?sol.U[p.id]:U,'V')} · ${fmt(I,'A')}`;
+  const hot=heat.get(p.id),txt=hot>.02?(p.broken?$t('cooling','se răcește'):$t('heat','căldură'))+` ${Math.round(hot*100)}%`:!mem.vals||['am','vm','mm','pot','sw','btn','spdt','crs','clm','fuse','mcb','rcd','cab','prz','tst'].includes(p.t)||isDig(p)||(!live&&I<1e-8)?'':I>(isMains()?200:Engine.SHORT_A)?$t('short circuit','scurtcircuit'):['bat','ac','mains','apl','om'].includes(p.t)?fmt(I,'A'):`${fmt(p.t==='op'?sol.U[p.id]:U,'V')} · ${fmt(I,'A')}`;
   let x=p.x*G,y=p.y*G,a='middle';const wide=isTall(p);
   if(BOX.has(p.t))return`<text class="lab-t" x="${x}" y="${y-(p.rot%2?62:58)-(txt?15:0)}" text-anchor="middle">${p.id}${val?` <tspan class="v">${val}</tspan>`:''}${txt?`<tspan x="${x}" dy="15">${txt}</tspan>`:''}</text>`;
   if(isBig(p))return p.t==='seg'?`<text class="lab-t" x="${x}" y="${y-(p.rot%2?56:78)}" text-anchor="middle">${p.id}</text>`:`<text class="lab-c" x="${x}" y="${y+(p.t==='t555'?-2:4)}" text-anchor="middle">${p.id}${p.t==='t555'?`<tspan x="${x}" dy="14">555</tspan>`:p.t==='cnt'?`<tspan class="n" x="${x}" dy="20">${sol.dig[p.id]?.q??0}</tspan>`:''}</text>`;
@@ -6597,6 +6617,7 @@ function frame(t){
     advance(dt);slowT+=dt;const slow=slowT>.2;
     if(live){tickDraw(slow);drawScope();goals(true);if(slow){slowT=0;chipVals();dock();status()}}
   }
+  if(dt>0&&!(live&&paused)&&!drag&&!draft)heatTick(dt);
   if(mem.flow&&flows.length&&!live&&isMains()){for(const[,I,k]of flows)phases.set(k,sway(I,t));paintFlow()}
   else if(mem.flow&&flows.length&&!(live&&paused)){const seen=new Set();for(const[,I,k]of flows){if(seen.has(k))continue;seen.add(k);phases.set(k,((phases.get(k)||0)+offs(I)*dt*mem.flow)%18)}if(phases.size>400)for(const k of phases.keys())if(!seen.has(k))phases.delete(k);paintFlow()}
   requestAnimationFrame(frame);

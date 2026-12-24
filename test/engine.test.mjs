@@ -400,6 +400,26 @@ test('disjunctorul: ține la 1,4 · In, sare la 1,5 · In și la scurtcircuit; p
   const n = read('RT1 mains 0 0 0; Q1 mcb 7 0 0 In=10; L1 bulb 15 0 1 R=529 P=100; K1 sw 21 0 1 | RT1.0-L1.0 L1.1-Q1.1 Q1.0-RT1.1 L1.0-K1.0 L1.1-K1.1');
   assert.deepEqual(met('disjunctor', n), [true, false]);
 });
+test('suprasarcina: sare după un timp, mai repede cu cât e mai mare; scurtcircuitul sare pe loc', () => {
+  // Rulează masa ca aplicația, din 0,05 în 0,05 s, și spune ce a cedat și când.
+  const live = (c, max = 30, heat = new Map()) => {
+    for (let t = 0; t <= max; t += .05) { const { s, burned } = settle(c, { heat }); if (burned.length) return { ids: burned.map(x => x.id), t, heat }; Engine.warm(c, s, heat, .05); }
+    return { ids: [], heat };
+  };
+  const load = k => read(`RT1 mains 0 0 0; Q1 mcb 7 -2 0; L1 bulb 14 0 1 R=${230 / (16 * k) - .1} | RT1.0-Q1.0 Q1.1-L1.0 L1.1-RT1.1`);
+  const a = live(load(1.5)), b = live(load(3));
+  assert.deepEqual(live(load(1.4)).ids, []); assert.deepEqual(a.ids, ['Q1']); assert.deepEqual(b.ids, ['Q1']);
+  assert.ok(a.t > 5 && a.t < 9, `${a.t}`); assert.ok(b.t > .5 && b.t < a.t / 2, `${b.t}`); assert.equal(live(load(80)).t, 0);
+  // Ridicat cât e fierbinte, sare mai repede; răcit, o ia de la capăt.
+  const c = load(1.5), h = live(c).heat; const { s } = settle(c, { heat: h });
+  Engine.warm(c, s, h, 4); delete c.parts.find(p => p.id === 'Q1').broken; assert.ok(live(c, 30, h).t < a.t * .7);
+  const d = load(1.4); Engine.warm(d, settle(d).s, h, 60); assert.equal(h.size, 0);
+  // Pe masă cedează aceeași piesă ca în starea finală pe care o verifică lecțiile.
+  for (const [In, S] of [[25, 1.5], [16, 2.5], [16, 1.5], [10, 2.5], [32, 2.5], [20, 4]]) {
+    const m = () => { const c = start('cablu'); for (const p of c.parts) { if (p.t === 'mcb') p.p.In = In; if (p.t === 'cab') p.p.S = S; if (p.id === 'AP2') p.p.on = true; } return c; };
+    assert.deepEqual(live(m()).ids, settle(m()).burned.map(x => x.id), `${In} A, ${S} mm²`);
+  }
+});
 test('disjunctorul: selectivitate, sare cel mic', () => {
   assert.deepEqual(settle(read('RT1 mains 0 0 0; Q1 mcb 7 -2 0 In=32; Q2 mcb 13 -2 0 In=10; K1 sw 19 0 1 on=true | RT1.0-Q1.0 Q1.1-Q2.0 Q2.1-K1.0 K1.1-RT1.1')).burned.map(x => x.id), ['Q2']);
 });
