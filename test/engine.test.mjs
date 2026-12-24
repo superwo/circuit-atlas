@@ -601,7 +601,7 @@ test('antrenamentul: răspunsurile ies și din simulare, iar textele sunt curate
 });
 test('plita: doar 32 A cu 6 mm² trece', () => {
   const g = (In, S) => { const c = read(LESSONS.find(l => l.id === 'plita').sol); for (const p of c.parts) { if (p.t === 'mcb') p.p.In = In; if (p.t === 'cab') p.p.S = S; } return met('plita', c); };
-  assert.deepEqual(g(32, 6), [true, true]); assert.equal(g(25, 4)[0], false); assert.equal(g(32, 4)[1], false); assert.equal(g(16, 2.5).every(Boolean), false);
+  assert.deepEqual(g(32, 6), [true, true]); assert.deepEqual(g(40, 10), [true, true], 'minimul din Moldova'); assert.equal(g(40, 6)[1], false); assert.equal(g(25, 4)[0], false); assert.equal(g(32, 4)[1], false); assert.equal(g(16, 2.5).every(Boolean), false);
 });
 test('lampa cu întoarcerea prin împământare nu e acceptată la lecțiile cu întrerupătoare', () => {
   for (const id of ['pefaza', 'capscara', 'capcruce', 'releu', 'senzor']) {

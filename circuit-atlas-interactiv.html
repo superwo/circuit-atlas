@@ -2015,7 +2015,7 @@ const LESSONS=[
  quiz:{q:$t('You also want the tens digit. Where does the second counter get its clock?','Vrei și cifra zecilor. De unde ia ceasul al doilea numărător?'),a:[$t('From the 555, like the first one','De la 555, ca primul'),$t('From the gate that resets the first one','De la poarta care îl resetează pe primul'),$t('From the battery','Din baterie')],ok:1,w:$t('The gate gives 1 exactly when the first counter passes 9, that is, once every 10 seconds.','Poarta dă 1 exact când primul numărător trece de 9, adică o dată la 10 secunde.')}},
 /* ── Electricianul: rețeaua casei ── */
 {id:'faza',m:'retea',t:$t('Phase, neutral and earth','Faza, nulul și împământarea'),
- th:$t(`<p>Three wires come to a socket or a lamp:</p><ul><li><b>L, the phase</b>: the one that pushes. It is at 230 V relative to the ground you stand on</li><li><b>N, the neutral</b>: the way back. Normally close to 0 V</li><li><b>PE, the earth</b>: a safety wire. It carries current only during a fault</li></ul><p>A lamp works between phase and neutral.</p><div class="tip">On the bench, mistakes cost nothing. At home, <b>switch off and check</b> before touching anything. In Romania, work on the fixed installation is for ANRE-authorised electricians.</div>`,`<p>La o priză sau la o lampă vin trei fire:</p><ul><li><b>L, faza</b>: cea care împinge. Are 230 V față de pământul pe care stai</li><li><b>N, nulul</b>: drumul de întoarcere. Normal, e aproape de 0 V</li><li><b>PE, împământarea</b>: firul de siguranță. Duce curent doar la un defect</li></ul><p>O lampă funcționează între fază și nul.</p><div class="tip">Pe masa de lucru, greșelile nu costă nimic. Acasă, <b>oprești și verifici</b> înainte să atingi ceva. În România, lucrările la instalația fixă le fac electricienii autorizați ANRE.</div>`),
+ th:$t(`<p>Three wires come to a socket or a lamp:</p><ul><li><b>L, the phase</b>: the one that pushes. It is at 230 V relative to the ground you stand on</li><li><b>N, the neutral</b>: the way back. Normally close to 0 V</li><li><b>PE, the earth</b>: a safety wire. It carries current only during a fault</li></ul><p>A lamp works between phase and neutral.</p><div class="tip">On the bench, mistakes cost nothing. At home, <b>switch off and check</b> before touching anything. In Romania and in Moldova alike, leave the fixed installation to an ANRE-authorised electrician.</div>`,`<p>La o priză sau la o lampă vin trei fire:</p><ul><li><b>L, faza</b>: cea care împinge. Are 230 V față de pământul pe care stai</li><li><b>N, nulul</b>: drumul de întoarcere. Normal, e aproape de 0 V</li><li><b>PE, împământarea</b>: firul de siguranță. Duce curent doar la un defect</li></ul><p>O lampă funcționează între fază și nul.</p><div class="tip">Pe masa de lucru, greșelile nu costă nimic. Acasă, <b>oprești și verifici</b> înainte să atingi ceva. Și în România, și în Moldova, lasă instalația fixă unui electrician autorizat ANRE.</div>`),
  start:'RT1 mains 0 0 0; L1 bulb 10 0 1 R=529 P=100 |',
  sol:'RT1 mains 0 0 0; L1 bulb 10 0 1 R=529 P=100 | RT1.0-L1.0 RT1.1-L1.1',
  goals:[{t:$t('The lamp gets 230 V','Lampa primește 230 V'),f:q=>q.all('bulb').some(l=>on230(q,l))},{t:$t('The current comes back on the neutral, not through earth','Curentul se întoarce pe nul, nu prin împământare'),f:q=>q.all('bulb').some(l=>on230(q,l))&&peI(q)<1e-3}],
@@ -2058,14 +2058,14 @@ const LESSONS=[
  hints:[$t('It must sit on the way of all the current, before the lamp and K1. Drop it onto the brown wire, near the mains.','Trebuie să stea în drumul întregului curent, înainte de lampă și de K1. Lasă-l pe firul maro, lângă rețea.'),$t('On the neutral it would trip too, but the lamp would stay connected to the phase. So: on L.','Și pe nul ar sări, dar lampa ar rămâne legată la fază. Deci: pe L.')],
  quiz:{q:$t('The breaker trips the moment you lift it. What do you do?','Disjunctorul sare imediat ce îl ridici. Ce faci?'),a:[$t('Hold the lever up','Ții maneta sus cu mâna'),$t('Leave it off, unplug everything on the circuit and look for the short','Îl lași jos, scoți tot din prizele circuitului și cauți scurtcircuitul'),$t('Fit a 25 A one','Pui unul de 25 A')],ok:1,w:$t('Tripping at once means a short circuit. If it holds with everything unplugged, one of the appliances is to blame. If not, the fault is in the wiring.','Dacă sare pe loc, e scurtcircuit. Dacă ține cu totul scos din priză, vinovat e unul dintre aparate. Dacă nu, defectul e în instalație.')}},
 {id:'incarcare',m:'tablou',needs:['Q2','AP3'],t:$t('How much a circuit can carry','Cât duce un circuit'),
- th:$t(`<p>Three appliances share one 16 A circuit, and Q1 keeps tripping. It isn't broken: it is doing its job.</p><div class="formula">I = P / 230 V<br>P<sub>max</sub> = 230 · 16 = 3680 W</div><p>Divide the appliances between Q1 and Q2, so that all three can run at once and no breaker carries more than its rated current.</p><div class="tip">A larger breaker isn't a solution: it is matched to the cable in the wall.</div>`,`<p>Trei aparate stau pe același circuit de 16 A, iar Q1 sare mereu. Nu e stricat: își face treaba.</p><div class="formula">I = P / 230 V<br>P<sub>max</sub> = 230 · 16 = 3680 W</div><p>Împarte aparatele între Q1 și Q2, astfel încât toate trei să meargă deodată și niciun disjunctor să nu ducă peste curentul lui nominal.</p><div class="tip">Un disjunctor mai mare nu e o soluție: el e ales după cablul din perete.</div>`),
+ th:$t(`<p>Three appliances share one 16 A circuit, and Q1 keeps tripping. It isn't broken: it is doing its job.</p><div class="formula">I = P / 230 V<br>P<sub>max</sub> = 230 · 16 = 3680 W</div><p>Divide the appliances between Q1 and Q2, so that all three can run at once and no breaker carries more than its rated current.</p><div class="tip">A larger breaker isn't a solution: it is matched to the cable in the wall.</div><p>Here you calculate the limit of the breaker. For a real home, the Romanian I7 code is stricter: <b>2 kW</b> installed on a socket circuit, and a separate circuit for each appliance above 2 kW.</p>`,`<p>Trei aparate stau pe același circuit de 16 A, iar Q1 sare mereu. Nu e stricat: își face treaba.</p><div class="formula">I = P / 230 V<br>P<sub>max</sub> = 230 · 16 = 3680 W</div><p>Împarte aparatele între Q1 și Q2, astfel încât toate trei să meargă deodată și niciun disjunctor să nu ducă peste curentul lui nominal.</p><div class="tip">Un disjunctor mai mare nu e o soluție: el e ales după cablul din perete.</div><p>Aici calculezi limita disjunctorului. Pentru o locuință reală, normativul românesc I7 e mai strict: <b>2 kW</b> instalați pe un circuit de prize și circuit separat pentru fiecare aparat de peste 2 kW.</p>`),
  start:'RT1 mains 0 0 0; Q1 mcb 7 -2 0; Q2 mcb 7 -8 0; AP1 apl 20 -8 0 P=2000; AP2 apl 20 0 0 P=2200; AP3 apl 20 8 0 P=1500 | RT1.0-Q1.0 RT1.0-Q2.0 Q1.1-AP1.0 Q1.1-AP2.0 Q1.1-AP3.0 RT1.1-AP1.1 RT1.1-AP2.1 RT1.1-AP3.1 RT1.2-AP1.2 RT1.2-AP2.2 RT1.2-AP3.2',
  sol:'RT1 mains 0 0 0; Q1 mcb 7 -2 0; Q2 mcb 7 -8 0; AP1 apl 20 -8 0 P=2000; AP2 apl 20 0 0 P=2200; AP3 apl 20 8 0 P=1500 | RT1.0-Q1.0 RT1.0-Q2.0 Q1.1-AP1.0 Q2.1-AP2.0 Q1.1-AP3.0 RT1.1-AP1.1 RT1.1-AP2.1 RT1.1-AP3.1 RT1.2-AP1.2 RT1.2-AP2.2 RT1.2-AP3.2',
  goals:[{t:$t('All three appliances run at the same time','Toate cele trei aparate merg deodată'),f:q=>loads(q.sim(rearm))},{t:$t('Each one is behind a breaker of at most 16 A, and none exceeds its rated current','Fiecare e în spatele unui disjunctor de cel mult 16 A, iar niciunul nu își depășește curentul nominal'),f:q=>{const x=q.sim(rearm),y=q.sim(c=>{rearm(c);c.parts.forEach(p=>{if(p.t==='mcb')p.p.on=false})});return loads(x)&&x.all('mcb').every(p=>p.p.In<=16&&x.I(p)<=p.p.In)&&y.all('apl').every(p=>cold(y,p,0))}}],
  hints:[$t('Calculate the currents: 2000 W → 8.7 A, 2200 W → 9.6 A, 1500 W → 6.5 A.','Calculează curenții: 2000 W → 8,7 A, 2200 W → 9,6 A, 1500 W → 6,5 A.'),$t('Which pair stays below 16 A? 8.7 + 9.6 = 18.3 is too much. 8.7 + 6.5 = 15.2 fits.','Ce pereche rămâne sub 16 A? 8,7 + 9,6 = 18,3 e prea mult. 8,7 + 6,5 = 15,2 încape.'),$t('So AP2 moves to Q2: delete its phase wire and connect L of AP2 to the output of Q2.','Deci AP2 se mută pe Q2: șterge-i firul de fază și leagă L al lui AP2 la ieșirea lui Q2.')],
  quiz:{q:$t('You plug a 2000 W heater and a 2200 W kettle into the same extension lead, rated 10 A. What gives way first?','Bagi un calorifer de 2000 W și un fierbător de 2200 W în același prelungitor de 10 A. Ce cedează primul?'),a:[$t('The 16 A breaker, at once','Disjunctorul de 16 A, imediat'),$t('The extension lead, which overheats','Prelungitorul, care se încinge'),$t('Nothing','Nimic')],ok:1,w:$t('18 A is nearly double what the lead can carry, while the breaker may hold for a long time at 18 A. Heating appliances go straight into the wall.','18 A înseamnă aproape dublu față de cât duce prelungitorul, iar disjunctorul poate ține mult timp la 18 A. Aparatele care încălzesc se bagă direct în perete.')}},
 {id:'cablu',m:'tablou',t:$t('The breaker protects the cable','Disjunctorul protejează cablul'),
- th:$t(`<p>A cable heats up with the current. Above a limit, <b>I<sub>z</sub></b>, its insulation ages, then melts, inside the wall. The breaker must act first:</p><div class="formula">I<sub>load</sub> ≤ I<sub>breaker</sub> ≤ I<sub>z</sub></div><p>AP1 (3500 W) runs through CB1, a 1.5 mm² cable, behind a 25 A breaker. Click AP2 to start it too: after a few seconds the cable melts and the breaker sees nothing.</p><p>Choose the section of CB1 and the rating of Q1.</p>`,`<p>Cablul se încălzește de la curent. Peste o limită, <b>I<sub>z</sub></b>, izolația îmbătrânește, apoi se topește, în perete. Disjunctorul trebuie să acționeze primul:</p><div class="formula">I<sub>consumatori</sub> ≤ I<sub>disjunctor</sub> ≤ I<sub>z</sub></div><p>AP1 (3500 W) merge prin CB1, un cablu de 1,5 mm², în spatele unui disjunctor de 25 A. Dă click pe AP2 ca să îl pornești și pe el: după câteva secunde cablul se topește, iar disjunctorul nu vede nimic.</p><p>Alege secțiunea lui CB1 și curentul lui Q1.</p>`),
+ th:$t(`<p>A cable heats up with the current. Above a limit, <b>I<sub>z</sub></b>, its insulation ages, then melts, inside the wall. The breaker must act first:</p><div class="formula">I<sub>load</sub> ≤ I<sub>breaker</sub> ≤ I<sub>z</sub></div><p>AP1 (3500 W) runs through CB1, a 1.5 mm² cable, behind a 25 A breaker. Click AP2 to start it too: after a few seconds the cable melts and the breaker sees nothing.</p><p>Choose the section of CB1 and the rating of Q1.</p><p>In a real home, two appliances this large would not share a circuit: above <b>2 kW</b>, the Romanian I7 code asks for a separate one for each.</p>`,`<p>Cablul se încălzește de la curent. Peste o limită, <b>I<sub>z</sub></b>, izolația îmbătrânește, apoi se topește, în perete. Disjunctorul trebuie să acționeze primul:</p><div class="formula">I<sub>consumatori</sub> ≤ I<sub>disjunctor</sub> ≤ I<sub>z</sub></div><p>AP1 (3500 W) merge prin CB1, un cablu de 1,5 mm², în spatele unui disjunctor de 25 A. Dă click pe AP2 ca să îl pornești și pe el: după câteva secunde cablul se topește, iar disjunctorul nu vede nimic.</p><p>Alege secțiunea lui CB1 și curentul lui Q1.</p><p>Într-o locuință reală, două aparate atât de mari nu ar sta pe același circuit: peste <b>2 kW</b>, normativul românesc I7 cere câte unul separat pentru fiecare.</p>`),
  start:'RT1 mains 0 0 0; Q1 mcb 7 -4 0 In=25; CB1 cab 14 -4 0 S=1.5; AP1 apl 24 -2 0 P=3500; AP2 apl 24 7 0 P=2500 on=false | RT1.0-Q1.0 Q1.1-CB1.0 CB1.1-AP1.0 CB1.1-AP2.0 RT1.1-AP1.1 RT1.1-AP2.1 RT1.2-AP1.2 RT1.2-AP2.2',
  sol:'RT1 mains 0 0 0; Q1 mcb 7 -4 0 In=16; CB1 cab 14 -4 0 S=2.5; AP1 apl 24 -2 0 P=3500; AP2 apl 24 7 0 P=2500 on=false | RT1.0-Q1.0 Q1.1-CB1.0 CB1.1-AP1.0 CB1.1-AP2.0 RT1.1-AP1.1 RT1.1-AP2.1 RT1.2-AP1.2 RT1.2-AP2.2',
  goals:[{t:$t('AP1 runs alone without overloading the cable or the breaker','AP1 merge singur fără să suprasolicite cablul sau disjunctorul'),f:q=>{const x=q.sim(c=>{rearm(c);aplOn(c,'AP2',false);aplOn(c,'AP1',true)}),b=x.all('cab')[0];return!!b&&x.all('mcb').length>0&&loads(x,'AP1')&&x.I(b)<=Engine.izOf(b.p.S)&&x.all('mcb').every(p=>x.I(p)<=p.p.In)}},{t:$t('With AP2 on as well, the breaker trips and the cable survives','Cu AP2 pornit, sare disjunctorul, iar cablul scapă'),f:q=>{const x=q.sim(c=>{rearm(c);aplOn(c,'AP2',true);aplOn(c,'AP1',true)});return x.all('apl').length>1&&x.all('mcb').some(p=>p.broken&&x.all('cab').length&&x.all('cab').every(k=>p.p.In<=Engine.izOf(k.p.S)))&&!x.all('cab').some(p=>p.broken)}}],
@@ -2277,7 +2277,7 @@ const LABS=[
  goals:[{t:$t('The socket is wired correctly and runs a 2000 W appliance without tripping','Priza e legată corect și duce un aparat de 2000 W fără să sară ceva'),f:q=>{const z=q.all('prz')[0];if(!z||!M230(q)||Engine.socket(q.sim(rearm).s,z.id)!=='ok')return false;const x=q.sim(c=>{rearm(c);const a=Engine.addPart(c,'apl',90,90,0,{P:2000});for(const i of[0,1,2])Engine.connect(c,[a.id,i],[z.id,i])});return loads(x)}},{t:$t('The breaker protects the 2.5 mm² cable','Disjunctorul protejează cablul de 2,5 mm²'),f:q=>q.all('cab').some(k=>k.p.S===2.5)&&guarded(q)},{t:$t('Whoever touches the phase in the socket is saved by the RCD','Cine atinge faza din priză e salvat de diferențial'),f:q=>{const z=q.all('prz')[0];if(!z||!M230(q)||Engine.socket(q.sim(rearm).s,z.id)!=='ok')return false;const x=q.sim(c=>{rearm(c);const o=Engine.addPart(c,'om',90,90,0),g=Engine.addPart(c,'gnd',90,95,0);Engine.connect(c,[o.id,0],[z.id,0]);Engine.connect(c,[o.id,1],[g.id,0])});return x.all('rcd').some(p=>p.broken&&p.p.Idn<=.03)&&x.all('om').every(p=>x.I(p)<5e-4)}}],
  hints:[$t('L and N go through QD1. PE goes past it, straight to the socket.','L și N trec prin QD1. PE trece pe lângă el, direct la priză.'),$t('2.5 mm² carries 19.5 A, so Q1 can be at most 16 A.','2,5 mm² duc 19,5 A, deci Q1 poate avea cel mult 16 A.')]},
 {id:'x-bucatarie',m:'x-casa',g:'casa',t:$t('Four appliances, two circuits','Patru aparate, două circuite'),
- th:$t(`<p>In the kitchen, all four appliances may run at once: 2200, 2000, 1500 and 1200 W. You have two 16 A breakers. Only one way of pairing them works. Connect the phases.</p><div class="formula">16 A · 230 V = 3680 W</div>`,`<p>În bucătărie, toate cele patru aparate pot merge deodată: 2200, 2000, 1500 și 1200 W. Ai două disjunctoare de 16 A. O singură împărțire pe perechi e bună. Leagă fazele.</p><div class="formula">16 A · 230 V = 3680 W</div>`),
+ th:$t(`<p>In the kitchen, all four appliances may run at once: 2200, 2000, 1500 and 1200 W. You have two 16 A breakers. Only one way of pairing them works. Connect the phases.</p><div class="formula">16 A · 230 V = 3680 W</div><p>This is only the calculation for the breakers. In a new Romanian home, the I7 code asks for 2 kW on a socket circuit and a separate circuit for the 2200 W appliance.</p>`,`<p>În bucătărie, toate cele patru aparate pot merge deodată: 2200, 2000, 1500 și 1200 W. Ai două disjunctoare de 16 A. O singură împărțire pe perechi e bună. Leagă fazele.</p><div class="formula">16 A · 230 V = 3680 W</div><p>E doar calculul pentru disjunctoare. Într-o locuință nouă din România, normativul I7 cere 2 kW pe un circuit de prize și circuit separat pentru aparatul de 2200 W.</p>`),
  start:'RT1 mains 0 0 0; Q1 mcb 7 -2 0; Q2 mcb 7 -8 0; AP1 apl 24 -15 0 P=2200; AP2 apl 24 -5 0 P=2000; AP3 apl 24 5 0 P=1500; AP4 apl 24 15 0 P=1200 | RT1.0-Q1.0 RT1.0-Q2.0 RT1.1-AP1.1 RT1.1-AP2.1 RT1.1-AP3.1 RT1.1-AP4.1 RT1.2-AP1.2 RT1.2-AP2.2 RT1.2-AP3.2 RT1.2-AP4.2',
  sol:'RT1 mains 0 0 0; Q1 mcb 7 -2 0; Q2 mcb 7 -8 0; AP1 apl 24 -15 0 P=2200; AP2 apl 24 -5 0 P=2000; AP3 apl 24 5 0 P=1500; AP4 apl 24 15 0 P=1200 | RT1.0-Q1.0 RT1.0-Q2.0 RT1.1-AP1.1 RT1.1-AP2.1 RT1.1-AP3.1 RT1.1-AP4.1 RT1.2-AP1.2 RT1.2-AP2.2 RT1.2-AP3.2 RT1.2-AP4.2 Q2.1-AP1.0 Q2.1-AP4.0 Q1.1-AP2.0 Q1.1-AP3.0',
  goals:[{t:$t('All four run at the same time','Toate patru merg deodată'),f:q=>q.all('apl').length>3&&loads(q.sim(rearm))},{t:$t('No breaker exceeds its 16 A, and none is bypassed','Niciun disjunctor nu trece de cei 16 A ai lui și niciunul nu e ocolit'),f:q=>{if(q.all('apl').length<4)return false;const x=q.sim(rearm),y=q.sim(c=>{rearm(c);c.parts.forEach(p=>{if(p.t==='mcb')p.p.on=false})}),W=x.all('apl').map(p=>p.p.P).sort((a,b)=>a-b).join();return W==='1200,1500,2000,2200'&&loads(x)&&x.all('mcb').every(p=>p.p.In<=16&&x.I(p)<=p.p.In)&&y.all('apl').every(p=>cold(y,p,0))}}],
@@ -5411,7 +5411,13 @@ Everything that *heats* draws a lot. Everything that only lights up or computes 
 |16 A|3680 W|
 |20 A|4600 W|
 |25 A|5750 W|
-That is why large appliances, usually those above 2 kW, get their own circuit from the panel: oven, washing machine, water heater, air conditioning.
+That is what the *breaker* allows. The rules for homes leave a reserve, so that not everything ends up on one cable.
+# Romania and Moldova
+|Rule|Romania, I7|Moldova, NCM G.01.02:2025|
+|sockets|2 kW installed on a circuit|circuits with 16 A breakers, in flats with a gas cooker|
+|appliances above 2 kW|a separate circuit for each|a separate circuit for the electric hob|
+|lights|separate from the sockets|may share a circuit with the sockets|
+Whatever the country, oven, washing machine, water heater and air conditioning are better off with their own circuit.
 # How to approach the mission
 > Turn the powers into currents: divide by 230.
 > Look for the pair that stays below 16 A.
@@ -5435,7 +5441,13 @@ Tot ce *încălzește* consumă mult. Tot ce doar luminează sau calculează con
 |16 A|3680 W|
 |20 A|4600 W|
 |25 A|5750 W|
-De aceea aparatele mari, de obicei cele peste 2 kW, au circuit propriu din tablou: cuptor, mașină de spălat, boiler, aer condiționat.
+Atât permite *disjunctorul*. Regulile pentru locuințe lasă o rezervă, ca să nu ajungă totul pe un singur cablu.
+# România și Moldova
+|Regula|România, I7|Moldova, NCM G.01.02:2025|
+|prize|2 kW instalați pe un circuit|circuite cu disjunctoare de 16 A, la apartamentele cu aragaz|
+|aparate de peste 2 kW|circuit separat pentru fiecare|circuit separat pentru plita electrică|
+|lumini|separate de prize|pot sta pe același circuit cu prizele|
+În orice țară, cuptorului, mașinii de spălat, boilerului și aerului condiționat le stă mai bine pe circuitul lor.
 # Cum abordezi misiunea
 > Transformă puterile în curenți: împarte la 230.
 > Caută perechea care rămâne sub 16 A.
@@ -5507,6 +5519,8 @@ The current decides the breaker and the breaker decides the cable. Never the oth
 Many hobs can be connected to one phase or to several. With the same power split over three phases, each wire carries less and the cable can be thinner. The diagram under the hob or in its manual shows the bridges for each case.
 # Hob and socket
 An ordinary socket is made for at most 16 A, about 3680 W. A large hob is connected to a terminal box, not to a socket. Small hobs with a plug from the factory are an exception: the manual says so.
+# In Moldova
+NCM G.01.02:2025 sets minimum values for the hob, whatever the calculation gives: its own circuit, a breaker of *at least 40 A* and copper of *at least 6 mm²*. The cable must still carry the current of the breaker. In the insulated wall of this lesson, 6 mm² carries only 34 A, so a 40 A breaker needs 10 mm² (46 A).
 # How to approach the mission
 > Select AP1 and read the power. Divide by 230 V.
 > Set Q1 to the first size above that current.
@@ -5526,6 +5540,8 @@ Curentul hotărăște disjunctorul, iar disjunctorul hotărăște cablul. Niciod
 Multe plite se pot lega la o fază sau la mai multe. Cu aceeași putere împărțită pe trei faze, fiecare fir duce mai puțin, iar cablul poate fi mai subțire. Schema de sub plită sau din manual arată punțile pentru fiecare caz.
 # Plita și priza
 O priză obișnuită e făcută pentru cel mult 16 A, circa 3680 W. O plită mare se leagă într-o cutie cu borne, nu la priză. Excepție fac plitele mici, cu ștecher din fabrică: scrie în manual.
+# În Moldova
+NCM G.01.02:2025 dă valori minime pentru plită, orice ar ieși din calcul: circuit propriu, disjunctor de *cel puțin 40 A* și cupru de *cel puțin 6 mm²*. Cablul trebuie totuși să ducă și curentul disjunctorului. În peretele izolat din lecție, 6 mm² duc doar 34 A, deci un disjunctor de 40 A cere 10 mm² (46 A).
 # Cum abordezi misiunea
 > Selectează AP1 și citește puterea. Împarte la 230 V.
 > Pune Q1 pe prima treaptă de peste acel curent.
@@ -5583,6 +5599,7 @@ $ I_L − I_N > 30 mA  ⇒  it trips
 So a circuit needs *both*. An RCBO is the two of them in one case.
 # Which one, and where
 - *30 mA* protects people. In Romania, since the 2023 changes to the I7 code, it is required for general-use sockets up to 32 A and for the lighting circuits of single-family homes.
+- In Moldova, NCM G.01.02:2025 requires it in bathrooms, for outdoor sockets and in rooms with a conductive floor, such as concrete. For the other sockets of a home it recommends it.
 - *100 mA* or *300 mA* protects against fire, not people.
 - *Type A* also sees the pulsating currents of electronics. *Type AC* sees only pure sine waves.
 # The T button
@@ -5606,6 +5623,7 @@ $ I_L − I_N > 30 mA  ⇒  sare
 Deci un circuit are nevoie de *amândouă*. Un RCBO le are pe ambele într-o singură carcasă.
 # Care și unde
 - *30 mA* protejează oameni. În România, de la modificările din 2023 ale normativului I7, e cerut la prizele de uz general până la 32 A și la circuitele de iluminat din locuințele unifamiliale.
+- În Moldova, NCM G.01.02:2025 îl cere în băi, la prizele de afară și în încăperile cu pardoseală conductoare, de exemplu din beton. La celelalte prize din locuință îl recomandă.
 - *100 mA* sau *300 mA* protejează împotriva incendiului, nu oamenii.
 - *Tipul A* vede și curenții pulsatorii ai electronicii. *Tipul AC* vede doar sinusoide curate.
 # Butonul T
@@ -6212,7 +6230,7 @@ A metal body needs earth. One with double insulation (two squares, one inside th
 > Q1 off, K1 closed, TS2 at the end of K1: dark.
 > Connect the three wires.
 > After the mission is ticked, lift Q1 and try the light.
-! If the wires are brittle, scorched or too short, or if you find something you don't recognise, stop. In Romania, work on the fixed installation is for ANRE-authorised electricians.
+! If the wires are brittle, scorched or too short, or if you find something you don't recognise, stop. In Romania and in Moldova alike, leave the fixed installation to an ANRE-authorised electrician.
 = Test, switch off, test, work, check.`,
 `Înlocuirea unei prize, a unui întrerupător sau a unei lustre durează zece minute. Cea mai mare parte din grijă merge în primele trei.
 # Înainte să atingi ceva
@@ -6234,7 +6252,7 @@ Un corp metalic cere împământare. Unul cu izolație dublă (două pătrate, u
 > Q1 oprit, K1 închis, TS2 la capătul lui K1: stins.
 > Leagă cele trei fire.
 > După ce misiunea e bifată, ridică Q1 și încearcă lumina.
-! Dacă firele sunt casante, arse sau prea scurte ori dacă găsești ceva ce nu recunoști, oprește-te. În România, lucrările la instalația fixă le fac electricienii autorizați ANRE.
+! Dacă firele sunt casante, arse sau prea scurte ori dacă găsești ceva ce nu recunoști, oprește-te. Și în România, și în Moldova, lasă instalația fixă unui electrician autorizat ANRE.
 = Verifici, oprești, verifici, lucrezi, controlezi.`);
 
 T('vizita',[],
@@ -6341,7 +6359,7 @@ I_z is for PVC cable in a conduit inside an insulated wall, the most cautious ca
 |2000 W|8.7 A|
 |3000 W|13 A|
 |3680 W|16 A|
-! These values help you check and understand. The design of a circuit belongs to an authorised electrician, who also takes into account the length, the installation method and the I7 regulation.`,ro:`$ I_consumatori ≤ I_disjunctor ≤ I_z
+! These values help you check and understand. The design of a circuit belongs to an authorised electrician, who also takes into account the length, the installation method and the rules of the country (I7 in Romania, NCM G.01.02 in Moldova).`,ro:`$ I_consumatori ≤ I_disjunctor ≤ I_z
 |Cupru|I_z în perete|Disjunctor, cel mult|Folosire obișnuită|
 |1,5 mm²|14,5 A|10 A|iluminat|
 |2,5 mm²|19,5 A|16 A|prize|
@@ -6355,7 +6373,7 @@ I_z e pentru cablu cu izolație PVC, în tub, într-un perete izolat, cazul cel 
 |2000 W|8,7 A|
 |3000 W|13 A|
 |3680 W|16 A|
-! Valorile te ajută să verifici și să înțelegi. Proiectarea unui circuit e treaba unui electrician autorizat, care ține cont și de lungime, de modul de montare și de normativul I7.`},
+! Valorile te ajută să verifici și să înțelegi. Proiectarea unui circuit e treaba unui electrician autorizat, care ține cont și de lungime, de modul de montare și de normele țării (I7 în România, NCM G.01.02 în Moldova).`},
 {id:'simptome',t:$t('Symptom → cause','Simptom → cauză'),en:`|What you see|Likely cause|What you check|
 |the breaker trips at once|short circuit|everything unplugged, then one at a time|
 |the breaker trips after minutes|overload|add up the powers|
@@ -6402,6 +6420,31 @@ Seals on the meter and anything before it belong to the distributor. Nobody else
 - orice e ars, umed sau din aluminiu vechi
 Sigiliile contorului și tot ce e înaintea lui țin de distribuitor. Nimeni altcineva nu le deschide.
 ! O instalație reparată, dar nemăsurată, e doar o presupunere. Cere măsurarea împământării și a diferențialului.`},
+{id:'tari',t:$t('Romania and Moldova','România și Moldova'),en:`The physics is the same, and so are the colours and the 230 V. The rules differ in places.
+|Topic|Romania: I7-2011, changed in 2023|Moldova: NCM G.01.02:2025|
+|sockets|2 kW installed on a circuit, a separate one for each appliance above 2 kW|circuits with 16 A breakers, in flats with a gas cooker|
+|lights|separate circuits from the sockets|may share a circuit with the sockets|
+|electric hob|own circuit, calculated from its power|own circuit, breaker of at least 40 A, copper of at least 6 mm²|
+|30 mA RCD|general sockets up to 32 A, all bathroom circuits, lights in single-family homes|bathrooms, outdoor sockets, sockets on conductive floors; recommended for the others|
+|sockets in the bathroom|none at 230 V in zones 0, 1 and 2|only in zone 3, beyond zone 2, through an RCD or a separation transformer|
+# In both countries
+- the switch goes on the phase
+- the breaker is chosen after the cable
+- a new or rebuilt installation is made by an electrician authorised by the ANRE of that country
+The cable currents in this application come from the Romanian table for an insulated wall, a cautious case.
+! A summary for learning, not the text of the law. Rules change: before any work, ask an authorised electrician for the version in force.`,ro:`Fizica e aceeași, la fel și culorile, și cei 230 V. Regulile diferă pe alocuri.
+|Subiectul|România: I7-2011, modificat în 2023|Moldova: NCM G.01.02:2025|
+|prize|2 kW instalați pe un circuit, separat pentru fiecare aparat de peste 2 kW|circuite cu disjunctoare de 16 A, la apartamentele cu aragaz|
+|lumini|circuite separate de prize|pot sta pe același circuit cu prizele|
+|plita electrică|circuit propriu, calculat după putere|circuit propriu, disjunctor de cel puțin 40 A, cupru de cel puțin 6 mm²|
+|diferențial de 30 mA|prize obișnuite până la 32 A, toate circuitele din baie, lumini în locuințele unifamiliale|băi, prize de afară, prize pe pardoseli conductoare; recomandat la celelalte|
+|prize în baie|niciuna de 230 V în zonele 0, 1 și 2|doar în zona 3, dincolo de zona 2, prin diferențial sau transformator de separare|
+# În ambele țări
+- întrerupătorul se pune pe fază
+- disjunctorul se alege după cablu
+- o instalație nouă sau refăcută o face un electrician autorizat de ANRE din țara respectivă
+Curenții cablurilor din aplicație vin din tabelul românesc pentru perete izolat, un caz prudent.
+! E un rezumat pentru învățat, nu textul legii. Regulile se schimbă: înainte de orice lucrare, întreabă un electrician autorizat care e varianta în vigoare.`},
 ];
 
 // Lecțiile pe care se sprijină fiecare lecție: „Reîmprospătează-ți cunoștințele”.
@@ -6944,9 +6987,9 @@ const FIELDS={
   cap:[{k:'C',l:$t('Capacitance','Capacitate'),u:'F',min:1e-8,max:.1,log:1,lo:1e-12,hi:10,pre:[1e-7,1e-6,1e-5,1e-4,1e-3]}],
   ind:[{k:'L',l:$t('Inductance','Inductanță'),u:'H',min:1e-4,max:20,log:1,lo:1e-7,hi:1000,pre:[.01,.1,1]}],
   ac:[{k:'V',l:$t('Amplitude (peak)','Amplitudine (vârf)'),u:'V',min:0,max:24,st:.1,hi:1000},{k:'f',l:$t('Frequency','Frecvență'),u:'Hz',min:.1,max:1e4,log:1,lo:.01,hi:1e6,pre:[1,50,1000]},{k:'ph',l:$t('Phase shift','Defazaj'),u:'°',min:0,max:360,st:5,hi:360,pre:[0,120,240]}],
-  mcb:[{k:'In',l:$t('Rated current','Curent nominal'),u:'A',only:1,pre:[6,10,16,20,25,32]}],
+  mcb:[{k:'In',l:$t('Rated current','Curent nominal'),u:'A',only:1,pre:[6,10,16,20,25,32,40]}],
   rcd:[{k:'Idn',l:$t('Trips above','Sare peste'),u:'A',only:1,pre:[.03,.1,.3]}],
-  cab:[{k:'S',l:$t('Section','Secțiune'),u:'mm²',only:1,pre:[1.5,2.5,4,6]},{k:'len',l:$t('Length','Lungime'),u:'m',min:1,max:50,st:1,lo:1,hi:200}],
+  cab:[{k:'S',l:$t('Section','Secțiune'),u:'mm²',only:1,pre:[1.5,2.5,4,6,10]},{k:'len',l:$t('Length','Lungime'),u:'m',min:1,max:50,st:1,lo:1,hi:200}],
   pir:[{k:'tm',l:$t('Stays on for','Ține aprins'),u:'s',only:1,pre:[3,5,10,30]}],
   apl:[{k:'P',l:$t('Power','Putere'),u:'W',min:10,max:9000,log:1,lo:1,hi:20000,pre:[100,800,2000,3500]}],
   om:[{k:'R',l:$t('Body resistance','Rezistența corpului'),u:'Ω',min:500,max:1e5,log:1,lo:100,hi:1e6,pre:[1000,1500,10000]}],
