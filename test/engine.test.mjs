@@ -485,6 +485,25 @@ test('cap-cruce: inversează perechile, iar comunul greșit la cap-scară e resp
   // K3 cu un fir de la intrare schimbat cu unul de la ieșire nu mai e o pereche.
   assert.equal(met('capcruce', wires('capcruce', ['K1.2-K3.1', 'K1.2-K3.2'], ['K3.2-K2.2', 'K3.1-K2.2']))[0], false);
 });
+test('releul de impuls: o apăsare schimbă o singură dată, ținutul apăsat nu', () => {
+  const c = sol('releu'), lit = () => settle(c).s.I.L1 > .4, k = v => { P(c, 'K2').p.on = v; };
+  assert.equal(lit(), false); k(true); assert.equal(lit(), true); assert.equal(lit(), true, 'ținut apăsat'); k(false); assert.equal(lit(), true);
+  assert.deepEqual(Engine.sanitize(clone(c)), c, 'poziția se salvează'); k(true); assert.equal(lit(), false); k(false); assert.equal(lit(), false);
+  assert.deepEqual(met('releu', start('releu')), [false, false, false]);
+  assert.deepEqual(met('releu', wires('releu', ['K3.1-KR1.1', ''])), [true, false, true]);
+  // Contactul pe nul: lampa comută, dar rămâne sub tensiune.
+  assert.deepEqual(met('releu', wires('releu', ['Q1.1-KR1.0', 'RT1.1-KR1.0'], ['L1.1-RT1.1', 'L1.1-Q1.1'])), [true, true, false]);
+  // O bobină alimentată prin propriul contact nu blochează calculul.
+  const o = read('RT1 mains 0 0 0; KR1 rel 9 0 0 on=true | RT1.0-KR1.0 KR1.2-KR1.1 KR1.3-RT1.1'); settle(o); assert.equal(P(o, 'KR1').p.on, false);
+});
+test('senzorul: cere nul, aprinde doar pe întuneric și se stinge fără curent', () => {
+  const pass = (c, dark = true) => { Object.assign(P(c, 'PS1').p, { mv: true, dark }); const { s } = settle(c); assert.ok(!('mv' in P(c, 'PS1').p)); return s.I.L1 > .4; };
+  assert.equal(pass(start('senzor')), false); assert.match(codes(start('senzor')), /warn:Senzorul .*nu are nul/);
+  const c = sol('senzor'); assert.equal(pass(c, false), false); assert.equal(pass(c), true); assert.doesNotMatch(codes(c), /Senzorul/);
+  P(c, 'Q1').p.on = false; settle(c); P(c, 'Q1').p.on = true; assert.ok(settle(c).s.I.L1 < 1e-6, 'după o pană de curent rămâne stins');
+  assert.deepEqual(met('senzor', start('senzor')), [false, false]);
+  assert.deepEqual(met('senzor', wires('senzor', ['PS1.1-RT1.1', 'PS1.1-RT1.2'])), [false, false], 'împământarea nu ține loc de nul');
+});
 test('camera: fiecare greșeală se vede separat', () => {
   assert.deepEqual(met('camera', start('camera')), [false, false, false]);
   assert.deepEqual(met('camera', wires('camera', ['RT1.2-PZ2.2', ''])), [true, true, false]);
@@ -585,7 +604,7 @@ test('plita: doar 32 A cu 6 mm² trece', () => {
   assert.deepEqual(g(32, 6), [true, true]); assert.equal(g(25, 4)[0], false); assert.equal(g(32, 4)[1], false); assert.equal(g(16, 2.5).every(Boolean), false);
 });
 test('lampa cu întoarcerea prin împământare nu e acceptată la lecțiile cu întrerupătoare', () => {
-  for (const id of ['pefaza', 'capscara', 'capcruce']) {
+  for (const id of ['pefaza', 'capscara', 'capcruce', 'releu', 'senzor']) {
     const c = read(LESSONS.find(l => l.id === id).sol), w = c.wires.find(w => [w.a, w.b].some(e => e[0] === 'RT1' && e[1] === 1)), e = w.a[0] === 'RT1' ? w.a : w.b;
     assert.ok(met(id, c).every(Boolean), id); e[1] = 2; assert.equal(met(id, c).every(Boolean), false, id);
   }

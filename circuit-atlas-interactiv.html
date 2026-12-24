@@ -94,7 +94,7 @@ nav{flex:1;overflow:auto;padding:0 10px 16px}
 #cv{flex:1;min-height:0;width:100%;display:block;border-radius:8px;background:var(--canvas)}
 .muted{color:var(--muted)}
 .grp{flex:none;display:flex;flex-direction:column;gap:3px;justify-content:center;margin-right:6px}.grp button{border:1px solid var(--line2);background:none;border-radius:7px;padding:3px 9px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}.grp button.on{background:var(--accent);border-color:var(--accent);color:var(--ink)}
-.tight .pal{flex:1 1 0;min-width:46px}.tight .pal svg{width:44px;height:30px}.pal .s{display:none}.tight .pal .s{display:inline}.tight .pal .w{display:none}
+.tight .pal{flex:1 1 0;min-width:40px;letter-spacing:-.02em}.tight .pal svg{width:40px;height:30px}.pal .s{display:none}.tight .pal .s{display:inline}.tight .pal .w{display:none}
 .toast{position:absolute;left:50%;bottom:16px;transform:translate(-50%,20px);opacity:0;background:var(--text);color:var(--bg);padding:9px 16px;border-radius:10px;font-weight:600;transition:.25s;pointer-events:none;z-index:20;max-width:90%;width:max-content}.toast.on{opacity:1;transform:translate(-50%,0)}
 dialog{border:1px solid var(--line2);border-radius:16px;background:var(--panel);color:var(--text);max-width:640px;width:calc(100% - 40px);padding:22px 26px;box-shadow:var(--shadow)}dialog::backdrop{background:#000a}dialog h2{margin-bottom:10px}dialog table{width:100%;border-collapse:collapse}dialog td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}dialog td:first-child{width:44%;padding-right:12px}
 .ex{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:55vh;overflow:auto}.ex button{text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:8px 11px}.ex button:hover{background:var(--raise)}
@@ -243,6 +243,10 @@ const DEF={
   om:{n:$t('Person','Om'),pre:'OM',pins:TWO,body:BODY,pn:[$t('hand','mâna'),$t('feet','picioarele')],p:{R:1500}},
   tst:{n:$t('Voltage tester','Creion de tensiune'),pre:'TS',pins:[[-2,0]],body:BODY,pn:[$t('tip','vârful')],p:{}},
   crs:{n:$t('Intermediate switch','Întrerupător cap-cruce'),pre:'K',pins:[[-2,-1],[-2,1],[2,-1],[2,1]],body:WIDE,pn:[$t('in 1','intrarea 1'),$t('in 2','intrarea 2'),$t('out 1','ieșirea 1'),$t('out 2','ieșirea 2')],p:{pos:0}},
+  // Releul de impuls: pinii 0–2 sunt contactul, 1–3 bobina. on = contactul închis, en = bobina era alimentată (ca să simtă doar începutul apăsării).
+  rel:{n:$t('Impulse relay','Releu de impuls'),pre:'KR',pins:[[-2,-1],[-2,1],[2,-1],[2,1]],body:WIDE,pn:[$t('contact in','contact intrare'),$t('coil A1','bobina A1'),$t('contact out','contact ieșire'),$t('coil A2','bobina A2')],p:{on:false,en:false}},
+  // Senzorul de mișcare: on = contactul închis, tm = cât ține lumina, dark = e destul de întuneric.
+  pir:{n:$t('Motion sensor','Senzor de mișcare'),pre:'PS',pins:[[-2,-1],[-2,1],[2,0]],body:WIDE,pn:[$t('L (phase)','L (faza)'),$t('N (neutral)','N (nulul)'),$t('L′ (to the lamp)','L′ (spre lampă)')],p:{tm:5,dark:true,on:false}},
   // Starea unei cleme (ok, slab = contact slăbit, rupt = întreruptă) nu se vede pe masă: se află doar măsurând.
   clm:{n:$t('Connector','Clemă'),pre:'DZ',pins:TWO,body:BODY,p:{st:'ok'}},
 };
@@ -323,13 +327,15 @@ const ELEMENTS={
   apl:p=>[{k:'R',a:0,b:1,R:!p.on?1e15:p.fx==='sc'?.3:230*230/Math.max(p.P,1)},...(p.on&&p.fx==='lk'?[{k:'R',a:0,b:2,R:4600,sub:$t(' (leak)',' (scurgere)')}]:[]),...(p.def?[{k:'R',a:0,b:2,R:.5,sub:$t(' (fault)',' (defect)')}]:[])],
   om:p=>[{k:'R',a:0,b:1,R:Math.max(p.R,1)}],
   clm:p=>p.st==='slab'?[{k:'R',a:0,b:1,R:1}]:[],
+  rel:()=>[{k:'R',a:1,b:3,R:12e3,sub:$t(' (coil)',' (bobina)')}],
+  pir:()=>[{k:'R',a:0,b:1,R:23e4,sub:$t(' (supply)',' (alimentare)')}],
   // 555: ieșirea și descărcarea sunt contacte (sw) închise după starea internă q; divizorul de 5 + 10 kΩ dă pragurile.
   t555:()=>[{k:'R',a:0,b:2,R:ROFF,sw:1,sub:$t(' (output high)',' (ieșire sus)')},{k:'R',a:2,b:1,R:ROFF,sw:0,sub:$t(' (output low)',' (ieșire jos)')},{k:'R',a:5,b:1,R:ROFF,sw:0,sub:$t(' (discharge)',' (descărcare)')},{k:'R',a:0,b:7,R:5e3,sub:$t(' (internal)',' (intern)')},{k:'R',a:7,b:1,R:1e4,sub:$t(' (internal)',' (intern)')}],
 };
 // Multimetrul e voltmetru, ampermetru sau ohmmetru, după mod. Pe V și pe Ω e un drum întrerupt pentru circuit.
 const MODES=['V','A','Ω'],isA=p=>p.t==='am'||p.t==='mm'&&p.p.mode==='A',isV=p=>p.t==='vm'||p.t==='mm'&&p.p.mode==='V',isOhm=p=>p.t==='mm'&&p.p.mode==='Ω';
 // Piese care, electric, sunt un fir: pinii uniți direct.
-const shortsOf=p=>p.broken?[]:isA(p)||p.t==='fuse'?[[0,1]]:(p.t==='sw'||p.t==='btn')&&p.p.on?[[0,1]]:p.t==='spdt'?[[0,p.p.pos?2:1]]:p.t==='crs'?(p.p.pos?[[0,3],[1,2]]:[[0,2],[1,3]]):p.t==='clm'&&p.p.st==='ok'?[[0,1]]:p.t==='mcb'&&p.p.on?[[0,1]]:p.t==='rcd'&&p.p.on?[[0,2],[1,3]]:[];
+const shortsOf=p=>p.broken?[]:isA(p)||p.t==='fuse'?[[0,1]]:(p.t==='sw'||p.t==='btn')&&p.p.on?[[0,1]]:p.t==='spdt'?[[0,p.p.pos?2:1]]:p.t==='crs'?(p.p.pos?[[0,3],[1,2]]:[[0,2],[1,3]]):p.t==='clm'&&p.p.st==='ok'?[[0,1]]:p.t==='mcb'&&p.p.on?[[0,1]]:p.t==='rcd'&&p.p.on?[[0,2],[1,3]]:(p.t==='rel'||p.t==='pir')&&p.p.on?[[0,2]]:[];
 const elementsOf=(p,t=0)=>p.broken||!ELEMENTS[p.t]?[]:ELEMENTS[p.t](p.p,t).map(e=>({...e,id:p.id,name:p.id+(e.sub||'')}));
 
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -539,15 +545,25 @@ function solve(c,{dt=0,state={},t=0,theta=.55,off=false}={}){
   }
   return{I,U,P,ei,wireI,pole,els,net,V:(id,i)=>V(net(id,i)),state:next,converged,dig,osc};
 }
+/* Piesele care comută singure. Releul își schimbă contactul când bobina primește curent, senzorul îl închide când
+   trece cineva (mv, ținut doar până aici) și îl pierde fără alimentare. Întoarce true dacă s-a schimbat un contact. */
+function react(c,s){
+  let hit=false;
+  for(const p of c.parts){
+    if(p.t==='rel'){const en=Math.abs(s.ei[p.id][0]?.I||0)>.01;if(en&&!p.p.en){p.p.on=!p.p.on;hit=true}p.p.en=en}
+    if(p.t==='pir'){const ok=Math.abs(s.ei[p.id][0]?.I||0)>6e-4,on=ok&&(p.p.on||!!p.p.mv&&p.p.dark);delete p.p.mv;if(on!==p.p.on){p.p.on=on;hit=true}}
+  }
+  return hit;
+}
 /* Rezolvă și arde ce e suprasolicitat, pe rând, începând cu piesa cea mai depășită.
    Fără opt.heat dă starea finală (așa verifică lecțiile); cu opt.heat, suprasarcina așteaptă să se adune căldura. */
 function settle(c,opt){
   const burned=[];
-  for(;;){
+  for(let k=0;;){
     const s=solve(c,opt);let w=null,m=1;
     // Siguranța e cea mai rapidă: dacă a depășit limita, se arde înaintea tuturor.
     for(const p of c.parts){if(p.broken||!LIMITS[p.t])continue;const over=LIMITS[p.t].f(p,s),r=over*(p.t==='fuse'?1e6:1);if(opt?.heat&&SLOW.has(p.t)&&over<INSTANT&&!(opt.heat.get(p.id)>=1))continue;if(over>1+1e-6&&r>m){m=r;w=p}}
-    if(!w)return{s,burned};
+    if(!w){if(k++<40&&react(c,s))continue;return{s,burned}}
     w.broken=true;burned.push({id:w.id,t:w.t,I:Math.abs(s.I[w.id])});
   }
 }
@@ -597,6 +613,7 @@ function diagnoseMains(c,s,of,add){
   const burn=of('clm').reduce((t,p)=>t+(p.p.st==='slab'?Math.abs(s.P[p.id]||0):0),0);
   if(burn>5)add('warn',$t(`It smells of burning: one of the connections turns ${b(fmt(burn,'W'))} into heat, and no breaker notices.`,`Miroase a ars: una dintre legături transformă ${b(fmt(burn,'W'))} în căldură și niciun disjunctor nu observă.`));
   for(const p of of('mcb'))if(!p.broken&&Math.abs(s.I[p.id])>p.p.In)add('warn',$t(`${fmt(Math.abs(s.I[p.id]),'A')} flows through ${b(p.id)}, above its ${fmt(p.p.In,'A')}. It holds for a while, but this load is too much for the circuit.`,`Prin ${b(p.id)} trec ${fmt(Math.abs(s.I[p.id]),'A')}, peste cei ${fmt(p.p.In,'A')} ai lui. Mai ține o vreme, dar sarcina e prea mare pentru circuit.`),p.id);
+  for(const p of of('pir'))if(hotAt(s,p.id,0)&&!(Math.abs(s.ei[p.id][0].I)>6e-4))add('warn',$t(`Sensor ${b(p.id)} has the phase but no neutral. Its electronics get no power, so it never switches on.`,`Senzorul ${b(p.id)} are fază, dar nu are nul. Partea lui electronică nu e alimentată, deci nu aprinde niciodată.`),p.id);
   for(const p of c.parts.filter(isOhm))if(readOhm(c,s,p.id).hot)add('err',$t(`${b(p.id)} is set to Ω on a live circuit. A real meter could blow up in your hand. Switch the circuit off first.`,`${b(p.id)} e pus pe Ω într-un circuit sub tensiune. Un aparat real îți poate exploda în mână. Oprește întâi circuitul.`),p.id);
   const pe=Math.abs(s.ei[M.id][1].I);
   if(pe>1e-3&&I<=200&&!of('om').some(p=>shock(Math.abs(s.I[p.id]))))add('warn',$t(`${fmt(pe,'A')} returns through earth (PE) instead of the neutral. The protective conductor must carry current only during a fault.`,`${fmt(pe,'A')} se întorc prin împământare (PE), nu pe nul. Conductorul de protecție are voie să ducă curent doar la un defect.`),M.id);
@@ -927,6 +944,12 @@ function explain(c,s,id,info){
     case'clm':simple=$t(`It joins wires inside a junction box. From outside, a good one and a bad one look the same. ${fI} flows through it.`,`Unește firele într-o doză. Pe dinafară, una bună și una proastă arată la fel. Prin ea trec ${fI}.`);
       formula=[$t('Under load, a good connection has almost 0 V between its ends. A few volts mean a loose contact.','Sub sarcină, o legătură bună are aproape 0 V între capete. Câțiva volți înseamnă contact slăbit.'),$t('Heat in a bad contact: P = I² · R','Căldura într-un contact prost: P = I² · R')];break;
     case'spdt':simple=$t(`It connects the common pin to position ${p.p.pos?2:1}. ${fI} flows through it.`,`Leagă pinul comun la poziția ${p.p.pos?2:1}. Prin el trec ${fI}.`);formula=[$t('It has a single moving contact and two possible paths. It never connects both at once.','Are un singur contact mobil și două drumuri posibile. Niciodată nu le leagă pe ambele odată.')];break;
+    case'rel':{const i=Math.abs(s.pole[id]?.[0]||0),k=Math.abs(s.ei[id][0]?.I||0);
+      simple=(p.p.on?$t(`The contact is closed: ${fmt(i,'A')} flows through it to the lamp.`,`Contactul e închis: prin el trec ${fmt(i,'A')} spre lampă.`):$t('The contact is open: nothing passes to the lamp.','Contactul e deschis: spre lampă nu trece nimic.'))+' '+(k>.01?$t('The coil is powered now. It already moved the contact and waits for the next press.','Bobina e alimentată acum. A mutat deja contactul și așteaptă apăsarea următoare.'):$t('At the next pulse on the coil, the contact changes position and stays there.','La următorul impuls pe bobină, contactul își schimbă poziția și rămâne așa.'));
+      formula=[$t(`Coil: ${fmt(k,'A')}. Contact: ${fmt(i,'A')}. The buttons carry only the current of the coil.`,`Bobina: ${fmt(k,'A')}. Contactul: ${fmt(i,'A')}. Prin butoane trece doar curentul bobinei.`)];break}
+    case'pir':{const i=Math.abs(s.pole[id]?.[0]||0),ok=Math.abs(s.ei[id][0]?.I||0)>6e-4;
+      simple=!ok?$t('It is not powered: it needs both the phase (L) and the neutral (N) to watch the room.','Nu e alimentat: are nevoie și de fază (L), și de nul (N) ca să supravegheze camera.'):p.p.on?$t(`Somebody passed by, so it holds the contact closed: ${fmt(i,'A')} flows to the lamp. With no other movement, it opens by itself.`,`A trecut cineva, deci ține contactul închis: spre lampă trec ${fmt(i,'A')}. Fără altă mișcare, îl deschide singur.`):p.p.dark?$t('It is watching. Click it, as if somebody passed by.','Stă la pândă. Dă click pe el, ca și cum ar trece cineva.'):$t('It is set for daylight now, so it does not switch the lamp on when somebody passes.','Acum e lumină afară, deci nu aprinde lampa când trece cineva.');
+      formula=[$t(`Stays on for ${fmt(p.p.tm,'s')} after the last movement`,`Ține aprins ${fmt(p.p.tm,'s')} după ultima mișcare`),$t(`It uses about ${fmt(230*230/23e4,'W')} itself, all the time`,`El însuși consumă circa ${fmt(230*230/23e4,'W')}, tot timpul`)];break}
     case'pot':{const[x,y]=s.ei[id];simple=$t('The wiper splits the resistance in two. When you move it, one part grows exactly as much as the other shrinks.','Cursorul împarte rezistența în două bucăți. Când îl miști, una crește exact cât scade cealaltă.');
       formula=[$t(`R<sub>A–wiper</sub> = ${fmt(p.p.R*p.p.k/100,'Ω')}, R<sub>wiper–B</sub> = ${fmt(p.p.R*(1-p.p.k/100),'Ω')}`,`R<sub>A–cursor</sub> = ${fmt(p.p.R*p.p.k/100,'Ω')}, R<sub>cursor–B</sub> = ${fmt(p.p.R*(1-p.p.k/100),'Ω')}`)];if(x&&(x.I||y.I))formula.push($t(`Voltages: ${fmt(Math.abs(x.U),'V')} on A–wiper and ${fmt(Math.abs(y.U),'V')} on wiper–B`,`Tensiuni: ${fmt(Math.abs(x.U),'V')} pe A–cursor și ${fmt(Math.abs(y.U),'V')} pe cursor–B`));break}
     case'fuse':simple=p.broken?$t('The thin wire inside the fuse melted and broke the circuit. That is exactly its job.','Firul subțire din siguranță s-a topit și a întrerupt circuitul. Exact asta e treaba ei.'):$t(`A fuse is a thin wire that melts above ${fmt(p.p.Imax,'A')}. Right now ${fI} flows.`,`Siguranța e un fir subțire care se topește peste ${fmt(p.p.Imax,'A')}. Acum trec ${fI}.`);formula=[$t(`Blows when I > ${fmt(p.p.Imax,'A')}`,`Se arde când I > ${fmt(p.p.Imax,'A')}`)];break;
@@ -1409,6 +1432,8 @@ om:$t('stands on the ground. You see how much current would pass through the bod
 tst:$t('lights up if the wire it touches is live.','luminează dacă firul atins e sub tensiune.'),
 crs:$t('has two inputs and two outputs, and swaps them at every press.','are două intrări și două ieșiri și le inversează la fiecare apăsare.'),
 clm:$t('joins wires in a junction box.','unește firele în doză.'),
+rel:$t('changes its contact at every pulse on the coil and stays that way. The buttons only give the pulse.','își schimbă contactul la fiecare impuls pe bobină și rămâne așa. Butoanele dau doar impulsul.'),
+pir:$t('closes its contact when somebody passes, then opens it by itself. Click it to pass in front of it.','închide contactul când trece cineva, apoi îl deschide singur. Dă click pe el ca să treci prin fața lui.'),
 };
 // Legenda vine imediat sub formula pe care o explică (la „alternativ” sunt două formule, deci sub ultima).
 const legendHtml=rows=>rows.length?`<dl class="lg">${rows.map(r=>{const[s,t]=r.split('|');return`<dt>${s.replace(/_([\p{L}\d]+)/gu,'<sub>$1</sub>')}</dt><dd>${t}</dd>`}).join('')}</dl>`:'';
@@ -1453,6 +1478,9 @@ const loads=(q,id)=>{const l=q.all('apl').filter(p=>!id||p.id===id);return!!M230
 const setK=m=>c=>{rearm(c);c.parts.forEach(p=>{if(p.id in m){if(p.t==='sw')p.p.on=!!m[p.id];else p.p.pos=+m[p.id]}})};
 const coldL=(x,l)=>cold(x,l,0)&&cold(x,l,1);
 const swTest=q=>{if(!M230(q)||!q.all('sw').length||!q.all('bulb').length)return[false,false];const x=q.sim(c=>{rearm(c);kset(c,true);Engine.removeParts(c,c.parts.filter(p=>p.t==='om').map(p=>p.id))}),y=q.sim(c=>{rearm(c);kset(c,false)}),a=x.all('bulb').every(l=>on230(x,l))&&peI(x)<1e-4;return[a,a&&y.all('bulb').every(l=>coldL(y,l))]};
+// Apasă și lasă pe rând butoanele, pornind cu releul deschis: situația de la început, apoi câte două pentru fiecare buton.
+const pressAll=(q,ids)=>{const b=(id,v)=>c=>c.parts.forEach(p=>{if(p.id===id&&p.t==='btn')p.p.on=v});
+  return has(q,'L1',...ids)&&q.all('rel').length?q.seq(c=>{rearm(c);c.parts.forEach(p=>{if(p.t==='btn')p.p.on=false;if(p.t==='rel')p.p.on=false})},...ids.flatMap(id=>[b(id,true),b(id,false)])):null};
 const has=(q,...ids)=>!!M230(q)&&ids.every(id=>q.c.parts.some(p=>p.id===id));
 const byId=(q,id)=>q.c.parts.find(p=>p.id===id);
 // Toate combinațiile comutatoarelor: [oricare schimbă lampa, lampa stinsă nu are tensiune].
@@ -2100,6 +2128,20 @@ const LESSONS=[
  goals:[{t:$t('K1, K2 and K3 each change the lamp, whatever the position of the others','K1, K2 și K3 schimbă fiecare lampa, oricum ar sta celelalte'),f:q=>ways(q,['K1','K2','K3'])[0]},{t:$t('When the lamp is off, it is not live','Când lampa e stinsă, nu e sub tensiune'),f:q=>ways(q,['K1','K2','K3']).every(Boolean)}],
  hints:[$t('Drag K3 straight down until it sits on both linking wires, then drop it.','Trage K3 drept în jos până stă pe ambele fire de legătură, apoi lasă-l.'),$t('Try all three in turn: the lamp must change at every click.','Încearcă-le pe toate trei pe rând: lampa trebuie să se schimbe la fiecare click.')],
  quiz:{q:$t('You want to switch the light from five places. What do you need?','Vrei să comanzi lumina din cinci locuri. De ce ai nevoie?'),a:[$t('Five two-way switches','Cinci cap-scară'),$t('Two two-way and three intermediate switches','Două cap-scară și trei cap-cruce'),$t('One two-way and four intermediate switches','Un cap-scară și patru cap-cruce')],ok:1,w:$t('Always a two-way switch at each end and any number of intermediate ones between them. With many places, an impulse relay and push buttons are simpler.','Mereu câte un cap-scară la capete și oricâte cap-cruce între ele. Pentru multe locuri, un releu de impuls cu butoane e mai simplu.')}},
+{id:'releu',m:'circuite',needs:['K3','KR1'],t:$t('Many buttons, one lamp: the impulse relay','Multe butoane, o lampă: releul de impuls'),
+ th:$t(`<p>A push button is like a doorbell: it makes contact only while you hold it. Here three of them feed the lamp directly, so it goes out as soon as you let go.</p><p>An <b>impulse relay</b> works like a retractable pen: one press and it stays out, one more press and it goes back. It has two separate parts:</p><ul><li>the <b>coil</b> (A1, A2): feels the press</li><li>the <b>contact</b>: switches the lamp and stays as it is</li></ul><p>Let the buttons power the coil, and the contact power the lamp.</p>`,`<p>Un buton e ca o sonerie: face contact doar cât îl ții apăsat. Aici, trei butoane alimentează direct lampa, deci ea se stinge imediat ce le lași.</p><p>Un <b>releu de impuls</b> merge ca un pix cu buton: apeși o dată și rămâne afară, mai apeși o dată și intră la loc. Are două părți separate:</p><ul><li><b>bobina</b> (A1, A2): simte apăsarea</li><li><b>contactul</b>: comută lampa și rămâne cum e</li></ul><p>Butoanele trebuie să alimenteze bobina, iar contactul să alimenteze lampa.</p>`),
+ start:'RT1 mains 0 0 0; Q1 mcb 7 -2 0 In=10; KR1 rel 23 -7 0; K1 btn 14 3 0; K2 btn 14 7 0; K3 btn 14 11 0; L1 bulb 31 -3 1 R=529 P=100 | RT1.0-Q1.0 Q1.1-K1.0 Q1.1-K2.0 Q1.1-K3.0 K1.1-L1.0 K2.1-L1.0 K3.1-L1.0 L1.1-RT1.1',
+ sol:'RT1 mains 0 0 0; Q1 mcb 7 -2 0 In=10; KR1 rel 23 -7 0; K1 btn 14 3 0; K2 btn 14 7 0; K3 btn 14 11 0; L1 bulb 31 -3 1 R=529 P=100 | RT1.0-Q1.0 Q1.1-K1.0 Q1.1-K2.0 Q1.1-K3.0 K1.1-KR1.1 K2.1-KR1.1 K3.1-KR1.1 KR1.3-RT1.1 Q1.1-KR1.0 KR1.2-L1.0 L1.1-RT1.1',
+ goals:[{t:$t('A short press on K1 lights the lamp, and it stays lit after you let go','O apăsare scurtă pe K1 aprinde lampa, iar ea rămâne aprinsă după ce lași butonul'),f:q=>{const x=pressAll(q,['K1']);return!!x&&!on230(x[0],byId(x[0],'L1'))&&on230(x[2],byId(x[2],'L1'))}},{t:$t('Each of the three buttons changes the lamp','Fiecare dintre cele trei butoane schimbă lampa'),f:q=>{const x=pressAll(q,['K1','K2','K3']);return!!x&&x.every((y,i)=>on230(y,byId(y,'L1'))===(i>0&&((i+1)>>1)%2===1)&&peI(y)<1e-4)}},{t:$t('When the lamp is off, it is not live','Când lampa e stinsă, nu e sub tensiune'),f:q=>{const x=pressAll(q,['K1','K2']);return!!x&&on230(x[2],byId(x[2],'L1'))&&[x[0],x[4]].every(y=>coldL(y,byId(y,'L1')))}}],
+ hints:[$t('Remove the wires from the buttons to the lamp. The ends of all three buttons go together to A1.','Șterge firele de la butoane la lampă. Capetele celor trei butoane merg împreună la A1.'),$t('A2, the other end of the coil, goes to the neutral.','A2, celălalt capăt al bobinei, merge la nul.'),$t('The contact is a separate path: phase from Q1 to the contact in, contact out to the lamp.','Contactul e un drum separat: faza de la Q1 la intrarea contactului, ieșirea contactului la lampă.')],
+ quiz:{q:$t('You add a fourth button on the hallway. What do you have to change?','Adaugi un al patrulea buton pe hol. Ce trebuie să schimbi?'),a:[$t('Fit a larger relay','Pui un releu mai mare'),$t('Nothing else: you connect it in parallel with the others','Nimic altceva: îl legi în paralel cu celelalte'),$t('Replace the end buttons with two-way switches','Înlocuiești butoanele de la capete cu întrerupătoare cap-scară')],ok:1,w:$t('Every button does the same thing: it brings the phase to A1 for a moment. That is why you can add as many as you need, with two wires each.','Toate butoanele fac același lucru: aduc pentru o clipă faza la A1. De aceea poți adăuga câte ai nevoie, cu câte două fire.')}},
+{id:'senzor',m:'circuite',needs:['PS1','K1'],t:$t('The light that comes on by itself','Lumina care se aprinde singură'),
+ th:$t(`<p>A <b>motion sensor</b> is a switch with its own eye. The eye notices warm bodies that move, closes the contact, then opens it after a while.</p><p>An ordinary switch needs only the phase. The eye, however, is a small appliance: it has to be powered all the time, so it also needs the <b>neutral</b>. Three wires:</p><ul><li><b>L</b>: the phase comes in</li><li><b>N</b>: the neutral, for the eye</li><li><b>L′</b>: the phase goes out to the lamp</li></ul><p>Here somebody forgot one. Repair it, then use K1 so that you can also keep the light on without moving.</p><div class="tip">Click the sensor to pass in front of it.</div>`,`<p>Un <b>senzor de mișcare</b> e un întrerupător cu ochi. Ochiul observă corpurile calde care se mișcă, închide contactul, apoi îl deschide după un timp.</p><p>Unui întrerupător obișnuit îi ajunge faza. Ochiul însă e un mic aparat: trebuie alimentat tot timpul, deci are nevoie și de <b>nul</b>. Trei fire:</p><ul><li><b>L</b>: intră faza</li><li><b>N</b>: nulul, pentru ochi</li><li><b>L′</b>: faza pleacă spre lampă</li></ul><p>Aici, cineva a uitat unul. Repară legătura, apoi folosește K1 ca să poți ține lumina aprinsă și fără să te miști.</p><div class="tip">Dă click pe senzor ca să treci prin fața lui.</div>`),
+ start:'RT1 mains 0 0 0; Q1 mcb 7 -2 0 In=10; PS1 pir 17 -1 0; K1 sw 17 -7 0; L1 bulb 26 1 1 R=529 P=100 | RT1.0-Q1.0 Q1.1-PS1.0 PS1.2-L1.0 L1.1-RT1.1',
+ sol:'RT1 mains 0 0 0; Q1 mcb 7 -2 0 In=10; PS1 pir 17 -1 0; K1 sw 17 -7 0; L1 bulb 26 1 1 R=529 P=100 | RT1.0-Q1.0 Q1.1-PS1.0 PS1.2-L1.0 L1.1-RT1.1 PS1.1-RT1.1 Q1.1-K1.0 K1.1-L1.0',
+ goals:[{t:$t('With K1 open, the lamp lights when somebody passes, then goes out and is no longer live','Cu K1 deschis, lampa se aprinde când trece cineva, apoi se stinge și nu mai e sub tensiune'),f:q=>{if(!has(q,'L1')||!q.all('pir').length)return false;const P=(k,v)=>c=>c.parts.forEach(p=>{if(p.t==='pir')p.p[k]=v}),x=q.seq(c=>{rearm(c);kset(c,false);P('dark',true)(c);P('on',false)(c)},P('mv',true),P('on',false));return coldL(x[0],byId(x[0],'L1'))&&on230(x[1],byId(x[1],'L1'))&&peI(x[1])<1e-4&&coldL(x[2],byId(x[2],'L1'))}},{t:$t('With K1 closed, the lamp stays lit without any movement','Cu K1 închis, lampa rămâne aprinsă fără nicio mișcare'),f:q=>has(q,'L1','K1')&&q.all('pir').length>0&&(x=>on230(x,byId(x,'L1'))&&peI(x)<1e-4)(q.sim(c=>{rearm(c);kset(c,true);c.parts.forEach(p=>{if(p.t==='pir')p.p.on=false})}))}],
+ hints:[$t('Look at the terminals of PS1: which one has no wire?','Uită-te la bornele lui PS1: care nu are niciun fir?'),$t('N of the sensor goes to the neutral of the mains, not through the lamp.','N al senzorului merge la nulul rețelei, nu prin lampă.'),$t('K1 goes in parallel with the contact of the sensor: from the phase after Q1 straight to the lamp.','K1 se leagă în paralel cu contactul senzorului: de la faza de după Q1 direct la lampă.')],
+ quiz:{q:$t('You want to replace an ordinary wall switch with a motion sensor that has L, N and L′. In the box there are only two wires. What is missing?','Vrei să înlocuiești un întrerupător obișnuit cu un senzor de mișcare cu L, N și L′. În doză sunt doar două fire. Ce lipsește?'),a:[$t('The earth, which can serve as neutral','Împământarea, care ține loc de nul'),$t('Nothing, N can stay free','Nimic, N poate rămâne liber'),$t('The neutral: you bring it there or choose a sensor made for two wires','Nulul: îl aduci acolo sau alegi un senzor făcut pentru două fire')],ok:2,w:$t('A switch box often has only the phase and the switched phase. The earth must never carry current in normal use, so it cannot replace the neutral.','În doza unui întrerupător sunt adesea doar faza și faza comandată. Prin împământare nu are voie să treacă curent în mod normal, deci nu poate înlocui nulul.')}},
 {id:'doza',m:'circuite',needs:['DZ3','PZ1'],t:$t('Inside the junction box','În doză'),
  th:$t(`<p>Behind a round lid on the wall, all the wires of a room meet. The jumble hides a simple rule: <b>one connector for each role</b>.</p><ul><li>DZ1: all the phases</li><li>DZ2: all the neutrals</li><li>DZ3: all the earths</li></ul><p>From here, connect the socket PZ1, and the lamp L1 through the switch K1.</p>`,`<p>Sub un capac rotund din perete se întâlnesc toate firele unei camere. Încâlceala ascunde o regulă simplă: <b>câte o clemă pentru fiecare rol</b>.</p><ul><li>DZ1: toate fazele</li><li>DZ2: toate nulurile</li><li>DZ3: toate împământările</li></ul><p>De aici leagă priza PZ1 și lampa L1, comandată de K1.</p>`),
  start:'RT1 mains 0 0 0; Q1 mcb 7 -2 0; DZ1 clm 14 -6 0; DZ2 clm 14 0 0; DZ3 clm 14 6 0; K1 sw 23 -10 0; L1 bulb 34 -8 1 R=529 P=100; PZ1 prz 34 4 0 | RT1.0-Q1.0 Q1.1-DZ1.0 RT1.1-DZ2.0 RT1.2-DZ3.0',
@@ -5766,6 +5808,102 @@ De pe la patru locuri în sus, se preferă un *releu de impuls*: butoane simple,
 ! Din față, un cap-cruce arată ca unul dublu. Pe spate are patru borne, nu trei.
 = Cap-scară la capete, cap-cruce între ele.`);
 
+T('releu',[cir('RT1 mains 0 0 0; Q1 mcb 7 -2 0 In=10; KR1 rel 23 -7 0 on=true; K1 btn 14 3 0; K2 btn 14 7 0; L1 bulb 31 -3 1 R=529 P=100 | RT1.0-Q1.0 Q1.1-K1.0 Q1.1-K2.0 K1.1-KR1.1 K2.1-KR1.1 KR1.3-RT1.1 Q1.1-KR1.0 KR1.2-L1.0 L1.1-RT1.1',$t('The lamp is lit although no button is pressed: the contact remembers.','Lampa e aprinsă, deși niciun buton nu e apăsat: contactul ține minte.'))],
+`An ordinary switch remembers by its position: up or down. A push button remembers nothing. The impulse relay is the memory that the buttons lack.
+[1]
+# Two circuits in one box
+|Part|Terminals|What it does|
+|coil|A1, A2|pulls for a moment, when a button brings it the phase|
+|contact|in, out|carries the current of the lamp and keeps its position|
+The coil and the contact do not touch each other. The buttons carry only the small current of the coil.
+# Relay or intermediate switches?
+|Places|Switches|With a relay|
+|2|two two-way switches|rarely worth it|
+|3|two two-way, one intermediate|possible|
+|4 or more|two or more intermediate switches|simpler: any number of buttons, in parallel|
+# When it doesn't work
+- no click when you press: the coil gets no power, so check the button, A1 and A2
+- it clicks, but the lamp stays dark: the contact, the lamp or its neutral
+- one button does nothing, the others work: that button or its wires
+# How to approach the mission
+> Hold K1 and see what the lamp does when you let go.
+> Move the three buttons from the lamp to A1.
+> Connect A2 to the neutral.
+> Bring the phase to the contact, and the contact to the lamp.
+! Read the label before you buy or replace one: coils are made for 230 V, but also for 12 V or 24 V. On the wrong voltage the coil burns out or never pulls.
+= The buttons give the pulse, the coil feels it, the contact remembers.`,
+`Un întrerupător obișnuit ține minte prin poziția lui: sus sau jos. Un buton nu ține minte nimic. Releul de impuls e memoria care le lipsește butoanelor.
+[1]
+# Două circuite într-o cutie
+|Partea|Bornele|Ce face|
+|bobina|A1, A2|trage o clipă, când un buton îi aduce faza|
+|contactul|intrare, ieșire|duce curentul lămpii și își păstrează poziția|
+Bobina și contactul nu se ating între ele. Prin butoane trece doar curentul mic al bobinei.
+# Releu sau cap-cruce?
+|Locuri|Cu întrerupătoare|Cu releu|
+|2|două cap-scară|rareori merită|
+|3|două cap-scară, un cap-cruce|se poate|
+|4 sau mai multe|două sau mai multe cap-cruce|mai simplu: oricâte butoane, în paralel|
+# Când nu merge
+- nu se aude niciun clic la apăsare: bobina nu e alimentată, deci verifici butonul, A1 și A2
+- se aude clicul, dar lampa stă stinsă: contactul, lampa sau nulul ei
+- un buton nu face nimic, celelalte merg: acel buton sau firele lui
+# Cum abordezi misiunea
+> Ține apăsat K1 și vezi ce face lampa când îl lași.
+> Mută cele trei butoane de la lampă la A1.
+> Leagă A2 la nul.
+> Adu faza la contact, iar contactul la lampă.
+! Citește eticheta înainte să cumperi sau să înlocuiești unul: există bobine de 230 V, dar și de 12 V sau 24 V. La tensiunea greșită, bobina se arde sau nu trage deloc.
+= Butoanele dau impulsul, bobina îl simte, contactul ține minte.`);
+
+T('senzor',[cir('RT1 mains 0 0 0; Q1 mcb 7 -2 0 In=10; PS1 pir 17 -1 0 on=true; L1 bulb 26 1 1 R=529 P=100 | RT1.0-Q1.0 Q1.1-PS1.0 PS1.2-L1.0 L1.1-RT1.1 PS1.1-RT1.1',$t('Three wires at the sensor: phase in, neutral, switched phase out.','Trei fire la senzor: intră faza, nulul, iese faza comandată.'))],
+`The usual sensor, called *PIR*, does not see like a camera. It feels the heat of bodies and notices when that heat moves from one part of its view to another.
+[1]
+# Why it needs the neutral
+An ordinary switch is just a contact. The sensor has electronics that watch all the time, including when the lamp is off. Current must be able to enter on the phase and return on the neutral. Without the neutral, the eye is blind.
+# The three knobs
+|Knob|What it sets|
+|TIME|how long the light stays on after the last movement|
+|LUX|how dark it has to be before it reacts|
+|SENS|how small or far the movement may be|
+In the simulator the time is in seconds. On a real sensor you usually set minutes.
+# When it doesn't work
+|Symptom|Where you look|
+|never lights|the neutral, or the LUX knob set only for the dark|
+|works at night, not in daytime|that is the LUX knob, not a fault|
+|lights with nobody around|a radiator, warm air or a tree that moves in front of it|
+|never goes out|constant movement, or a switch in parallel left on|
+For testing in daytime, set LUX to maximum and TIME to minimum.
+# How to approach the mission
+> Click the sensor: nothing happens. See which terminal is free.
+> Bring it the neutral and click again.
+> Connect K1 between the phase and the lamp, around the sensor.
+! The sensor is not a safety switch. Before you change the bulb, switch off the breaker: anyone who walks by can bring the phase back to the lamp.
+= The sensor is a switch that has to be fed: phase, neutral and the wire to the lamp.`,
+`Senzorul obișnuit, numit *PIR*, nu vede ca o cameră. Simte căldura corpurilor și observă când căldura se mută dintr-o parte în alta a câmpului lui.
+[1]
+# De ce are nevoie de nul
+Un întrerupător obișnuit e doar un contact. Senzorul are o parte electronică ce stă la pândă tot timpul, și când lampa e stinsă. Curentul trebuie să poată intra pe fază și să se întoarcă pe nul. Fără nul, ochiul e orb.
+# Cele trei reglaje
+|Reglajul|Ce stabilește|
+|TIME|cât rămâne aprinsă lumina după ultima mișcare|
+|LUX|cât de întuneric trebuie să fie ca să reacționeze|
+|SENS|cât de mică sau de departe poate fi mișcarea|
+În simulator, timpul e în secunde. La un senzor real reglezi, de obicei, minute.
+# Când nu merge
+|Simptom|Unde te uiți|
+|nu aprinde niciodată|nulul sau reglajul LUX pus doar pe întuneric|
+|merge noaptea, ziua nu|e reglajul LUX, nu un defect|
+|aprinde fără să fie nimeni|un calorifer, aer cald sau un copac care se mișcă în fața lui|
+|nu se mai stinge|mișcare continuă sau un întrerupător în paralel lăsat închis|
+Ca să îl încerci ziua, pune LUX la maximum și TIME la minimum.
+# Cum abordezi misiunea
+> Dă click pe senzor: nu se întâmplă nimic. Vezi ce bornă e liberă.
+> Adu-i nulul și dă din nou click.
+> Leagă K1 între fază și lampă, pe lângă senzor.
+! Senzorul nu e un întrerupător de siguranță. Înainte să schimbi becul, oprește disjunctorul: oricine trece pe acolo poate aduce din nou faza la lampă.
+= Senzorul e un întrerupător care trebuie hrănit: fază, nul și firul spre lampă.`);
+
 T('doza',[cir('RT1 mains 0 0 0; Q1 mcb 7 -2 0; DZ1 clm 14 -6 0; DZ2 clm 14 0 0; DZ3 clm 14 6 0; K1 sw 23 -10 0; L1 bulb 34 -8 1 R=529 P=100; PZ1 prz 34 4 0 | RT1.0-Q1.0 Q1.1-DZ1.0 RT1.1-DZ2.0 RT1.2-DZ3.0 DZ1.1-K1.0 K1.1-L1.0 L1.1-DZ2.1 DZ1.1-PZ1.0 DZ2.1-PZ1.1 DZ3.1-PZ1.2',$t('Three connectors, three roles. Only the wire from K1 to L1 is a fourth one.','Trei cleme, trei roluri. Doar firul de la K1 la L1 e al patrulea.'))],
 `A box is a crossroads, not a mystery. Every wire in it is a phase, a neutral, an earth, or a *switched phase* that goes from a switch to its lamp.
 [1]
@@ -6279,7 +6417,7 @@ latch:poarta-sau,centura bistabil:latch divizor-f:bistabil numara4:divizor-f,bis
 astabil:tau,comparator,latch monostabil:astabil,tau cronometru:astabil,numarator,zecimal
 faza:primul,alternativ masoara230:faza,masoara priza:faza,masoara230 soc:faza,ohm trifazat:alternativ,faza
 disjunctor:siguranta,faza incarcare:disjunctor,putere,paralel cablu:incarcare,disjunctor plita:cablu,incarcare pamantare:soc,disjunctor diferential:soc,pamantare,kcl tabloul:diferential,cablu,disjunctor
-pefaza:soc,intrerupator dublu:pefaza,paralel capscara:pefaza,scara capcruce:capscara doza:pefaza,priza camera:pefaza,priza,doza
+pefaza:soc,intrerupator dublu:pefaza,paralel capscara:pefaza,scara capcruce:capscara releu:capcruce,paralel senzor:pefaza,faza doza:pefaza,priza camera:pefaza,priza,doza
 prizamoarta:masoara230,doza nulrupt:prizamoarta,faza saredisj:disjunctor,incarcare saredif:diferential,saredisj borna:putere,prizamoarta inlocuire:soc,pefaza vizita:nulrupt,saredif,cablu
 x-becuri:intrerupator,paralel x-150:req-paralel,req-serie x-led:led,ohm x-cinci:divizor x-tau:tau x-viteze:blitz,tau x-invers:dioda x-si3:poarta-si x-sau:nand,poarta-sau
 x-hol:capscara,pefaza x-priza:diferential,cablu,priza x-bucatarie:incarcare`.split(/\s+/).map(l=>{const[a,b]=l.split(':');return[a,b.split(',')]}));
@@ -6293,10 +6431,10 @@ return{ids:Object.keys(S),symsOf,TLEG,html,src:S,refs,brief,sheets:SHEETS,sheet:
 /* ═══ INTERFAȚA ═══ */
 (()=>{
 const{DEF,LED,fmt,parse,pinPos,key,clone}=Engine,$=id=>document.getElementById(id),G=20,KEY='circuit-atlas-v1';
-const GROUPS={baza:['bat','res','bulb','sw','led','am','vm','pot','fuse','spdt','btn','gnd','out'],av:['cap','ind','ac','dio','zen','npn','pnp','nmos','op','mm','gnd','out'],dig:['lin','clk','probe','not','and','or','nand','nor','xor','dff','cnt','seg','t555','gnd'],casa:['mains','mcb','rcd','cab','prz','apl','bulb','sw','spdt','crs','clm','om','tst','mm','gnd']};
+const GROUPS={baza:['bat','res','bulb','sw','led','am','vm','pot','fuse','spdt','btn','gnd','out'],av:['cap','ind','ac','dio','zen','npn','pnp','nmos','op','mm','gnd','out'],dig:['lin','clk','probe','not','and','or','nand','nor','xor','dff','cnt','seg','t555','gnd'],casa:['mains','mcb','rcd','cab','prz','apl','bulb','sw','btn','spdt','crs','rel','pir','clm','om','tst','mm','gnd']};
 const PAL=[...new Set(Object.values(GROUPS).flat())],isQ=p=>Engine.SEMI.has(p.t),DIGIT='1234567890';
-const SHORT={sw:$t('Switch','Întrerup.'),am:$t('Ammeter','Amperm.'),vm:'Voltm.',mm:'Multim.',pot:$t('Potent.','Potențiom.'),cap:$t('Capac.','Condens.'),fuse:$t('Fuse','Sigur.'),spdt:$t('2-way','Comut.'),ac:'Gener.',npn:'NPN',pnp:'PNP',nmos:'MOSFET',op:$t('Op-amp','Ampl. op.'),zen:'Zener',res:$t('Resist.','Rezist.'),lin:$t('Input','Intrare'),clk:$t('Clock','Ceas'),probe:$t('Probe','Sondă'),not:$t('NOT','NU'),and:$t('AND','ȘI'),or:$t('OR','SAU'),nand:$t('NAND','ȘI-NU'),nor:$t('NOR','SAU-NU'),xor:$t('XOR','SAU-EX'),dff:$t('Flip-flop','Bistabil'),cnt:$t('Counter','Numărăt.'),seg:$t('Display','Afișaj'),t555:'555',mains:$t('Mains','Rețea'),mcb:$t('Breaker','Disj.'),rcd:$t('RCD','Difer.'),tst:$t('Tester','Creion'),crs:$t('Cross','Cruce'),clm:$t('Connect.','Clemă')};
-const isDig=Engine.isDig,isGate2=p=>Engine.LOGIC[p.t]?.gate&&p.t!=='not',isTall=p=>p.t==='spdt'||p.t==='crs'||p.t==='op'||p.t==='rcd'||isGate2(p);
+const SHORT={sw:$t('Switch','Întrerup.'),am:$t('Ammeter','Amperm.'),vm:'Voltm.',mm:'Multim.',pot:$t('Potent.','Potențiom.'),cap:$t('Capac.','Condens.'),fuse:$t('Fuse','Sigur.'),spdt:$t('2-way','Comut.'),ac:'Gener.',npn:'NPN',pnp:'PNP',nmos:'MOSFET',op:$t('Op-amp','Ampl. op.'),zen:'Zener',res:$t('Resist.','Rezist.'),lin:$t('Input','Intrare'),clk:$t('Clock','Ceas'),probe:$t('Probe','Sondă'),not:$t('NOT','NU'),and:$t('AND','ȘI'),or:$t('OR','SAU'),nand:$t('NAND','ȘI-NU'),nor:$t('NOR','SAU-NU'),xor:$t('XOR','SAU-EX'),dff:$t('Flip-flop','Bistabil'),cnt:$t('Counter','Numărăt.'),seg:$t('Display','Afișaj'),t555:'555',mains:$t('Mains','Rețea'),mcb:$t('Breaker','Disj.'),rcd:$t('RCD','Difer.'),tst:$t('Tester','Creion'),crs:$t('Cross','Cruce'),rel:$t('Relay','Releu'),pir:$t('Sensor','Senzor'),clm:$t('Connect.','Clemă')};
+const isDig=Engine.isDig,isGate2=p=>Engine.LOGIC[p.t]?.gate&&p.t!=='not',isTall=p=>p.t==='spdt'||p.t==='crs'||p.t==='rel'||p.t==='pir'||p.t==='op'||p.t==='rcd'||isGate2(p);
 const BOX=new Set(['mains','prz','apl']); // piese înalte ale instalației, cu numele deasupra
 const BIG={dff:50,t555:50,cnt:70,seg:70,mains:50,prz:50,apl:50},isBig=p=>p.t in BIG; // jumătate din înălțimea capsulei, în px
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -6433,6 +6571,8 @@ Object.assign(REAL,{
   cab:p=>ln('M-40 0H40',KL,Math.min(8,2.5+p.p.S*.7))+`<rect x="-25" y="-9" width="50" height="18" rx="9" fill="${p.broken?'#3a1c1c':'#8a93a6'}" stroke="var(--metal)"/>`+txt(p,0,0,String(p.p.S).replace('.',$t('.',',')),10,p.broken?'#ff9aa8':'#14203a')+burnt(p),
   prz:p=>leads(-40,-24)+`<rect x="-28" y="-46" width="62" height="92" rx="9" fill="#eef1f7" stroke="var(--metal)" stroke-width="2"/><circle cx="3" r="26" fill="#d9deea" stroke="#aab3c5" stroke-width="1.5"/><circle cx="3" cy="-10" r="4.5" fill="#1b2233"/><circle cx="3" cy="10" r="4.5" fill="#1b2233"/><path d="M-23 -5V5M29 -5V5" stroke="#b98a2c" stroke-width="5"/>`,
   apl:(p,s)=>{const on=s&&s.ei[p.id][0]&&Math.abs(s.ei[p.id][0].I)>1e-6,h=s&&Engine.hotAt(s,p.id,2);return leads(-40,-24)+`<rect x="-28" y="-46" width="62" height="92" rx="7" fill="#dfe5f0" stroke="${h?'#e5324a':'var(--metal)'}" stroke-width="${h?4:2}"/><rect x="-22" y="-40" width="50" height="12" rx="3" fill="#b9c3d6"/><circle cx="20" cy="-34" r="4" fill="${on?'#3fe06f':'#6b7690'}"/><circle cx="3" cy="4" r="22" fill="#8fa0bd" stroke="#5f6d88" stroke-width="3"/><path d="M-10 4q6 -6 13 0t13 0" stroke="${on?'#fff':'#c3ccdd'}" stroke-width="3" fill="none"/>`+(p.p.def?`<path d="M-14 -30L-22 -14H-15L-19 0L-7 -18H-14Z" fill="#e5324a"/>`:'')},
+  rel:(p,s)=>{const k=s&&Math.abs(s.ei[p.id]?.[0]?.I||0)>.01;return ln('M-40 -20H-26M26 -20H40',KL)+ln('M-40 20H-26M26 20H40')+`<rect x="-27" y="-31" width="54" height="62" rx="4" fill="#e9edf5" stroke="var(--metal)" stroke-width="1.5"/>`+lever(p,-9)+txt(p,-15,20,'A1',8,'#14203a')+txt(p,15,20,'A2',8,'#14203a')+`<circle cy="20" r="4" fill="${k?'#ff7a2f':'#b3bccd'}"/>`},
+  pir:(p,s)=>{const k=s&&Math.abs(s.ei[p.id]?.[0]?.I||0)>6e-4;return ln('M-40 -20H-24M24 0H40',KL)+ln('M-40 20H-24',KN)+`<rect x="-26" y="-31" width="52" height="62" rx="9" fill="#e9edf5" stroke="var(--metal)" stroke-width="1.5"/><path d="M-17 8A17 17 0 0 1 17 8Z" fill="${p.p.on?'#ffd9a0':'#fff'}" stroke="#8e9ab3" stroke-width="1.5"/><path d="M-9 8L-6 -6M0 8V-9M9 8L6 -6" stroke="#b3bccd" stroke-width="1.2"/><circle cy="20" r="4" fill="${p.p.on?'#ff3b30':k?'#3fae55':'#8e9ab3'}"/>`},
   crs:p=>ln('M-40 -20H-18M-40 20H-18M18 -20H40M18 20H40')+ln(p.p.pos?'M-18 -20L16 17M-18 20L16 -17':'M-18 -20H18M-18 20H18','#e8a92c',5)+[-18,18].map(x=>[-20,20].map(y=>`<circle cx="${x}" cy="${y}" r="5" fill="var(--metal)"/>`).join('')).join(''),
   clm:()=>ln('M-40 0H-18M18 0H40')+`<rect x="-20" y="-12" width="40" height="24" rx="4" fill="#cfd9ea" stroke="var(--metal)" stroke-width="1.5"/><rect x="-16" y="-9" width="14" height="13" rx="2.5" fill="#f0862c"/><rect x="2" y="-9" width="14" height="13" rx="2.5" fill="#f0862c"/>`,
   om:(p,s)=>{const k=manT(p,s);return ln('M-40 0H-22M22 0H40')+`<circle r="22" fill="var(--case)" stroke="${k}" stroke-width="3.5"/>`+upright(p,`<circle cy="-10" r="5" fill="${k}"/><path d="M0 -4V6M-9 -1H9M0 6L-6 15M0 6L6 15" stroke="${k}" stroke-width="3.5" stroke-linecap="round" fill="none"/>`)},
@@ -6445,6 +6585,8 @@ Object.assign(SCH,{
   cab:p=>Y('M-40 0H40')+Y('M-8 9L0 -9M0 9L8 -9',2)+burnt(p),
   prz:p=>leads(-40,-22)+`<rect x="-22" y="-48" width="50" height="96" fill="var(--canvas)" stroke="var(--sym)" stroke-width="2.5"/>`+Y('M18 -20A20 20 0 0 0 18 20M-2 0H-14M-2 -12V12'),
   apl:p=>leads(-40,-22)+`<rect x="-22" y="-48" width="54" height="96" fill="var(--canvas)" stroke="var(--sym)" stroke-width="2.5"/>`+txt(p,5,0,fmt(p.p.P,'W'),11,'var(--sym)')+(p.p.def?ln('M-4 -40L-10 -24H-3L-8 -8','#e5324a',2.5):''),
+  rel:p=>contact(p,-20)+Y('M-40 20H-14M14 20H40')+`<rect x="-14" y="11" width="28" height="18" fill="var(--canvas)" stroke="var(--sym)" stroke-width="2.5"/>`+`<path d="M0 11V-20" stroke="var(--sym)" stroke-width="1.5" stroke-dasharray="4 4"/>`,
+  pir:p=>`<rect x="-26" y="-31" width="52" height="62" fill="var(--canvas)" stroke="var(--sym)" stroke-width="2.5"/>`+Y('M-40 -20H-26M-40 20H-26M26 0H40')+Y(p.p.on?'M-12 -12H12':'M-12 -12L10 -22',2)+txt(p,0,14,'PIR',12,'var(--sym)'),
   crs:p=>Y('M-40 -20H-18M-40 20H-18M18 -20H40M18 20H40')+Y(p.p.pos?'M-18 -20L18 20M-18 20L18 -20':'M-18 -20H18M-18 20H18')+[-18,18].map(x=>[-20,20].map(y=>`<circle cx="${x}" cy="${y}" r="3.5" fill="var(--sym)"/>`).join('')).join(''),
   clm:()=>Y('M-40 0H-7M7 0H40')+'<circle r="7" fill="var(--canvas)" stroke="var(--sym)" stroke-width="2.5"/>',
   om:REAL.om,tst:REAL.tst,
@@ -6454,7 +6596,7 @@ Object.assign(SCH,{
 function roles(){
   const m=new Map(),f=k=>{while(m.has(k))k=m.get(k);return k},u=(a,b)=>{a=f(a);b=f(b);if(a!==b)m.set(a,b)},R=new Map();
   for(const w of c.wires)u(key(...w.a),key(...w.b));
-  for(const p of c.parts){if(['mcb','cab','sw','btn','fuse','spdt','crs','clm'].includes(p.t)||Engine.isA(p))u(key(p.id,0),key(p.id,1));if(p.t==='spdt'||p.t==='crs')u(key(p.id,0),key(p.id,2));if(p.t==='crs')u(key(p.id,0),key(p.id,3));if(p.t==='rcd'){u(key(p.id,0),key(p.id,2));u(key(p.id,1),key(p.id,3))}}
+  for(const p of c.parts){if(['mcb','cab','sw','btn','fuse','spdt','crs','clm'].includes(p.t)||Engine.isA(p))u(key(p.id,0),key(p.id,1));if(['spdt','crs','rel','pir'].includes(p.t))u(key(p.id,0),key(p.id,2));if(p.t==='crs')u(key(p.id,0),key(p.id,3));if(p.t==='rcd'){u(key(p.id,0),key(p.id,2));u(key(p.id,1),key(p.id,3))}}
   for(const i of[2,1,0])for(const p of c.parts)if(p.t==='mains')R.set(f(key(p.id,i)),i);
   return e=>R.get(f(key(...e)));
 }
@@ -6481,9 +6623,10 @@ function update(){
 }
 
 /* ── timpul: rulează doar dacă în circuit există condensatoare, bobine sau generator ── */
+const hold=new Map(); // câte secunde mai ține fiecare senzor aprins
 const heat=new Map();let heatT=0; // cât de aproape de declanșare e fiecare disjunctor și cablu, de la 0 la 1
 let live=false,info=null,st={},tm=0,kick=2,paused=false,speed=1,autoSpd=true,buf=[],slowT=0;
-function resetTime(){heat.clear();st={};tm=0;buf=[];kick=2;paused=false;autoSpd=true;speed=0}
+function resetTime(){heat.clear();hold.clear();st={};tm=0;buf=[];kick=2;paused=false;autoSpd=true;speed=0}
 const snap125=v=>{const e=10**Math.floor(Math.log10(v)),m=v/e;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*e};
 // Viteza automată se schimbă doar dacă circuitul a devenit mult mai lent sau mai rapid, ca să nu sară la fiecare comutare.
 function tuneSpeed(){
@@ -6504,18 +6647,20 @@ function advance(real){
   }
   const old=tm-speed*9;let k=0;while(k<buf.length&&buf[k][0]<old)k++;if(k>200||buf.length>20000)buf.splice(0,k||5000);
 }
-// Declanșarea întârziată intră în pasul de istoric care a provocat-o, ca „Anulează” să anuleze cauza.
-function heatTick(dt){
-  const had=heat.size>0,trip=Engine.warm(c,sol,heat,dt);
-  if(trip&&!live){update();if(hi>=0)hist[hi]=JSON.stringify(c);mem.circ[mem.cur]=clone(c);save();return}
-  heatT+=dt;if((had||heat.size)&&(heatT>.12||!heat.size)){heatT=0;const l=$('labs');if(l)l.innerHTML=c.parts.map(label).join('')}
+// Ce se întâmplă singur, după un timp, intră în pasul de istoric care l-a provocat, ca „Anulează” să anuleze cauza.
+function ambient(dt){
+  const had=heat.size+hold.size;let hit=Engine.warm(c,sol,heat,dt)&&!live;
+  for(const id of hold.keys())if(!part(id)?.p.on)hold.delete(id);
+  for(const p of c.parts)if(p.t==='pir'&&p.p.on){const left=(hold.get(p.id)??p.p.tm)-dt;if(left>0)hold.set(p.id,left);else{hold.delete(p.id);p.p.on=false;hit=true}}
+  if(hit){update();if(hi>=0)hist[hi]=JSON.stringify(c);mem.circ[mem.cur]=clone(c);save();return}
+  const now=heat.size+hold.size;heatT+=dt;if((had||now)&&(heatT>.12||!now)){heatT=0;const l=$('labs');if(l)l.innerHTML=c.parts.map(label).join('')}
 }
 function commit(){
   const j=JSON.stringify(c);if(hist[hi]!==j){hist=hist.slice(0,hi+1);hist.push(j);if(hist.length>200)hist.shift();hi=hist.length-1}
   mem.circ[mem.cur]=clone(c);save();buttons();
 }
 const change=()=>{marks.clear();update();commit()};
-function go(d){if(!hist[hi+d])return;hi+=d;c=JSON.parse(hist[hi]);heat.clear();for(const p of c.parts)if(p.t==='btn')p.p.on=false;sel=new Set([...sel].filter(part));selW=null;draft=null;hideMenu();update();mem.circ[mem.cur]=clone(c);save()}
+function go(d){if(!hist[hi+d])return;hi+=d;c=JSON.parse(hist[hi]);heat.clear();hold.clear();for(const p of c.parts)if(p.t==='btn')p.p.on=false;sel=new Set([...sel].filter(part));selW=null;draft=null;hideMenu();update();mem.circ[mem.cur]=clone(c);save()}
 const px=([x,y])=>[x*G,y*G];
 function pathD(r){
   if(!r||r.length<2)return'';const p=r.map(px).filter((q,i,a)=>!i||i===a.length-1||(a[i-1][0]-q[0])*(q[1]-a[i+1][1])!==(a[i-1][1]-q[1])*(q[0]-a[i+1][0]));
@@ -6538,6 +6683,8 @@ function inner(p){
   if(p.t==='op')return[['M24 0H40',sol.I[p.id]]];
   if(isQ(p)){const B=e[1]?.I||0,I=sol.I[p.id];return p.t==='pnp'?[['M0 -40V0',I+B],['M0 0V40',I],['M0 0H-40',B]]:[['M0 -40V0',I],['M0 0V40',I+B],['M-40 0H0',B]]}
   if(p.t==='spdt')return[[p.p.pos?'M-40 0H-18L18 20H40':'M-40 0H-18L18 -20H40',sol.I[p.id]]];
+  if(p.t==='rel')return[['M-40 -20H40',sol.pole[p.id]?.[0]||0],['M-40 20H40',e[0]?.I||0]];
+  if(p.t==='pir')return[['M-40 -20H0L40 0',sol.pole[p.id]?.[0]||0]];
   if(p.t==='crs'){const q=sol.pole[p.id]||[0,0];return[-20,20].map((y,i)=>[`M-40 ${y}H-18L18 ${p.p.pos?-y:y}H40`,q[i]||0])}
   return DEF[p.t].pins.length===2?[['M-40 0H40',sol.I[p.id]]]:[];
 }
@@ -6551,9 +6698,9 @@ const above=p=>{
 function label(p){
   if(p.t==='node'||p.t==='gnd')return'';
   if(p.t==='out'){const l=p.rot===2;return`<text class="lab-t" x="${p.x*G+(l?-14:14)}" y="${p.y*G+4}" text-anchor="${l?'end':'start'}">${nameOf(p)} <tspan class="v">${meter(p,sol)}</tspan></text>`}
-  const q=p.p,val={bat:()=>fmt(q.V,'V'),res:()=>fmt(q.R,'Ω'),bulb:()=>fmt(q.R,'Ω'),pot:()=>fmt(q.R,'Ω')+' · '+Math.round(q.k)+'%',fuse:()=>fmt(q.Imax,'A'),zen:()=>fmt(q.Vz,'V'),npn:()=>'β '+q.beta,pnp:()=>'β '+q.beta,cap:()=>fmt(q.C,'F'),ind:()=>fmt(q.L,'H'),ac:()=>`${fmt(q.V,'V')} · ${fmt(q.f,'Hz')}`,clk:()=>fmt(q.f,'Hz'),am:()=>mem.view==='schema'?meter(p,sol):'',vm:()=>mem.view==='schema'?meter(p,sol):'',mm:()=>mem.view==='schema'?meter(p,sol):'',mcb:()=>fmt(q.In,'A'),rcd:()=>fmt(q.Idn,'A'),cab:()=>fmt(q.S,'mm²'),apl:()=>fmt(q.P,'W'),mains:()=>'230 V'}[p.t]?.()||'';
+  const q=p.p,val={bat:()=>fmt(q.V,'V'),res:()=>fmt(q.R,'Ω'),bulb:()=>fmt(q.R,'Ω'),pot:()=>fmt(q.R,'Ω')+' · '+Math.round(q.k)+'%',fuse:()=>fmt(q.Imax,'A'),zen:()=>fmt(q.Vz,'V'),npn:()=>'β '+q.beta,pnp:()=>'β '+q.beta,cap:()=>fmt(q.C,'F'),ind:()=>fmt(q.L,'H'),ac:()=>`${fmt(q.V,'V')} · ${fmt(q.f,'Hz')}`,clk:()=>fmt(q.f,'Hz'),am:()=>mem.view==='schema'?meter(p,sol):'',vm:()=>mem.view==='schema'?meter(p,sol):'',mm:()=>mem.view==='schema'?meter(p,sol):'',mcb:()=>fmt(q.In,'A'),rcd:()=>fmt(q.Idn,'A'),cab:()=>fmt(q.S,'mm²'),pir:()=>q.dark?'':$t('day','zi'),apl:()=>fmt(q.P,'W'),mains:()=>'230 V'}[p.t]?.()||'';
   const I=Math.abs(sol.I[p.id]),U=Math.abs(sol.U[p.id]||0);
-  const hot=heat.get(p.id),txt=hot>.02?(p.broken?$t('cooling','se răcește'):$t('heat','căldură'))+` ${Math.round(hot*100)}%`:!mem.vals||['am','vm','mm','pot','sw','btn','spdt','crs','clm','fuse','mcb','rcd','cab','prz','tst'].includes(p.t)||isDig(p)||(!live&&I<1e-8)?'':I>(isMains()?200:Engine.SHORT_A)?$t('short circuit','scurtcircuit'):['bat','ac','mains','apl','om'].includes(p.t)?fmt(I,'A'):`${fmt(p.t==='op'?sol.U[p.id]:U,'V')} · ${fmt(I,'A')}`;
+  const hot=heat.get(p.id),txt=hot>.02?(p.broken?$t('cooling','se răcește'):$t('heat','căldură'))+` ${Math.round(hot*100)}%`:p.t==='pir'&&p.p.on?$t('off in ','se stinge în ')+fmt(Math.ceil(hold.get(p.id)??p.p.tm),'s'):!mem.vals||['am','vm','mm','pot','sw','btn','spdt','crs','rel','pir','clm','fuse','mcb','rcd','cab','prz','tst'].includes(p.t)||isDig(p)||(!live&&I<1e-8)?'':I>(isMains()?200:Engine.SHORT_A)?$t('short circuit','scurtcircuit'):['bat','ac','mains','apl','om'].includes(p.t)?fmt(I,'A'):`${fmt(p.t==='op'?sol.U[p.id]:U,'V')} · ${fmt(I,'A')}`;
   let x=p.x*G,y=p.y*G,a='middle';const wide=isTall(p);
   if(BOX.has(p.t))return`<text class="lab-t" x="${x}" y="${y-(p.rot%2?62:58)-(txt?15:0)}" text-anchor="middle">${p.id}${val?` <tspan class="v">${val}</tspan>`:''}${txt?`<tspan x="${x}" dy="15">${txt}</tspan>`:''}</text>`;
   if(isBig(p))return p.t==='seg'?`<text class="lab-t" x="${x}" y="${y-(p.rot%2?56:78)}" text-anchor="middle">${p.id}</text>`:`<text class="lab-c" x="${x}" y="${y+(p.t==='t555'?-2:4)}" text-anchor="middle">${p.id}${p.t==='t555'?`<tspan x="${x}" dy="14">555</tspan>`:p.t==='cnt'?`<tspan class="n" x="${x}" dy="20">${sol.dig[p.id]?.q??0}</tspan>`:''}</text>`;
@@ -6617,7 +6764,7 @@ function frame(t){
     advance(dt);slowT+=dt;const slow=slowT>.2;
     if(live){tickDraw(slow);drawScope();goals(true);if(slow){slowT=0;chipVals();dock();status()}}
   }
-  if(dt>0&&!(live&&paused)&&!drag&&!draft)heatTick(dt);
+  if(dt>0&&!(live&&paused)&&!drag&&!draft&&!held)ambient(dt);
   if(mem.flow&&flows.length&&!live&&isMains()){for(const[,I,k]of flows)phases.set(k,sway(I,t));paintFlow()}
   else if(mem.flow&&flows.length&&!(live&&paused)){const seen=new Set();for(const[,I,k]of flows){if(seen.has(k))continue;seen.add(k);phases.set(k,((phases.get(k)||0)+offs(I)*dt*mem.flow)%18)}if(phases.size>400)for(const k of phases.keys())if(!seen.has(k))phases.delete(k);paintFlow()}
   requestAnimationFrame(frame);
@@ -6748,7 +6895,7 @@ function hover(e){
 svg.addEventListener('pointerleave',()=>$('tipbox').hidden=true);
 
 /* ── acțiuni ── */
-function toggle(p){if(p?.t==='sw'||p?.t==='lin')p.p.on=!p.p.on;else if(p?.t==='apl')p.p.on=!p.p.on;else if(p?.t==='mcb'||p?.t==='rcd'){if(p.broken){delete p.broken;p.p.on=true}else p.p.on=!p.p.on}else if(p?.t==='spdt'||p?.t==='crs')p.p.pos=p.p.pos?0:1;else return false;change();return true}
+function toggle(p){if(p?.t==='sw'||p?.t==='lin')p.p.on=!p.p.on;else if(p?.t==='apl')p.p.on=!p.p.on;else if(p?.t==='mcb'||p?.t==='rcd'){if(p.broken){delete p.broken;p.p.on=true}else p.p.on=!p.p.on}else if(p?.t==='rel')p.p.on=!p.p.on;else if(p?.t==='pir'){hold.delete(p.id);if(!p.p.dark)toast($t('Somebody passed, but it is daylight: the sensor leaves the lamp off.','A trecut cineva, dar e zi: senzorul lasă lampa stinsă.'));p.p.mv=true}else if(p?.t==='spdt'||p?.t==='crs')p.p.pos=p.p.pos?0:1;else return false;change();return true}
 function addFree(t){
   const W=$('stage').clientWidth,H=$('stage').clientHeight,[x0,y0]=grid([(W/2-vw.x)/vw.k,(H/2-vw.y)/vw.k]);
   const big=isBig({t}),near=p=>isBig(p)?[-4,-3,-2,-1,0,1,2,3,4]:[-2,-1,0,1,2];
@@ -6800,6 +6947,7 @@ const FIELDS={
   mcb:[{k:'In',l:$t('Rated current','Curent nominal'),u:'A',only:1,pre:[6,10,16,20,25,32]}],
   rcd:[{k:'Idn',l:$t('Trips above','Sare peste'),u:'A',only:1,pre:[.03,.1,.3]}],
   cab:[{k:'S',l:$t('Section','Secțiune'),u:'mm²',only:1,pre:[1.5,2.5,4,6]},{k:'len',l:$t('Length','Lungime'),u:'m',min:1,max:50,st:1,lo:1,hi:200}],
+  pir:[{k:'tm',l:$t('Stays on for','Ține aprins'),u:'s',only:1,pre:[3,5,10,30]}],
   apl:[{k:'P',l:$t('Power','Putere'),u:'W',min:10,max:9000,log:1,lo:1,hi:20000,pre:[100,800,2000,3500]}],
   om:[{k:'R',l:$t('Body resistance','Rezistența corpului'),u:'Ω',min:500,max:1e5,log:1,lo:100,hi:1e6,pre:[1000,1500,10000]}],
   zen:[{k:'Vz',l:$t('Zener voltage','Tensiune Zener'),u:'V',min:2,max:24,st:.1,lo:1,hi:200,pre:[3.3,5.1,9,12]}],
@@ -6814,11 +6962,13 @@ let editKey='';
 const toS=(f,v)=>f.log?Math.log10(Math.max(v,f.min)):v;
 const nice=v=>Number(v.toPrecision(2));
 function dock(){
-  const p=sel.size===1&&part([...sel][0]),ed=$('edit'),k=p?[p.id,p.t,!!p.broken,p.p.on,p.p.pos,p.p.col,p.p.wave,p.p.mode,p.p.def,p.p.st,p.p.fx,p.p.S,p.p.In,p.p.Idn,live&&chans()].join():selW?'w'+selW:'n'+sel.size+c.parts.length;
+  const p=sel.size===1&&part([...sel][0]),ed=$('edit'),k=p?[p.id,p.t,!!p.broken,p.p.on,p.p.pos,p.p.col,p.p.wave,p.p.mode,p.p.def,p.p.st,p.p.fx,p.p.S,p.p.In,p.p.Idn,p.p.tm,p.p.dark,live&&chans()].join():selW?'w'+selW:'n'+sel.size+c.parts.length;
   if(k!==editKey){editKey=k;
     if(!p)ed.innerHTML=sel.size>1?`<h2>${sel.size}${$t(' parts selected',' piese selectate')}</h2><p class="muted" style="margin-top:6px">${$t('Drag any of them to move them together.','Trage de oricare ca să le muți împreună.')}</p>`:selW?`<h2>${$t('Wire','Fir')}</h2><p class="muted" style="margin-top:6px">${$t('Drag it to start a new branch. <kbd>Delete</kbd> removes it.','Trage de el ca să pornești o ramură nouă. <kbd>Delete</kbd> îl șterge.')}</p>`:`<h2>${$t('No part selected','Nicio piesă selectată')}</h2><p class="muted" style="margin-top:6px">${$t('Click a part to change its value and see what happens inside it.','Click pe o piesă ca să îi schimbi valoarea și să vezi ce se întâmplă în ea.')}</p>`;
     else ed.innerHTML=`<h2>${DEF[p.t].n}${p.t==='node'?'':' '+p.id}</h2>`+(p.broken?`<div class="row"><button class="btn pri" data-fix>${p.t==='mcb'||p.t==='rcd'?$t('Lift the lever','Ridică maneta'):$t('Replace the burned part','Înlocuiește piesa arsă')}</button></div>`:'')+
       (p.t==='sw'||p.t==='spdt'||p.t==='crs'?`<div class="row"><button class="btn pri" data-tg>${p.t!=='sw'?$t('Change position','Schimbă poziția'):p.p.on?$t('Open','Deschide'):$t('Close','Închide')}</button><span class="muted" style="align-self:center">${$t('or click the part','sau click pe piesă')}</span></div>`:'')+
+      (p.t==='rel'||p.t==='pir'?`<div class="row"><button class="btn pri" data-tg>${p.t==='rel'?$t('Move the contact by hand','Mută contactul cu mâna'):$t('Pass in front of it','Treci prin fața lui')}</button><span class="muted" style="align-self:center">${$t('or click the part','sau click pe piesă')}</span></div>`:'')+
+      (p.t==='pir'?`<div class="pre" style="margin-top:8px">${[[1,$t('It is dark','E întuneric')],[0,$t('It is daylight','E zi')]].map(([v,n])=>`<button data-dark="${v}" aria-pressed="${p.p.dark===!!v}" ${p.p.dark===!!v?'style="border-color:var(--accent)"':''}>${n}</button>`).join('')}</div>`:'')+
       (p.t==='lin'?`<div class="row"><button class="btn pri" data-tg>${$t('Set to ','Pune pe ')}${p.p.on?0:1}</button><span class="muted" style="align-self:center">${$t('or click the part','sau click pe piesă')}</span></div>`:'')+
       ((p.t==='mcb'||p.t==='rcd')&&!p.broken||p.t==='apl'?`<div class="row"><button class="btn pri" data-tg>${p.p.on?$t('Switch off','Oprește'):$t('Switch on','Pornește')}</button><span class="muted" style="align-self:center">${$t('or click the part','sau click pe piesă')}</span></div>`:'')+
       (p.t==='apl'?`<div class="pre" style="margin-top:8px"><button data-def aria-pressed="${p.p.def}" ${p.p.def?'style="border-color:var(--red)"':''}>${p.p.def?'✓ ':''}${$t('Fault: the phase touches the case','Defect: faza atinge carcasa')}</button></div>`:'')+
@@ -6866,7 +7016,7 @@ $('edit').addEventListener('focusout',()=>setTimeout(dock));
 $('edit').addEventListener('focusin',e=>{if(e.target.type==='text')e.target.select()});
 $('edit').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.type==='text'){e.target.blur();svg.focus()}});
 $('edit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=part([...sel][0]);if(!p)return;
-  if('fix'in b.dataset){delete p.broken;change()}else if('def'in b.dataset){p.p.def=!p.p.def;change()}else if('tight'in b.dataset){const w=p.p.st;p.p.st='ok';change();toast(w==='ok'?$t(`${p.id} was fine.`,`${p.id} era în regulă.`):$t(`${p.id} was the bad one. It is tight now.`,`${p.id} era vinovata. Acum e strânsă.`))}else if('hid'in b.dataset){p.p[p.t==='clm'?'st':'fx']=b.dataset.hid;change()}else if('tg'in b.dataset)toggle(p);else if(b.dataset.ch)channel(p.id,b.dataset.ch);else if(b.dataset.wave){p.p.wave=b.dataset.wave;change()}else if(b.dataset.mode){p.p.mode=b.dataset.mode;change()}else if(b.dataset.col){p.p.col=b.dataset.col;change()}else if(b.dataset.v){setProp(b.dataset.k,+b.dataset.v);commit()}});
+  if('fix'in b.dataset){delete p.broken;change()}else if('dark'in b.dataset){p.p.dark=b.dataset.dark==='1';change()}else if('def'in b.dataset){p.p.def=!p.p.def;change()}else if('tight'in b.dataset){const w=p.p.st;p.p.st='ok';change();toast(w==='ok'?$t(`${p.id} was fine.`,`${p.id} era în regulă.`):$t(`${p.id} was the bad one. It is tight now.`,`${p.id} era vinovata. Acum e strânsă.`))}else if('hid'in b.dataset){p.p[p.t==='clm'?'st':'fx']=b.dataset.hid;change()}else if('tg'in b.dataset)toggle(p);else if(b.dataset.ch)channel(p.id,b.dataset.ch);else if(b.dataset.wave){p.p.wave=b.dataset.wave;change()}else if(b.dataset.mode){p.p.mode=b.dataset.mode;change()}else if(b.dataset.col){p.p.col=b.dataset.col;change()}else if(b.dataset.v){setProp(b.dataset.k,+b.dataset.v);commit()}});
 $('whyH').addEventListener('click',e=>{const l=e.target.dataset.l;if(l){mem.lvl=+l;save();dock()}});
 
 /* ── osciloscopul ── */
@@ -7044,7 +7194,7 @@ function setView(v){mem.view=v;save();chrome();update()}
 function chrome(){
   document.documentElement.dataset.theme=mem.theme;$('svg').classList.toggle('schema',mem.view==='schema');document.querySelectorAll('#view button').forEach(b=>{b.classList.toggle('on',b.dataset.v===mem.view);b.setAttribute('aria-pressed',b.dataset.v===mem.view)});
   $('bVals').classList.toggle('on',mem.vals);$('bVals').setAttribute('aria-pressed',mem.vals);$('bFlow').textContent=mem.flow>0?$t('Current: + → −','Curent: + → −'):mem.flow<0?$t('Electrons: − → +','Electroni: − → +'):$t('Current: hidden','Curent: ascuns');$('bFlow').classList.toggle('on',!!mem.flow);
-  $('palette').innerHTML=`<div class="grp" role="group" aria-label="${$t('Part group','Grupa de piese')}">${[['baza',$t('Basic','De bază')],['av',$t('Advanced','Avansate')],['dig',$t('Digital','Digitale')],['casa',$t('Home','Casă')]].map(([g,n])=>`<button data-g="${g}" class="${mem.grp===g?'on':''}" aria-pressed="${mem.grp===g}">${n}</button>`).join('')}</div>`+GROUPS[mem.grp in GROUPS?mem.grp:'baza'].map(t=>{const i=PAL.indexOf(t);const p={id:'',t,rot:0,p:{...DEF[t].p,...(t==='bulb'?{}:{})}};return`<button class="pal" data-t="${t}" title="${DEF[t].n}${$t(': drag onto the bench or click',': trage pe masă sau click')}">${i<10?`<kbd>${DIGIT[i]}</kbd>`:''}<svg viewBox="${Engine.SEMI.has(t)?'-52 -32 104 64':t==='seg'?'-120 -74 240 148':BOX.has(t)?'-66 -52 132 104':t==='op'||t==='rcd'||t==='crs'||isGate2({t})?'-52 -34 104 68':`-42 -${t==='gnd'?14:26} 84 52`}">${isBig(p)&&t!=='seg'&&!BOX.has(t)?chipIcon(t):art(p,null)}</svg><span class="w">${DEF[t].n.replace($t(' gate','Poartă '),'').replace($t(' timer','Temporizator '),'')}</span><span class="s">${SHORT[t]||DEF[t].n}</span></button>`}).join('');
+  $('palette').innerHTML=`<div class="grp" role="group" aria-label="${$t('Part group','Grupa de piese')}">${[['baza',$t('Basic','De bază')],['av',$t('Advanced','Avansate')],['dig',$t('Digital','Digitale')],['casa',$t('Home','Casă')]].map(([g,n])=>`<button data-g="${g}" class="${mem.grp===g?'on':''}" aria-pressed="${mem.grp===g}">${n}</button>`).join('')}</div>`+GROUPS[mem.grp in GROUPS?mem.grp:'baza'].map(t=>{const i=PAL.indexOf(t);const p={id:'',t,rot:0,p:{...DEF[t].p,...(t==='bulb'?{}:{})}};return`<button class="pal" data-t="${t}" title="${DEF[t].n}${$t(': drag onto the bench or click',': trage pe masă sau click')}">${i<10?`<kbd>${DIGIT[i]}</kbd>`:''}<svg viewBox="${Engine.SEMI.has(t)?'-52 -32 104 64':t==='seg'?'-120 -74 240 148':BOX.has(t)?'-66 -52 132 104':t==='op'||t==='rcd'||t==='crs'||t==='rel'||t==='pir'||isGate2({t})?'-52 -34 104 68':`-42 -${t==='gnd'?14:26} 84 52`}">${isBig(p)&&t!=='seg'&&!BOX.has(t)?chipIcon(t):art(p,null)}</svg><span class="w">${DEF[t].n.replace($t(' gate','Poartă '),'').replace($t(' timer','Temporizator '),'')}</span><span class="s">${SHORT[t]||DEF[t].n}</span></button>`}).join('');
 }
 $('palette').addEventListener('click',e=>{const g=e.target.dataset.g;if(g){mem.grp=g;save();chrome()}});
 $('palette').addEventListener('pointerdown',e=>{const b=e.target.closest('.pal');if(b&&!e.button){hideMenu();draft=null;drag={kind:'new',t:b.dataset.t,s:[e.clientX,e.clientY]}}});
