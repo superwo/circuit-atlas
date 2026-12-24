@@ -9,7 +9,7 @@ const script = id => html.match(new RegExp(`<script id="${id}">([\\s\\S]*?)</scr
 // Limba se citește din localStorage la încărcare, deci fiecare limbă are propria copie a codului.
 const boot = lang => {
   Object.defineProperty(globalThis, 'localStorage', { value: { getItem: () => lang }, configurable: true, writable: true });
-  return vm.runInThisContext(`(()=>{${['i18n', 'engine', 'lessons', 'theory'].map(script).join('\n')}\nreturn{Engine,LESSONS,MODULES,LEVELS,Theory,LANG}})()`);
+  return vm.runInThisContext(`(()=>{${['i18n', 'engine', 'lessons', 'theory'].map(script).join('\n')}\nreturn{Engine,LEGEND,WHAT,benchOf,lessonText,LESSONS,LABS,DRILLS,checkDrill,MODULES,LEVELS,Theory,LANG}})()`);
 };
 const RO = boot('ro'), EN = boot(null);
 const { Engine, LESSONS, MODULES } = RO;
@@ -517,4 +517,87 @@ test('fișele rapide: aceeași structură în ambele limbi, cifrele din motor', 
     for (const T of [EN.Theory, RO.Theory]) assert.doesNotMatch(T.sheet(x.id), /undefined|NaN|\*/, x.id); });
   const rows = [...EN.Theory.sheets.find(x => x.id === 'sectiuni').en.matchAll(/\|([\d.]+) mm²\|([\d.]+) A\|(\d+) A\|/g)]; assert.equal(rows.length, 4);
   for (const [, S, Iz, In] of rows) { assert.equal(Engine.izOf(+S), +Iz); assert.ok(+In <= +Iz); }
+});
+
+/* ── laboratorul ── */
+test('laboratorul: pornirea nu e rezolvată, soluția e, textele merg în ambele limbi', () => {
+  assert.equal(new Set([...LESSONS, ...RO.LABS].map(l => l.id)).size, LESSONS.length + RO.LABS.length);
+  RO.LABS.forEach((l, i) => {
+    const e = EN.LABS[i], run = src => l.goals.map(g => !!g.f(probe(read(src), { view: 'real' })));
+    assert.ok(MODULES.some(m => m.id === l.m && m.sec === 'lab'), l.id);
+    assert.ok(run(l.sol).every(Boolean), `${l.id} soluție: ${run(l.sol)}`); assert.ok(!run(l.start).every(Boolean), `${l.id} e rezolvat din start`);
+    for (const g of l.goals) assert.ok(!g.f(probe({ parts: [], wires: [] })), l.id);
+    const c = read(l.sol), rt = routeAll(c); assert.equal(Object.keys(rt).length, c.wires.length);
+    assert.ok(RO.Theory.refs(l.id).length, l.id); for (const r of RO.Theory.refs(l.id)) assert.ok(LESSONS.some(x => x.id === r), r);
+    for (const x of [e.t, e.th, ...e.goals.map(g => g.t), ...e.hints]) { assert.ok(x, l.id); assert.doesNotMatch(x, ROMANIAN, l.id); }
+    assert.equal(e.start, l.start); assert.equal(e.sol, l.sol); assert.notEqual(e.th, l.th);
+  });
+});
+test('laboratorul: soluțiile aproape bune nu trec', () => {
+  const g = (id, ...sw) => { const l = RO.LABS.find(l => l.id === id); let s = l.sol; for (const [a, b] of sw) { assert.ok(s.includes(a), a); s = s.replace(a, b); } return l.goals.map(x => !!x.f(probe(read(s)))); };
+  assert.equal(g('x-priza', ['In=16', 'In=20'])[1], false); assert.equal(g('x-priza', ['QD1.3-PZ1.1', 'RT1.1-PZ1.1']).every(Boolean), false);
+  assert.equal(g('x-bucatarie', ['Q2.1-AP4.0 Q1.1-AP2.0', 'Q2.1-AP2.0 Q1.1-AP4.0'])[1], false);
+  assert.equal(g('x-bucatarie', ['Q1.1-AP2.0', 'RT1.0-AP2.0'])[1], false, 'fără disjunctor');
+  assert.equal(g('x-hol', ['K2.0-L1.0 L1.1-RT1.1', 'K2.0-L1.0 L1.1-RT1.2']).every(Boolean), false, 'întoarcere prin PE');
+  assert.equal(g('x-viteze', ['R1 res 5 -2 0 R=2000', 'R1 res 5 -2 0 R=1000'])[0], false);
+  assert.deepEqual(g('x-150', ['R3 res 15 -2 0 R=100', 'R3 res 15 -2 0 R=101'])[1], false);
+});
+test('antrenamentul: răspunsurile ies și din simulare, iar textele sunt curate', () => {
+  let seed = 7; const pick = a => a[(seed = seed * 16807 % 2147483647) % a.length];
+  for (const [L, no] of [[RO, 0], [EN, 1]]) for (const k of L.DRILLS) {
+    assert.ok(LESSONS.some(l => l.id === k.ref), k.id);
+    for (let i = 0; i < 40; i++) {
+      const d = k.gen(pick), all = [k.t, d.q, ...d.steps].join('\n'); assert.ok(d.a > 0, k.id);
+      assert.doesNotMatch(all, /undefined|NaN|Infinity|—/, k.id); if (no) assert.doesNotMatch(all, ROMANIAN, k.id);
+      if (d.src) {
+        const q = L.Engine.probe(L.Engine.read(d.src));
+        if (d.tau) close(q.tau(q.all('cap')[0]), d.a, .001); else if (d.get) close(d.get(q.s), d.a, .01); else assert.ok(!q.c.parts.some(p => p.broken), d.src);
+      }
+      const shown = d.u === 'kWh' ? L.Engine.fmt(d.a, '') : L.Engine.fmt(d.a, d.u);
+      assert.equal(L.checkDrill(d, shown), 'ok', `${k.id}: ${shown}`); assert.equal(L.checkDrill(d, String(d.a * 1.2)), 'no');
+      assert.ok(d.steps.some(s => s.includes(shown)), `${k.id}: pașii nu ajung la ${shown}: ${d.steps}`);
+    }
+  }
+  const d = { u: 'A', a: .02 }; assert.equal(RO.checkDrill(d, '20 mA'), 'ok'); assert.equal(RO.checkDrill(d, '20'), 'unit'); assert.equal(RO.checkDrill(d, 'abc'), 'bad');
+});
+test('plita: doar 32 A cu 6 mm² trece', () => {
+  const g = (In, S) => { const c = read(LESSONS.find(l => l.id === 'plita').sol); for (const p of c.parts) { if (p.t === 'mcb') p.p.In = In; if (p.t === 'cab') p.p.S = S; } return met('plita', c); };
+  assert.deepEqual(g(32, 6), [true, true]); assert.equal(g(25, 4)[0], false); assert.equal(g(32, 4)[1], false); assert.equal(g(16, 2.5).every(Boolean), false);
+});
+test('lampa cu întoarcerea prin împământare nu e acceptată la lecțiile cu întrerupătoare', () => {
+  for (const id of ['pefaza', 'capscara', 'capcruce']) {
+    const c = read(LESSONS.find(l => l.id === id).sol), w = c.wires.find(w => [w.a, w.b].some(e => e[0] === 'RT1' && e[1] === 1)), e = w.a[0] === 'RT1' ? w.a : w.b;
+    assert.ok(met(id, c).every(Boolean), id); e[1] = 2; assert.equal(met(id, c).every(Boolean), false, id);
+  }
+});
+test('fiecare literă din formula unei lecții e explicată sub formulă, în ambele limbi', () => {
+  const plain = s => s.replace(/<sub>(.*?)<\/sub>/g, '_$1').replace(/<br>/g, ' ').replace(/<[^>]+>/g, '');
+  const words = new Set(['kcl', 'centura', 'trifazat']); // formule scrise în cuvinte sau doar cu numere
+  for (const L of [RO, EN]) for (const l of L.LESSONS) {
+    const forms = [...l.th.matchAll(/<div class="formula">([\s\S]*?)<\/div>/g)].map(m => plain(m[1])); if (!forms.length || words.has(l.id)) continue;
+    const leg = L.LEGEND[l.id]; assert.ok(leg, `${l.id}: lipsește legenda`);
+    const syms = leg.split('\n').flatMap(r => { assert.equal(r.split('|').length, 2, r); return r.split('|')[0].split(', '); });
+    for (const w of forms.join(' ').match(/Δ?\p{L}[₀₁₂₃\d]*(_\p{L}+)?/gu)) if (!['A', 'V', 'W', 's'].includes(w) || syms.includes(w)) assert.ok(syms.includes(w) || syms.some(s => s === w.replace(/^π/, 'π')), `${l.id}: „${w}” nu e explicat`);
+    for (const s of syms) assert.ok(forms.join(' ').includes(s), `${l.id}: „${s}” nu apare în formulă`);
+    if (L === EN) assert.doesNotMatch(leg, ROMANIAN, l.id);
+    assert.match(L.lessonText(l), /<dl class="lg">/); assert.doesNotMatch(L.lessonText(l), /undefined/);
+  }
+  assert.deepEqual(Object.keys(EN.LEGEND).filter(id => ![...LESSONS, ...RO.LABS].some(l => l.id === id)), []);
+});
+test('și în teorie fiecare literă din formule e explicată pe aceeași pagină', () => {
+  const units = new Set(['V', 'A', 'Ω']);
+  for (const L of [RO, EN]) for (const id of L.Theory.ids) {
+    const src = L.Theory.src[id][L.LANG].split('\n').filter(l => l.startsWith('$ ')).map(l => l.slice(2)); if (!src.length) continue;
+    const keys = [L.LEGEND[id], L.Theory.TLEG[id]].filter(Boolean).flatMap(t => t.split('\n').flatMap(r => { assert.equal(r.split('|').length, 2, r); return r.split('|')[0].split(', '); }));
+    for (const f of src) for (const w of L.Theory.symsOf(f.replace(/(\d) (V|A|Ω)(?!\p{L})/gu, '$1').replace(/&\w+;/g, ''))) assert.ok(keys.includes(w) || units.has(w) || (id === 'disjunctor' && w === 'o'), `${id} ${L.LANG}: „${w}” din „${f}”`);
+    assert.match(L.Theory.html(id), /<dl class="lg">/, id);
+    if (L === EN && L.Theory.TLEG[id]) assert.doesNotMatch(L.Theory.TLEG[id], ROMANIAN, id);
+  }
+  assert.deepEqual(Object.keys(EN.Theory.TLEG).filter(id => !EN.Theory.ids.includes(id)), []);
+});
+test('fiecare piesă de pe masa unei lecții are rolul scris, în ambele limbi', () => {
+  for (const L of [RO, EN]) for (const l of [...L.LESSONS, ...L.LABS]) for (const [t, ids] of L.benchOf(l)) {
+    assert.ok(L.WHAT[t] && ids.length, `${l.id}: ${t}`); if (L === EN) assert.doesNotMatch(L.WHAT[t], ROMANIAN, t);
+  }
+  assert.deepEqual(Object.keys(Engine.DEF).filter(t => t !== 'node' && !RO.WHAT[t]), []);
 });

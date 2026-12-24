@@ -53,6 +53,7 @@ nav{flex:1;overflow:auto;padding:0 10px 16px}
 .lesson .k{font-size:12px;color:var(--muted)}.lesson h1{font-size:22px;line-height:1.2;letter-spacing:-.4px;margin:2px 0 12px;text-wrap:balance}
 .lesson p{margin:0 0 10px}.lesson ul,.lesson ol{margin:0 0 10px;padding-left:20px}.lesson h3{font-size:14px;margin:18px 0 8px}
 .formula{font:600 17px var(--mono);text-align:center;padding:10px;margin:0 0 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+.bn{margin:14px 0 0}.bn p{margin:7px 0}.lg{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0 0 12px;font-size:13px}.lg dt{font:700 14px var(--mono);color:var(--accent);white-space:nowrap}.lg dd{margin:0}
 .tip{padding:9px 12px;border-radius:10px;background:color-mix(in srgb,var(--cyan) 12%,transparent);font-size:13px;margin:0 0 10px}
 .goal{display:flex;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);margin-bottom:6px;background:var(--panel2)}.goal i{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);display:grid;place-items:center;font:700 13px var(--sans);margin-top:1px}
 .goal.ok{border-color:color-mix(in srgb,var(--green) 55%,transparent)}.goal.ok i{background:var(--green);border-color:var(--green);color:var(--bg)}
@@ -77,7 +78,7 @@ nav{flex:1;overflow:auto;padding:0 10px 16px}
 .status{position:absolute;left:12px;top:12px;max-width:min(560px,calc(100% - 190px));display:flex;flex-direction:column;gap:6px;pointer-events:none}
 .dg{pointer-events:auto;text-align:left;border:1px solid var(--line2);background:color-mix(in srgb,var(--panel) 94%,transparent);border-radius:10px;padding:7px 12px 7px 10px;font-size:13px;box-shadow:var(--shadow);display:flex;gap:9px}.dg>i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:800 12px var(--sans);color:var(--bg);background:var(--cyan)}.dg.err>i{background:var(--red)}.dg.warn>i{background:var(--accent)}.dg.ok>i{background:var(--green)}.dg.err{border-color:var(--red)}
 .zoom{position:absolute;right:12px;top:12px;display:flex;gap:4px}
-.legend{position:absolute;right:12px;bottom:10px;font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:7px;pointer-events:none}.legend i{width:80px;height:6px;border-radius:9px;background:linear-gradient(90deg,#4b84ff,#b07be0,#ff5a6e)}
+.legend{position:absolute;right:54px;bottom:10px;font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:7px;pointer-events:none}.legend i{width:80px;height:6px;border-radius:9px;background:linear-gradient(90deg,#4b84ff,#b07be0,#ff5a6e)}
 .float{position:absolute;display:flex;gap:2px;padding:3px;border-radius:10px;background:var(--panel);border:1px solid var(--line2);box-shadow:var(--shadow);transform:translate(-50%,-100%)}.float button{border:0;background:none;border-radius:7px;padding:4px 9px;font-size:12.5px;font-weight:600;white-space:nowrap}.float button:hover{background:var(--raise)}.float .del{color:var(--red)}
 .menu{position:absolute;z-index:5;background:var(--panel);border:1px solid var(--line2);border-radius:12px;box-shadow:var(--shadow);padding:6px;width:300px;max-height:100%;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:2px}.menu b{grid-column:1/-1;font-size:12px;padding:3px 8px;color:var(--muted)}.menu button{border:0;background:none;border-radius:7px;padding:6px 8px;text-align:left;font-size:13px}.menu button:hover,.menu button:focus{background:var(--raise)}
 .tipbox{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:4px 9px;font-size:12px;box-shadow:var(--shadow);white-space:nowrap}
@@ -108,6 +109,16 @@ select.btn{appearance:auto}.btn.th{display:flex;align-items:center;gap:8px;width
 .plot text{font:12px var(--sans);fill:var(--muted);font-variant-numeric:tabular-nums}.gr{stroke:var(--line);fill:none}.ax{stroke:var(--line2);fill:none}.gd{stroke:var(--dim);stroke-dasharray:3 4;fill:none}.cv{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.cv.s1{stroke:var(--s1)}.cv.s2{stroke:var(--s2)}.cv.s3{stroke:var(--s3)}.plot .pt{fill:var(--s1);stroke:var(--panel2);stroke-width:2;cursor:auto}
 .key{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:6px;font-size:13px}.key i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:4px}.key .s1{background:var(--s1)}.key .s2{background:var(--s2)}.key .s3{background:var(--s3)}
 .bkf{display:flex;gap:8px;align-items:center;padding:12px 26px;border-top:1px solid var(--line);background:var(--bg2)}.bkf select{min-width:0;flex:0 1 320px}.bkf .sp{flex:1}
+#gScope{display:none}.dock.t.both #gScope{display:block}
+.grip.h{width:auto;height:9px;margin:-4px 0;cursor:row-resize;background:linear-gradient(var(--accent),var(--accent)) center/100% 3px no-repeat}
+.dock{position:relative}.dock>.big{position:absolute;right:10px;top:-38px;padding:3px 8px;min-width:30px;z-index:2}.dock.big .why,.dock.big .edit{zoom:1.2}
+.btn.mk{display:flex;gap:9px;align-items:center;width:100%;margin-top:18px;padding:8px 11px;white-space:normal;text-align:left}.mk i{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font:700 12px var(--sans)}.mk.ok i{background:var(--green);border-color:var(--green);color:var(--bg)}
+.app:not(.rail) .les i:hover{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.app:not(.rail) .sec button{font-size:12px;padding:6px 2px;line-height:1.35}.app:not(.rail) .sec span{display:block}
+.drh{display:flex;gap:12px;align-items:center}.drq{font-size:18px}#drA{width:170px;background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:7px 11px;font:600 16px var(--mono)}.drs{margin-top:14px!important;font:14px/1.8 var(--mono)}
+#print{display:none}
+@media print{@page{size:A4;margin:13mm}.pr,.pr body{height:auto;overflow:visible;background:#fff}.pr body>*:not(#print){display:none!important}.pr #print{display:block}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#print section{break-after:page}#print section:last-child{break-after:auto}#print h1{font-size:29px;margin-bottom:10px;border-bottom:2px solid #000;padding-bottom:5px}#print .bkb{overflow:visible;padding:0;font-size:17.5px;line-height:1.5}#print .tbl th,#print .tip,#print .keep{font-size:16px}#print h3{font-size:19px}#print h3{break-after:avoid;margin:13px 0 5px}#print .tbl{width:100%;margin-bottom:9px}#print .tbl th,#print .tbl td{padding:4px 12px 4px 0}#print tr,#print .tip,#print .keep,#print li{break-inside:avoid}#print footer{margin-top:14px;font-size:11px;color:#555}}
 @media(max-width:1420px){.top{gap:5px;padding:8px 10px}.top .btn{padding:6px 8px}.top .seg button{padding:6px 9px}#bBook [data-ro]{display:none}.palette{gap:1px;padding:6px}.pal{flex-basis:auto;font-size:10.5px;padding:3px 1px 4px}.pal svg{width:52px;height:32px}.lesson{width:310px;padding:16px}.sidebar{width:244px}.edit{width:262px}}
 @media(max-width:1180px){.app:not(.rail) .sidebar{position:absolute;z-index:10;height:100%;box-shadow:var(--shadow)}.app:not(.rail) .main{margin-left:60px}.lesson{width:290px}.edit{width:250px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -116,10 +127,11 @@ select.btn{appearance:auto}.btn.th{display:flex;align-items:center;gap:8px;width
 <body>
 <div class="app" id="app">
 <aside class="sidebar" aria-label="Contents" data-ro-aria-label="Cuprins">
-  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fbbf24"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#231a02"/></svg><div><b>Circuit Atlas</b><small data-ro="De la primul bec la cronometru">From the first bulb to a stopwatch</small></div></div>
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fbbf24"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#231a02"/></svg><div><b>Circuit Atlas</b><small data-ro="De la primul bec la tabloul casei">From the first bulb to the fuse box</small></div></div>
   <div class="prog"><span id="progT"></span><div class="bar"><i id="progB"></i></div></div>
   <button class="shop" id="shop" title="Free workshop" data-ro-title="Atelier liber" aria-label="Free workshop" data-ro-aria-label="Atelier liber"><span aria-hidden="true">🛠️</span><span class="tx" data-ro="Atelier liber&lt;small&gt;Construiește orice, fără misiuni&lt;/small&gt;">Free workshop<small>Build anything, no missions</small></span></button>
   <button class="shop" id="sheets" title="Quick sheets" data-ro-title="Fișe rapide" aria-label="Quick sheets" data-ro-aria-label="Fișe rapide" hidden><span aria-hidden="true">📋</span><span class="tx" data-ro="Fișe rapide&lt;small&gt;Culori, secțiuni, simptom → cauză&lt;/small&gt;">Quick sheets<small>Colours, sections, symptom → cause</small></span></button>
+  <button class="shop" id="drill" title="Calculation practice" data-ro-title="Antrenament de calcul" aria-label="Calculation practice" data-ro-aria-label="Antrenament de calcul" hidden><span aria-hidden="true">🎯</span><span class="tx" data-ro="Antrenament de calcul&lt;small&gt;Exerciții cu valori noi, oricâte vrei&lt;/small&gt;">Calculation practice<small>New values every time, as many as you like</small></span></button>
   <div class="seg sec" id="sec" role="group" aria-label="Section" data-ro-aria-label="Secțiunea"></div>
   <nav id="nav"></nav>
 </aside>
@@ -150,12 +162,15 @@ select.btn{appearance:auto}.btn.th{display:flex;align-items:center;gap:8px;width
         <div class="zoom"><button class="btn ico" id="zOut" aria-label="Zoom out" data-ro-aria-label="Micșorează">−</button><button class="btn ico" id="zIn" aria-label="Zoom in" data-ro-aria-label="Mărește">+</button><button class="btn" id="zFit" title="Fit the circuit to the view (H)" data-ro-title="Încadrează circuitul (H)" data-ro="Încadrează">Fit</button></div>
         <div class="legend" id="legend"></div><div class="float" id="float" hidden></div><div class="tipbox" id="tipbox" hidden></div><div class="menu" id="menu" hidden></div><div class="toast" id="toast" role="status"></div>
       </div>
-      <div class="dock" id="dock"><div class="edit" id="edit"></div><div class="why"><div id="whyH"></div><div id="why"></div></div>
+ 
+      <div class="grip h" id="gDock" role="separator" aria-orientation="horizontal" aria-label="Height of the bottom panel" data-ro-aria-label="Înălțimea panoului de jos" tabindex="0" title="Drag to change the height. Double-click: back to normal." data-ro-title="Trage ca să schimbi înălțimea. Dublu-click: revine la normal."></div>
+      <div class="dock" id="dock"><button class="btn ico big" id="bBig" title="Enlarge the panel (E)" data-ro-title="Mărește panoul (E)" aria-label="Enlarge the panel" data-ro-aria-label="Mărește panoul">⤢</button><div class="edit" id="edit"></div><div class="grip" id="gEdit" role="separator" aria-orientation="vertical" aria-label="Width of the part panel" data-ro-aria-label="Lățimea panoului piesei" tabindex="0" title="Drag to change the width. Double-click: back to normal." data-ro-title="Trage ca să schimbi lățimea. Dublu-click: revine la normal."></div><div class="why"><div id="whyH"></div><div id="why"></div></div><div class="grip" id="gScope" role="separator" aria-orientation="vertical" aria-label="Width of the oscilloscope" data-ro-aria-label="Lățimea osciloscopului" tabindex="0" title="Drag to change the width. Double-click: back to normal." data-ro-title="Trage ca să schimbi lățimea. Dublu-click: revine la normal."></div>
         <div class="scope" id="scope" aria-label="Oscilloscope" data-ro-aria-label="Osciloscop"><div class="hd"><button class="btn tab" data-s="why" data-ro="Explicații">Explanations</button><button class="btn" data-s="pause" id="sPause" title="Pause (P)" data-ro-title="Pauză (P)"></button><button class="btn" data-s="zero" title="Discharge everything and restart time" data-ro-title="Descarcă tot și repornește timpul" data-ro="De la zero">From zero</button><span class="spd" data-ro="Viteză">Speed</span><button class="btn" data-s="slow" aria-label="Slower" data-ro-aria-label="Mai încet" title="Slower" data-ro-title="Mai încet">−</button><button class="btn" data-s="fast" aria-label="Faster" data-ro-aria-label="Mai repede" title="Faster" data-ro-title="Mai repede">+</button><span class="spd" id="sSpd"></span></div><div class="chips" id="chips"></div><canvas id="cv" role="img" aria-label="Graph of the values over time" data-ro-aria-label="Graficul valorilor în timp"></canvas></div></div>
     </section>
   </div>
 </main>
 </div>
+<div id="print"></div>
 <dialog id="dlg"></dialog>
 <dialog id="book" aria-labelledby="bkT">
   <div class="bkh"><div><small id="bkK"></small><h2 id="bkT"></h2></div><button class="btn ico" id="bkX" aria-label="Close" data-ro-aria-label="Închide">✕</button></div>
@@ -1151,9 +1166,245 @@ const MODULES=[
   {id:'tablou',sec:'el',icon:'🛡️',t:$t('The panel and its protections','Tabloul și protecțiile'),lvl:2},
   {id:'circuite',sec:'el',icon:'🏡',t:$t('The circuits of a house','Circuitele casei'),lvl:2},
   {id:'depanare',sec:'el',icon:'🔧',t:$t('Troubleshooting and repairs','Depanare și reparații'),lvl:3},
+  {id:'x-baze',sec:'lab',icon:'🔋',t:$t('Basic circuits','Circuite de bază'),lvl:2},
+  {id:'x-timp',sec:'lab',icon:'⏱️',t:$t('Capacitors','Condensatoare'),lvl:2},
+  {id:'x-semi',sec:'lab',icon:'🚦',t:$t('Diodes and logic','Diode și logică'),lvl:3},
+  {id:'x-casa',sec:'lab',icon:'🏠',t:$t('The house','Casa'),lvl:3},
 ];
 // Secțiunile cuprinsului; un modul fără `sec` e de electronică.
-const SECTIONS=[{id:'en',icon:'💡',t:$t('Electronics','Electronică')},{id:'el',icon:'🏠',t:$t('Electrician','Electrician')}];
+const SECTIONS=[{id:'en',icon:'💡',t:$t('Electronics','Electronică')},{id:'el',icon:'🏠',t:$t('Electrician','Electrician')},{id:'lab',icon:'🧪',t:$t('Lab','Laborator')}];
+// Ce înseamnă literele din formula lecției: simbol | înțeles, unitate, de unde se ia valoarea pe masă.
+const LEGEND={
+ohm:$t(`I|the current, in amps (A). The ammeter A1 shows it.
+U|the voltage, in volts (V). It is given by the battery E1: 9 V.
+R|the resistance, in ohms (Ω). It is written next to R1, and you choose it.`,`I|curentul, în amperi (A). Îl arată ampermetrul A1.
+U|tensiunea, în volți (V). O dă bateria E1: 9 V.
+R|rezistența, în ohmi (Ω). E scrisă lângă R1 și o alegi tu.`),
+putere:$t(`P|the power, in watts (W). You see it if you click L1.
+U|the voltage across the bulb, in volts. Here it is that of the battery E1.
+I|the current through the bulb, in amps. It comes out of U / R, with R = 12 Ω.`,`P|puterea, în wați (W). O vezi dacă dai click pe L1.
+U|tensiunea pe bec, în volți. Aici e cea a bateriei E1.
+I|curentul prin bec, în amperi. Iese din U / R, cu R = 12 Ω.`),
+led:$t(`R|the resistor you are looking for, in ohms.
+U|the voltage of the battery: 9 V.
+U_LED|the voltage the LED keeps for itself: about 2 V for a red one.
+I|the current you want through the LED, in amps: 15 mA = 0.015 A.`,`R|rezistența pe care o cauți, în ohmi.
+U|tensiunea bateriei: 9 V.
+U_LED|tensiunea pe care o păstrează LED-ul: circa 2 V la cel roșu.
+I|curentul pe care îl vrei prin LED, în amperi: 15 mA = 0,015 A.`),
+serie:$t(`R|the total resistance, as seen by the battery, in ohms.
+R₁, R₂|the resistance of each part. For bulbs, it is written next to them.`,`R|rezistența totală, așa cum o vede bateria, în ohmi.
+R₁, R₂|rezistența fiecărei piese. La becuri e scrisă lângă ele.`),
+'req-paralel':$t(`R|the total resistance, as seen by the battery, in ohms.
+R₁, R₂|the resistance of each branch, written next to the part.`,`R|rezistența totală, așa cum o vede bateria, în ohmi.
+R₁, R₂|rezistența fiecărei ramuri, scrisă lângă piesă.`),
+kvl:$t(`U_battery|the voltage of E1: 12 V.
+U₁, U₂, U₃|the voltage across R1, R2 and R3, in volts. It appears next to each one.`,`U_baterie|tensiunea lui E1: 12 V.
+U₁, U₂, U₃|tensiunea de pe R1, R2 și R3, în volți. Apare lângă fiecare.`),
+divizor:$t(`U_out|the voltage you obtain, across R2. The voltmeter V1 shows it.
+U|the voltage of the battery E1: 9 V.
+R₁, R₂|the values of R1 and R2, in ohms. You choose them.`,`U_ieșire|tensiunea pe care o obții, de pe R2. O arată voltmetrul V1.
+U|tensiunea bateriei E1: 9 V.
+R₁, R₂|valorile lui R1 și R2, în ohmi. Le alegi tu.`),
+interna:$t(`U|the voltage that really reaches R1, in volts.
+E|the voltage of the battery when it delivers nothing: 9 V.
+I|the current it delivers, in amps.
+r|the resistance inside the battery: 3 Ω. You see it if you click E1.`,`U|tensiunea care ajunge de fapt la R1, în volți.
+E|tensiunea bateriei când nu livrează nimic: 9 V.
+I|curentul pe care îl livrează, în amperi.
+r|rezistența din interiorul bateriei: 3 Ω. O vezi dacă dai click pe E1.`),
+rezervor:$t(`C|the capacitance: how large the “bucket” is. It is written on the bench next to C1: 1 mF. The manufacturer prints it on the part.
+U|the voltage across C1 now, in volts: how high the “water” is. It comes from the battery: it starts at 0 and rises to 9 V. You see it next to C1 and on the oscilloscope.
+Q|the charge that has gathered: how much “water” there is. It comes out of the calculation, in coulombs.`,`C|capacitatea: cât de mare e „găleata”. E scrisă pe masă, lângă C1: 1 mF. Fabricantul o tipărește pe piesă.
+U|tensiunea de pe C1 acum, în volți: cât de sus e „apa”. Vine de la baterie: pornește de la 0 și urcă până la 9 V. O vezi lângă C1 și pe osciloscop.
+Q|sarcina adunată: câtă „apă” e înăuntru. Iese din calcul, în coulombi.`),
+tau:$t(`τ|“tau”, a Greek letter: the time to 63%, in seconds. It comes out of the calculation.
+R|the resistance the current passes through, in ohms. It is written next to R1.
+C|the capacitance, in farads. It is written next to C1: 1 mF = 0.001 F.`,`τ|„tau”, o literă grecească: timpul până la 63%, în secunde. Iese din calcul.
+R|rezistența prin care trece curentul, în ohmi. E scrisă lângă R1.
+C|capacitatea, în farazi. E scrisă lângă C1: 1 mF = 0,001 F.`),
+bobina:$t(`τ|the time until the current reaches 63% of its final value, in seconds.
+L|the inductance: how “heavy” the wheel is, in henries (H). It is written next to B1: 5 H.
+R|the resistance in the circuit, in ohms. It is written next to R1: 10 Ω.`,`τ|timpul în care curentul ajunge la 63% din valoarea finală, în secunde.
+L|inductanța: cât de „grea” e roata, în henry (H). E scrisă lângă B1: 5 H.
+R|rezistența din circuit, în ohmi. E scrisă lângă R1: 10 Ω.`),
+alternativ:$t(`T|the period: how long one full swing takes, in seconds.
+f|the frequency: how many swings per second, in hertz (Hz). You set it on G1.
+U_rms|the effective value, in volts: the one that counts for heat.
+U_max|the peak of the wave, in volts. It is the voltage written next to G1.`,`T|perioada: cât durează o oscilație completă, în secunde.
+f|frecvența: câte oscilații pe secundă, în hertzi (Hz). O reglezi la G1.
+U_ef|valoarea eficace, în volți: cea care contează pentru căldură.
+U_max|vârful undei, în volți. E tensiunea scrisă lângă G1.`),
+reactanta:$t(`X_C|the reactance: how much the capacitor opposes the alternating current, in ohms. It comes out of the calculation.
+π|the number 3.14.
+f|the frequency of the generator G1: 50 Hz.
+C|the capacitance written next to C1, in farads: 20 µF = 0.00002 F.`,`X_C|reactanța: cât se opune condensatorul curentului alternativ, în ohmi. Iese din calcul.
+π|numărul 3,14.
+f|frecvența generatorului G1: 50 Hz.
+C|capacitatea scrisă lângă C1, în farazi: 20 µF = 0,00002 F.`),
+'trece-jos':$t(`f_c|the cutoff frequency, in hertz. It comes out of the calculation.
+π|the number 3.14.
+R|the value of R1, in ohms: 1 kΩ = 1000 Ω.
+C|the value of C1, in farads. You choose it.`,`f_t|frecvența de tăiere, în hertzi. Iese din calcul.
+π|numărul 3,14.
+R|valoarea lui R1, în ohmi: 1 kΩ = 1000 Ω.
+C|valoarea lui C1, în farazi. O alegi tu.`),
+rezonanta:$t(`f₀|the frequency at which the two cancel out, in hertz.
+π|the number 3.14.
+L|the inductance written next to B1, in henries: 100 mH = 0.1 H.
+C|the capacitance of C1, in farads. You choose it.`,`f₀|frecvența la care cele două se anulează, în hertzi.
+π|numărul 3,14.
+L|inductanța scrisă lângă B1, în henry: 100 mH = 0,1 H.
+C|capacitatea lui C1, în farazi. O alegi tu.`),
+filtraj:$t(`ΔU|“delta U”: how much the voltage drops between two pulses, in volts.
+I|the current drawn by the load R1, in amps.
+f|the frequency of the generator G1: 50 Hz.
+C|the value of the capacitor you add, in farads.`,`ΔU|„delta U”: cât scade tensiunea între două pulsuri, în volți.
+I|curentul consumat de sarcina R1, în amperi.
+f|frecvența generatorului G1: 50 Hz.
+C|valoarea condensatorului pe care îl adaugi, în farazi.`),
+npn:$t(`I_C|the large current, through the collector: here, through the bulb L1.
+β|“beta”: how many times the transistor amplifies. It belongs to the part: 100 for Q1.
+I_B|the small current, into the base: here, through R1.`,`I_C|curentul mare, prin colector: aici, prin becul L1.
+β|„beta”: de câte ori amplifică tranzistorul. Ține de piesă: 100 la Q1.
+I_B|curentul mic, din bază: aici, prin R1.`),
+beta:$t(`I_C|the current through the collector: here, through R2.
+β|“beta”: how many times the transistor amplifies. It belongs to the part: 100 for Q1.
+I_B|the current into the base. You set it with R1.`,`I_C|curentul prin colector: aici, prin R2.
+β|„beta”: de câte ori amplifică tranzistorul. Ține de piesă: 100 la Q1.
+I_B|curentul din bază. Îl stabilești cu R1.`),
+neinversor:$t(`U_out|the voltage at the output of AO1, in volts.
+U_in|the voltage of the generator G1: a peak of 1 V.
+R1, R2|the resistors with these names on the bench, in ohms.`,`U_ieșire|tensiunea la ieșirea lui AO1, în volți.
+U_intrare|tensiunea generatorului G1: vârf de 1 V.
+R1, R2|rezistențele cu aceste nume de pe masă, în ohmi.`),
+inversor:$t(`U_out|the voltage at the output of AO1. The voltmeter V1 shows it.
+U_in|the voltage of the battery E1: 0.5 V.
+R1, R2|the resistors with these names on the bench, in ohms.
+−|the output has the opposite sign to the input.`,`U_ieșire|tensiunea la ieșirea lui AO1. O arată voltmetrul V1.
+U_intrare|tensiunea bateriei E1: 0,5 V.
+R1, R2|rezistențele cu aceste nume de pe masă, în ohmi.
+−|ieșirea are semn opus față de intrare.`),
+oscilator:$t(`T|the period: how long it takes from one flash to the next, in seconds.
+R1|the resistor R1 on the bench, in ohms: 10 kΩ = 10,000 Ω.
+C1|the capacitor C1 on the bench, in farads: 10 µF = 0.00001 F.`,`T|perioada: cât trece de la o clipire la următoarea, în secunde.
+R1|rezistența R1 de pe masă, în ohmi: 10 kΩ = 10 000 Ω.
+C1|condensatorul C1 de pe masă, în farazi: 10 µF = 0,00001 F.`),
+'poarta-si':$t(`A, B|the two inputs of the gate, each 0 or 1. Here they come from IN1 and IN2.
+Y|the output of the gate, 0 or 1.
+·|here it reads “AND”.`,`A, B|cele două intrări ale porții, fiecare 0 sau 1. Aici vin de la IN1 și IN2.
+Y|ieșirea porții, 0 sau 1.
+·|aici se citește „ȘI”.`),
+'poarta-sau':$t(`A, B|the two inputs of the gate, each 0 or 1. Here they come from IN1 and IN2.
+Y|the output of the gate, 0 or 1. The probe S1 shows it.
++|here it reads “OR”.`,`A, B|cele două intrări ale porții, fiecare 0 sau 1. Aici vin de la IN1 și IN2.
+Y|ieșirea porții, 0 sau 1. O arată sonda S1.
++|aici se citește „SAU”.`),
+astabil:$t(`T|the period: how long one full blink takes, on and off, in seconds.
+R1, R2|the resistors with these names on the bench, in ohms.
+C|the capacitor C1, in farads: 10 µF = 0.00001 F.`,`T|perioada: cât durează o clipire completă, aprins și stins, în secunde.
+R1, R2|rezistențele cu aceste nume de pe masă, în ohmi.
+C|condensatorul C1, în farazi: 10 µF = 0,00001 F.`),
+monostabil:$t(`t|how long the LED stays lit, in seconds.
+R1|the resistor R1 on the bench, in ohms: 10 kΩ = 10,000 Ω.
+C1|the capacitor C1 on the bench, in farads: 100 µF = 0.0001 F.`,`t|cât timp rămâne LED-ul aprins, în secunde.
+R1|rezistența R1 de pe masă, în ohmi: 10 kΩ = 10 000 Ω.
+C1|condensatorul C1 de pe masă, în farazi: 100 µF = 0,0001 F.`),
+soc:$t(`I|the current through the person, in amps.
+230|the voltage of the mains, in volts.
+1500|the resistance of the body in this simulation, in ohms. Wet skin has less.`,`I|curentul prin om, în amperi.
+230|tensiunea rețelei, în volți.
+1500|rezistența corpului în această simulare, în ohmi. Pielea udă are mai puțin.`),
+incarcare:$t(`I|the current drawn by the appliance, in amps.
+P|its power, in watts. It is written next to each appliance and, on a real one, on its label.
+230 V|the voltage of the mains, always the same.
+P_max|the most a 16 A circuit can carry, in watts.`,`I|curentul consumat de aparat, în amperi.
+P|puterea lui, în wați. E scrisă lângă fiecare aparat, iar la unul real, pe etichetă.
+230 V|tensiunea rețelei, mereu aceeași.
+P_max|cât poate duce cel mult un circuit de 16 A, în wați.`),
+cablu:$t(`I_load|the current drawn by the appliances: P / 230 V.
+I_breaker|the number written on Q1, in amps.
+I_z|the most the cable can carry without overheating. It comes from a table, by section: 14.5 A for 1.5 mm².`,`I_consumatori|curentul consumat de aparate: P / 230 V.
+I_disjunctor|numărul scris pe Q1, în amperi.
+I_z|cât duce cablul fără să se încingă. Se ia din tabel, după secțiune: 14,5 A la 1,5 mm².`),
+borna:$t(`P|the heat released in the bad connection, in watts.
+I|the current through it, in amps: that of AP1, about 8.4 A.
+R|the resistance of the loose contact: about 1 Ω.`,`P|căldura degajată în legătura proastă, în wați.
+I|curentul care trece prin ea, în amperi: cel al lui AP1, circa 8,4 A.
+R|rezistența contactului slăbit: circa 1 Ω.`),
+'cond-paralel':$t(`C|the total capacitance, in farads: how large the bucket is when all are counted together.
+C₁, C₂|the capacitance of each capacitor, written next to it: 1 mF.
+τ|the time constant, in seconds: τ = R · C, with R = 1 kΩ, the resistor R1.`,`C|capacitatea totală, în farazi: cât de mare e găleata dacă le socotești pe toate împreună.
+C₁, C₂|capacitatea fiecărui condensator, scrisă lângă el: 1 mF.
+τ|constanta de timp, în secunde: τ = R · C, cu R = 1 kΩ, rezistența R1.`),
+'x-tau':$t(`τ|the time in which C1 reaches 63%, in seconds: τ = R · C.
+R|the value of R1, in ohms: 10 kΩ = 10,000 Ω.
+C|the value of C1, in farads. This is the one you change.`,`τ|timpul în care C1 ajunge la 63%, în secunde: τ = R · C.
+R|valoarea lui R1, în ohmi: 10 kΩ = 10 000 Ω.
+C|valoarea lui C1, în farazi. Pe ea o schimbi.`),
+'x-viteze':$t(`τ|the time constant, in seconds: τ = R · C.
+R|the resistor the current passes through now: R1 while charging, R2 while discharging.
+C|the value of C1, in farads: 1 mF = 0.001 F.`,`τ|constanta de timp, în secunde: τ = R · C.
+R|rezistența prin care trece curentul acum: R1 la încărcare, R2 la descărcare.
+C|valoarea lui C1, în farazi: 1 mF = 0,001 F.`),
+};
+// „Ce e pe masă”: rolul fiecărui fel de piesă, într-un rând.
+const WHAT={
+bat:$t('the source: pushes the current. Its voltage is in volts (V).','sursa: împinge curentul. Tensiunea ei e în volți (V).'),
+res:$t('holds the current back. The larger the value in ohms (Ω), the less current passes.','ține curentul în frâu. Cu cât valoarea în ohmi (Ω) e mai mare, cu atât trece mai puțin.'),
+bulb:$t('lights up when current passes through it.','luminează când trece curent prin el.'),
+sw:$t('closes or breaks the path. Click it.','închide sau întrerupe drumul. Dă click pe el.'),
+led:$t('lights up, but only in one direction and only with a resistor in series.','luminează, dar doar într-un sens și doar cu o rezistență în serie.'),
+pot:$t('a resistor with a slider: you choose where it is split.','o rezistență cu cursor: alegi tu unde se împarte.'),
+am:$t('shows the current, in amps (A). It is connected in series.','arată curentul, în amperi (A). Se leagă în serie.'),
+vm:$t('shows the voltage between two points, in volts (V).','arată tensiunea dintre două puncte, în volți (V).'),
+mm:$t('measures volts, amps or ohms, whichever you choose.','măsoară volți, amperi sau ohmi, după cum alegi.'),
+fuse:$t('melts if too much current passes.','se topește dacă trece prea mult curent.'),
+spdt:$t('sends the current one way or the other. Click it.','trimite curentul pe un drum sau pe celălalt. Dă click pe el.'),
+gnd:$t('the 0 V point, from which the other voltages are measured. All grounds are connected to each other.','punctul de 0 V, față de care se măsoară celelalte. Toate masele sunt unite între ele.'),
+out:$t('shows the voltage of a point relative to ground.','arată tensiunea unui punct față de masă.'),
+cap:$t('fills with charge and gives it back. Its size is in farads (F).','se umple cu sarcină și o dă înapoi. Mărimea lui e în farazi (F).'),
+ind:$t('opposes sudden changes of the current. Its size is in henries (H).','se opune schimbărilor bruște ale curentului. Mărimea ei e în henry (H).'),
+dio:$t('lets current pass in one direction only.','lasă curentul să treacă într-un singur sens.'),
+zen:$t('connected in reverse, it keeps the voltage at a fixed value.','legată invers, ține tensiunea la o valoare fixă.'),
+npn:$t('an electric switch: a small current into the base opens the way for a large one.','un întrerupător electric: un curent mic în bază deschide drumul pentru unul mare.'),
+pnp:$t('like the NPN, but it opens when current flows out of the base.','ca NPN, dar se deschide când curentul iese din bază.'),
+nmos:$t('an electric switch controlled by the voltage on the gate, without current.','un întrerupător electric comandat de tensiunea de pe grilă, fără curent.'),
+op:$t('compares its two inputs and greatly amplifies the difference.','compară cele două intrări și amplifică foarte mult diferența.'),
+ac:$t('a source whose voltage changes direction, as many times per second as its frequency (Hz).','o sursă a cărei tensiune își schimbă sensul, de atâtea ori pe secundă cât arată frecvența (Hz).'),
+btn:$t('closes the path only while you hold it down.','închide drumul doar cât îl ții apăsat.'),
+lin:$t('gives 0 or 1. Click it to change it.','dă 0 sau 1. Dă click pe ea ca s-o schimbi.'),
+clk:$t('goes from 0 to 1 and back by itself, at a steady rhythm.','trece singur din 0 în 1 și înapoi, într-un ritm constant.'),
+probe:$t('shows whether a wire is at 0 or 1.','arată dacă un fir e pe 0 sau pe 1.'),
+not:$t('gives the opposite of its input.','dă opusul intrării.'),
+and:$t('gives 1 only if both inputs are 1.','dă 1 doar dacă ambele intrări sunt 1.'),
+or:$t('gives 1 if at least one input is 1.','dă 1 dacă măcar o intrare e 1.'),
+nand:$t('gives 0 only if both inputs are 1.','dă 0 doar dacă ambele intrări sunt 1.'),
+nor:$t('gives 1 only if both inputs are 0.','dă 1 doar dacă ambele intrări sunt 0.'),
+xor:$t('gives 1 if the inputs differ.','dă 1 dacă intrările diferă.'),
+dff:$t('remembers one bit: copies D when the clock rises.','ține minte un bit: copiază D când urcă ceasul.'),
+cnt:$t('counts the beats of the clock, in binary.','numără bătăile ceasului, în binar.'),
+seg:$t('shows the number received in binary as a digit.','arată ca cifră numărul primit în binar.'),
+t555:$t('watches the voltage of a capacitor and switches its output on and off.','urmărește tensiunea unui condensator și își pornește și oprește ieșirea.'),
+mains:$t('the mains of the house: phase (L), neutral (N) and earth (PE).','rețeaua casei: faza (L), nulul (N) și împământarea (PE).'),
+mcb:$t('trips when too much current passes. The number on it is in amps.','sare când trece prea mult curent. Numărul de pe el e în amperi.'),
+rcd:$t('trips when part of the current doesn\'t come back, for example through a person.','sare când o parte din curent nu se întoarce, de exemplu trece printr-un om.'),
+cab:$t('the wire inside the wall. The thicker it is (mm²), the more current it can carry.','firul din perete. Cu cât e mai gros (mm²), cu atât duce mai mult curent.'),
+prz:$t('has three terminals: phase, neutral and earth.','are trei borne: fază, nul și împământare.'),
+apl:$t('a consumer in the house. Its power is in watts (W). Click it to switch it on or off.','un consumator din casă. Puterea lui e în wați (W). Dă click ca să îl pornești sau să îl oprești.'),
+om:$t('stands on the ground. You see how much current would pass through the body.','stă pe pământ. Vezi cât curent ar trece prin corp.'),
+tst:$t('lights up if the wire it touches is live.','luminează dacă firul atins e sub tensiune.'),
+crs:$t('has two inputs and two outputs, and swaps them at every press.','are două intrări și două ieșiri și le inversează la fiecare apăsare.'),
+clm:$t('joins wires in a junction box.','unește firele în doză.'),
+};
+// Legenda vine imediat sub formula pe care o explică (la „alternativ” sunt două formule, deci sub ultima).
+const legendHtml=rows=>rows.length?`<dl class="lg">${rows.map(r=>{const[s,t]=r.split('|');return`<dt>${s.replace(/_([\p{L}\d]+)/gu,'<sub>$1</sub>')}</dt><dd>${t}</dd>`}).join('')}</dl>`:'';
+const lessonText=l=>{
+  const g=LEGEND[l.id];if(!g)return l.th;const F='<div class="formula">',a=l.id==='alternativ'?l.th.lastIndexOf(F):l.th.indexOf(F),b=a<0?l.th.length:l.th.indexOf('</div>',a)+6;
+  return l.th.slice(0,b)+legendHtml(g.split('\n'))+l.th.slice(b);
+};
+// Piesele de la pornire, grupate după fel: [fel, [nume…]].
+const benchOf=l=>Object.entries(Engine.read(l.start).parts.reduce((m,p)=>(p.t==='node'||(m[p.t]||=[]).push(p.id),m),{}));
 const LEVELS={1:$t('Beginner','Începător'),2:$t('Intermediate','Intermediar'),3:$t('Advanced','Avansat'),4:$t('Challenge','Provocare')};
 const on=(q,p,min=.05)=>q.I(p)>min;
 const setSw=v=>c=>c.parts.forEach(p=>{if(p.t==='sw')p.p.on=v});
@@ -1188,11 +1439,11 @@ const loads=(q,id)=>{const l=q.all('apl').filter(p=>!id||p.id===id);return!!M230
 // Ajutoare pentru circuitele casei. setK pune întrerupătoarele după nume; swTest = cu toate închise luminează, cu toate deschise lampa nu are tensiune.
 const setK=m=>c=>{rearm(c);c.parts.forEach(p=>{if(p.id in m){if(p.t==='sw')p.p.on=!!m[p.id];else p.p.pos=+m[p.id]}})};
 const coldL=(x,l)=>cold(x,l,0)&&cold(x,l,1);
-const swTest=q=>{if(!M230(q)||!q.all('sw').length||!q.all('bulb').length)return[false,false];const x=q.sim(c=>{rearm(c);kset(c,true)}),y=q.sim(c=>{rearm(c);kset(c,false)}),a=x.all('bulb').every(l=>on230(x,l));return[a,a&&y.all('bulb').every(l=>coldL(y,l))]};
+const swTest=q=>{if(!M230(q)||!q.all('sw').length||!q.all('bulb').length)return[false,false];const x=q.sim(c=>{rearm(c);kset(c,true);Engine.removeParts(c,c.parts.filter(p=>p.t==='om').map(p=>p.id))}),y=q.sim(c=>{rearm(c);kset(c,false)}),a=x.all('bulb').every(l=>on230(x,l))&&peI(x)<1e-4;return[a,a&&y.all('bulb').every(l=>coldL(y,l))]};
 const has=(q,...ids)=>!!M230(q)&&ids.every(id=>q.c.parts.some(p=>p.id===id));
 const byId=(q,id)=>q.c.parts.find(p=>p.id===id);
 // Toate combinațiile comutatoarelor: [oricare schimbă lampa, lampa stinsă nu are tensiune].
-const ways=(q,ids)=>{if(!has(q,'L1',...ids))return[false,false];const v=Array.from({length:1<<ids.length},(_,m)=>{const x=q.sim(setK(Object.fromEntries(ids.map((id,i)=>[id,m>>i&1])))),l=byId(x,'L1');return x.c.parts.some(p=>p.broken)?[null]:[on230(x,l),on230(x,l)||coldL(x,l)]});return[v.every(([a],m)=>a!=null&&ids.every((_,i)=>v[m^1<<i][0]===!a)),v.every(x=>x[1])]};
+const ways=(q,ids)=>{if(!has(q,'L1',...ids))return[false,false];const v=Array.from({length:1<<ids.length},(_,m)=>{const x=q.sim(setK(Object.fromEntries(ids.map((id,i)=>[id,m>>i&1])))),l=byId(x,'L1');return x.c.parts.some(p=>p.broken)||peI(x)>1e-4?[null]:[on230(x,l),on230(x,l)||coldL(x,l)]});return[v.every(([a],m)=>a!=null&&ids.every((_,i)=>v[m^1<<i][0]===!a)),v.every(x=>x[1])]};
 // Cu clema `id` din nou defectă: există un aparat legat direct la capătul i al ei, măsurat față de o bornă a rețelei?
 const sees=(q,id,i)=>{if(!has(q,id))return false;
   const x=q.sim(c=>c.parts.forEach(p=>{if(p.t==='clm')p.p.st='rupt';if('on'in p.p)p.p.on=false})),y=q.sim(c=>{rearm(c);c.parts.find(p=>p.id===id).p.st='rupt'}),n=x.s.net(id,i);
@@ -1383,8 +1634,16 @@ const LESSONS=[
  hints:[$t('The first fault is a short circuit: a wire joins the two ends of the bulb.','Primul defect e un scurtcircuit: un fir unește cele două capete ale becului.'),$t('The second: the LED\'s cathode has no return path to the − terminal.','Al doilea: catodul LED-ului nu are drum de întoarcere la borna −.'),$t('The third: the LED is the wrong way round. Select it and press “Flip”.','Al treilea: LED-ul e montat invers. Selectează-l și apasă „Inversează”.')],
  quiz:{q:$t('A voltmeter across a closed switch shows 9 V. What do you conclude?','Voltmetrul pe un întrerupător închis arată 9 V. Ce concluzie tragi?'),a:[$t('The switch is fine','Întrerupătorul e bun'),$t('The contact is faulty: it is broken inside','Contactul e defect: e întrerupt înăuntru'),$t('The battery is empty','Bateria e goală')],ok:1,w:$t('A good contact has 0 V across it. If all the voltage drops there, that is where the break is.','Un contact bun are 0 V pe el. Dacă toată tensiunea cade acolo, acolo e întreruperea.')}},
 /* ── 6. timp ── */
+{id:'umplere',m:'timp',t:$t('Meet the capacitor','Fă cunoștință cu un condensator'),
+ th:$t(`<p>Think of a <b>bucket</b> filled through a hose. While it fills, water flows through the hose. When it is full, the flow stops. Tip it over and the water comes out again.</p><p>The capacitor C1 is the bucket and the bulb L1 is on the hose. The bulb lights up only <b>while current flows</b>.</p><p>There is nothing to connect here. Click K1 and watch the bulb:</p><ul><li><b>filling</b>: the bulb lights up, then fades</li><li><b>full</b>: the bulb is off, although the battery is connected</li><li><b>emptying</b>: the bulb lights up again, without the battery</li></ul><div class="tip">The blue bar on C1 (in the “Parts” view) shows how full it is.</div>`,`<p>Gândește-te la o <b>găleată</b> pe care o umpli cu un furtun. Cât se umple, prin furtun curge apă. Când e plină, curgerea se oprește. O răstorni și apa iese din nou.</p><p>Condensatorul C1 e găleata, iar becul L1 stă pe furtun. Becul luminează doar <b>cât timp curge curent</b>.</p><p>Aici nu ai nimic de legat. Dă click pe K1 și uită-te la bec:</p><ul><li><b>se umple</b>: becul se aprinde, apoi slăbește</li><li><b>plin</b>: becul e stins, deși bateria e legată</li><li><b>se golește</b>: becul se aprinde din nou, fără baterie</li></ul><div class="tip">Bara albastră de pe C1 (în vederea „Piese”) arată cât e de plin.</div>`),
+ start:'E1 bat 0 2 3 V=9; K1 spdt 8 -4 2 pos=1; L1 bulb 15 -4 0 R=100 P=0.8; C1 cap 20 2 1 C=0.02; N1 node 5 6 0 | E1.1-K1.1 K1.2-N1.0 K1.0-L1.0 L1.1-C1.0 C1.1-N1.0 N1.0-E1.0 | C1.U L1.I',
+ sol:'E1 bat 0 2 3 V=9; K1 spdt 8 -4 2 pos=0; L1 bulb 15 -4 0 R=100 P=0.8; C1 cap 20 2 1 C=0.02; N1 node 5 6 0 | E1.1-K1.1 K1.2-N1.0 K1.0-L1.0 L1.1-C1.0 C1.1-N1.0 N1.0-E1.0 | C1.U L1.I',
+ act:[[.1,c=>{c.parts.find(p=>p.id==='K1').p.pos=0}],[12,c=>{c.parts.find(p=>p.id==='K1').p.pos=1}]],
+ goals:[{t:$t('Click K1: the bulb lights up while C1 fills','Click pe K1: becul luminează cât timp C1 se umple'),live:true,f:q=>q.all('bulb').some(l=>q.I(l)>.05)&&q.all('bat').some(e=>q.I(e)>.05)},{t:$t('Wait: C1 is full and the bulb has gone out by itself','Așteaptă: C1 e plin, iar becul s-a stins singur'),live:true,f:q=>q.all('cap').some(p=>q.U(p)>8.5)&&q.all('bulb').some(l=>q.I(l)<.008)},{t:$t('Click K1 again: C1 lights the bulb without the battery','Încă un click pe K1: C1 aprinde becul fără baterie'),live:true,f:q=>q.all('bulb').some(l=>q.I(l)>.05)&&q.all('bat').every(e=>q.I(e)<.001)}],
+ hints:[$t('The first click on K1 connects the battery. The bulb flashes and fades in a few seconds.','Primul click pe K1 leagă bateria. Becul se aprinde și slăbește în câteva secunde.'),$t('Wait about 6 seconds, until C1 passes 8.5 V, then click K1 a second time.','Așteaptă cam 6 secunde, până când C1 trece de 8,5 V, apoi dă al doilea click pe K1.')],
+ quiz:{q:$t('The battery is still connected. Why did the bulb go out?','Bateria e încă legată. De ce s-a stins becul?'),a:[$t('The battery ran down','S-a consumat bateria'),$t('The capacitor is full, so current no longer flows','Condensatorul e plin, deci nu mai curge curent'),$t('The bulb burned out','S-a ars becul')],ok:1,w:$t('A full bucket takes no more water. C1 has reached the voltage of the battery, so nothing pushes the current any more.','Într-o găleată plină nu mai intră apă. C1 a ajuns la tensiunea bateriei, deci nu mai are ce să împingă curentul.')}},
 {id:'rezervor',m:'timp',t:$t('The capacitor: a tank','Condensatorul: un rezervor'),
- th:$t(`<p>A capacitor has two plates separated by an insulator. Current doesn't flow <i>through</i> it, but it piles charge up on the plates, and its voltage rises. It is like a tank filling up.</p><div class="formula">Q = C · U</div><p>It fills quickly at first, then more and more slowly, because its voltage approaches that of the battery. Disconnected, it <b>keeps its charge</b>.</p><div class="tip">Below you have the <b>oscilloscope</b>: it draws how values change over time. <kbd>P</kbd> pauses, and “From zero” discharges everything and restarts.</div>`,`<p>Condensatorul are două plăci separate de un izolator. Curentul nu trece <i>prin</i> el, dar îngrămădește sarcini pe plăci, iar tensiunea lui crește. E ca un rezervor care se umple.</p><div class="formula">Q = C · U</div><p>Se umple repede la început, apoi tot mai încet, pentru că tensiunea lui se apropie de cea a bateriei. Deconectat, <b>păstrează sarcina</b>.</p>
+ th:$t(`<p>You have seen the bucket fill and empty. Now you will see what happens if you <b>turn off the tap</b>: the bucket keeps its water.</p><p>K1 is the tap. While the switch is closed, current flows and the voltage of C1 rises: quickly at first, then more and more slowly, up to the 9 V of the battery. When you open K1, C1 <b>keeps its voltage</b>.</p><div class="formula">Q = C · U</div><p>With C1 full: Q = 0.001 F · 9 V = <b>0.009 coulombs</b>. You don't have to calculate Q in this mission. Just remember: a larger capacitor or a higher voltage means more charge.</p><div class="tip">Below you have the <b>oscilloscope</b>: it draws how values change over time. <kbd>P</kbd> pauses, and “From zero” discharges everything and restarts.</div>`,`<p>Ai văzut găleata umplându-se și golindu-se. Acum vezi ce se întâmplă dacă <b>închizi robinetul</b>: găleata își păstrează apa.</p><p>K1 e robinetul. Cât timp întrerupătorul e închis, curge curent și tensiunea lui C1 urcă: repede la început, apoi tot mai încet, până la cei 9 V ai bateriei. Când deschizi K1, C1 <b>își păstrează tensiunea</b>.</p><div class="formula">Q = C · U</div><p>Cu C1 plin: Q = 0,001 F · 9 V = <b>0,009 coulombi</b>. În misiune nu trebuie să calculezi Q. Reține doar atât: condensator mai mare sau tensiune mai mare înseamnă mai multă sarcină.</p>
  <div class="tip">Jos ai <b>osciloscopul</b>: desenează cum se schimbă valorile în timp. <kbd>P</kbd> pune pauză, iar „De la zero” descarcă tot și repornește.</div>`),
  start:'E1 bat 0 0 3 V=9; K1 sw 5 -4 0 on=false; R1 res 12 -4 0 R=1000; C1 cap 17 0 1 C=0.001 | E1.1-K1.0 K1.1-R1.0 R1.1-C1.0 C1.1-E1.0 | C1.U R1.I',
  sol:'E1 bat 0 0 3 V=9; K1 sw 5 -4 0 on=true; R1 res 12 -4 0 R=1000; C1 cap 17 0 1 C=0.001 | E1.1-K1.0 K1.1-R1.0 R1.1-C1.0 C1.1-E1.0 | C1.U R1.I',
@@ -1393,14 +1652,14 @@ const LESSONS=[
  hints:[$t('Click K1, then watch the voltage curve on the oscilloscope.','Click pe K1, apoi urmărește curba tensiunii pe osciloscop.'),$t('After a few seconds, when the voltage passes 8 V, click K1 again.','După câteva secunde, când tensiunea trece de 8 V, dă din nou click pe K1.')],
  quiz:{q:$t('How much current flows once the capacitor is fully charged?','Ce curent trece după ce condensatorul s-a încărcat complet?'),a:[$t('The maximum current','Curentul maxim'),'Zero',$t('Half of the initial one','Jumătate din cel inițial')],ok:1,w:$t('It has the same voltage as the battery, so there is no difference left to push the current.','Are aceeași tensiune ca bateria, deci nu mai există diferență care să împingă curentul.')}},
 {id:'tau',m:'timp',t:$t('The time constant τ','Constanta de timp τ'),
- th:$t(`<p>How long does charging take? It depends on how large the tank is (C) and how narrow the pipe is (R):</p><div class="formula">τ = R · C</div><ul><li>after <b>1τ</b> it reaches 63%</li><li>after <b>3τ</b>, 95%</li><li>after <b>5τ</b> it is practically full</li></ul><p>With R in ohms and C in farads, τ comes out in seconds.</p>`,`<p>Cât durează încărcarea? Depinde de cât de mare e rezervorul (C) și de cât de îngustă e țeava (R):</p><div class="formula">τ = R · C</div><ul><li>după <b>1τ</b> ajunge la 63%</li><li>după <b>3τ</b>, la 95%</li><li>după <b>5τ</b> e practic plin</li></ul><p>Cu R în ohmi și C în farazi, τ iese în secunde.</p>`),
+ th:$t(`<p>How long does charging take? It depends on how large the tank is (C) and how narrow the pipe is (R):</p><div class="formula">τ = R · C</div><ul><li>after <b>1τ</b> it reaches 63%</li><li>after <b>3τ</b>, 95%</li><li>after <b>5τ</b> it is practically full</li></ul><p>With R in ohms and C in farads, τ comes out in seconds. On the bench now: 1000 Ω and 1 mF, which is 0.001 F.</p><div class="formula">1000 · 0.001 = 1 s</div><p>So after 1 s C1 has 63% of 9 V, about 5.7 V. Watch it on the oscilloscope: press “From zero”.</p>`,`<p>Cât durează încărcarea? Depinde de cât de mare e rezervorul (C) și de cât de îngustă e țeava (R):</p><div class="formula">τ = R · C</div><ul><li>după <b>1τ</b> ajunge la 63%</li><li>după <b>3τ</b>, la 95%</li><li>după <b>5τ</b> e practic plin</li></ul><p>Cu R în ohmi și C în farazi, τ iese în secunde. Acum pe masă: 1000 Ω și 1 mF, adică 0,001 F.</p><div class="formula">1000 · 0,001 = 1 s</div><p>Deci după 1 s C1 are 63% din 9 V, circa 5,7 V. Urmărește pe osciloscop: apasă „De la zero”.</p>`),
  start:'E1 bat 0 0 3 V=9; R1 res 5 -4 0 R=1000; C1 cap 10 0 1 C=0.001 | E1.1-R1.0 R1.1-C1.0 C1.1-E1.0 | C1.U R1.I',
  sol:'E1 bat 0 0 3 V=9; R1 res 5 -4 0 R=2000; C1 cap 10 0 1 C=0.001 | E1.1-R1.0 R1.1-C1.0 C1.1-E1.0 | C1.U R1.I',
  goals:[{t:$t('C1 stays at 1 mF (1000 µF)','C1 rămâne la 1 mF (1000 µF)'),f:q=>q.all('cap').length===1&&q.near(q.all('cap')[0].p.C,1e-3,.001)},{t:$t('Change R1 to get τ = 2 s','Schimbă R1 ca să obții τ = 2 s'),f:q=>q.ok&&q.near(q.tau(q.all('cap')[0]),2,.02)}],
  hints:['R = τ / C.',$t('2 s / 0.001 F = 2000 Ω.','2 s / 0,001 F = 2000 Ω.')],
  quiz:{q:$t('R = 10 kΩ, C = 100 µF. How long until it is practically fully charged?','R = 10 kΩ, C = 100 µF. În cât timp se încarcă practic complet?'),a:['1 s','5 s',$t('0.1 s','0,1 s')],ok:1,w:$t('τ = 10,000 · 0.0001 = 1 s, and a full charge takes about 5τ = 5 s.','τ = 10 000 · 0,0001 = 1 s, iar încărcarea completă durează circa 5τ = 5 s.')}},
 {id:'blitz',m:'timp',t:$t('The flash: charge slowly, discharge fast','Blitzul: încarcă încet, descarcă repede'),
- th:$t(`<p>A camera flash collects energy slowly from a small battery and releases it all at once. For a short time, a capacitor can deliver a much larger current than the one it was charged with.</p><p>The changeover switch K1 connects C1 either to the <b>charger</b> (through R1) or to the <b>bulb</b>.</p>`,`<p>Un blitz adună energie încet dintr-o baterie mică și o eliberează dintr-odată. Condensatorul poate da, pentru scurt timp, un curent mult mai mare decât cel cu care a fost încărcat.</p><p>Comutatorul K1 leagă C1 fie la <b>încărcare</b> (prin R1), fie la <b>bec</b>.</p>`),
+ th:$t(`<p>A camera flash collects energy slowly from a small battery and releases it all at once. For a short time, a capacitor can deliver a much larger current than the one it was charged with.</p><p>The changeover switch K1 has one arm and two positions. The arm is already connected to C1. You have two wires to draw:</p><ol><li><b>top position</b> → the free end of R1. Here C1 charges from the battery.</li><li><b>bottom position</b> → the bulb. Here C1 empties through L1.</li></ol><p>Then wait for C1 to pass 8 V and click K1. The bulb has only 30 Ω, so C1 empties fast: a flash.</p>`,`<p>Un blitz adună energie încet dintr-o baterie mică și o eliberează dintr-odată. Condensatorul poate da, pentru scurt timp, un curent mult mai mare decât cel cu care a fost încărcat.</p><p>Comutatorul K1 are un braț și două poziții. Brațul e deja legat la C1. Tu ai de tras două fire:</p><ol><li><b>poziția de sus</b> → capătul liber al lui R1. Aici C1 se încarcă de la baterie.</li><li><b>poziția de jos</b> → bec. Aici C1 se golește prin L1.</li></ol><p>Apoi aștepți până când C1 trece de 8 V și dai click pe K1. Becul are doar 30 Ω, deci C1 se golește repede: un fulger.</p>`),
  start:'E1 bat 0 2 3 V=9; R1 res 5 -2 0 R=100; K1 spdt 12 -5 0 pos=0; C1 cap 8 3 1 C=0.01; L1 bulb 22 2 1 R=30 P=3 | E1.1-R1.0 C1.1-E1.0 C1.0-K1.0 L1.1-C1.1 | C1.U L1.I',
  sol:'E1 bat 0 2 3 V=9; R1 res 5 -2 0 R=100; K1 spdt 12 -5 0 pos=0; C1 cap 8 3 1 C=0.01; L1 bulb 22 2 1 R=30 P=3 | E1.1-R1.0 C1.1-E1.0 C1.0-K1.0 L1.1-C1.1 K1.1-R1.1 K1.2-L1.0 | C1.U L1.I',
  act:[[6,c=>{c.parts.find(p=>p.id==='K1').p.pos=1}]],
@@ -1771,6 +2030,13 @@ const LESSONS=[
  goals:[{t:$t('AP1 runs alone without overloading the cable or the breaker','AP1 merge singur fără să suprasolicite cablul sau disjunctorul'),f:q=>{const x=q.sim(c=>{rearm(c);aplOn(c,'AP2',false);aplOn(c,'AP1',true)}),b=x.all('cab')[0];return!!b&&x.all('mcb').length>0&&loads(x,'AP1')&&x.I(b)<=Engine.izOf(b.p.S)&&x.all('mcb').every(p=>x.I(p)<=p.p.In)}},{t:$t('With AP2 on as well, the breaker trips and the cable survives','Cu AP2 pornit, sare disjunctorul, iar cablul scapă'),f:q=>{const x=q.sim(c=>{rearm(c);aplOn(c,'AP2',true);aplOn(c,'AP1',true)});return x.all('apl').length>1&&x.all('mcb').some(p=>p.broken&&x.all('cab').length&&x.all('cab').every(k=>p.p.In<=Engine.izOf(k.p.S)))&&!x.all('cab').some(p=>p.broken)}}],
  hints:[$t('AP1 draws 3500 / 230 ≈ 15.2 A. The breaker must be at least 16 A.','AP1 consumă 3500 / 230 ≈ 15,2 A. Disjunctorul trebuie să fie de cel puțin 16 A.'),$t('In a wall, 1.5 mm² carries 14.5 A, 2.5 mm² 19.5 A and 4 mm² 26 A.','În perete, 1,5 mm² duc 14,5 A, 2,5 mm² 19,5 A, iar 4 mm² 26 A.'),$t('16 A lies between 15.2 A and 19.5 A: Q1 = 16 A and CB1 = 2.5 mm².','16 A e între 15,2 A și 19,5 A: Q1 = 16 A și CB1 = 2,5 mm².')],
  quiz:{q:$t('Breakers of 16 A on a 1.5 mm² cable for sockets. What is the right repair?','Disjunctor de 16 A pe un cablu de 1,5 mm² la prize. Care e reparația corectă?'),a:[$t('Lower the breaker to 10 A until the cable is replaced','Pui un disjunctor de 10 A până se schimbă cablul'),$t('Raise it to 20 A, so that it stops tripping','Îl mărești la 20 A, ca să nu mai sară'),$t('Leave it, it works','Îl lași, merge')],ok:0,w:$t('The breaker is chosen after the weakest section of the circuit. Changing the breaker is quick; the cable that fits the load comes next.','Disjunctorul se alege după cea mai slabă porțiune a circuitului. El se schimbă repede; urmează cablul potrivit pentru consumatori.')}},
+{id:'plita',m:'tablou',t:$t('The hob: a high-power circuit','Plita: un circuit de putere mare'),
+ th:$t(`<p>An electric hob can draw <b>7000 W</b>. That is as much as three kettles at once, for an hour. It gets a circuit of its own, with nothing else on it.</p><p>Here somebody connected it to an ordinary socket circuit: a 16 A breaker and a 2.5 mm² cable. With all the zones on, the breaker trips.</p><p>Calculate the current, then choose the breaker, then the cable.</p>`,`<p>O plită electrică poate consuma <b>7000 W</b>. E cât trei fierbătoare deodată, timp de o oră. Primește un circuit doar al ei, fără altceva pe el.</p><p>Aici cineva a legat-o la un circuit obișnuit de priză: disjunctor de 16 A și cablu de 2,5 mm². Cu toate ochiurile pornite, disjunctorul sare.</p><p>Calculează curentul, apoi alege disjunctorul, apoi cablul.</p>`),
+ start:'RT1 mains 0 0 0; Q1 mcb 7 -2 0 In=16; CB1 cab 14 -2 0 S=2.5; AP1 apl 24 0 0 P=7000 | RT1.0-Q1.0 Q1.1-CB1.0 CB1.1-AP1.0 RT1.1-AP1.1 RT1.2-AP1.2',
+ sol:'RT1 mains 0 0 0; Q1 mcb 7 -2 0 In=32; CB1 cab 14 -2 0 S=6; AP1 apl 24 0 0 P=7000 | RT1.0-Q1.0 Q1.1-CB1.0 CB1.1-AP1.0 RT1.1-AP1.1 RT1.2-AP1.2',
+ goals:[{t:$t('The hob runs at 7000 W and the breaker is not overloaded','Plita merge la 7000 W, iar disjunctorul nu e suprasolicitat'),f:q=>(x=>x.all('apl').some(p=>p.p.P===7000)&&loads(x)&&x.all('mcb').length>0&&x.all('mcb').every(p=>x.I(p)>1&&x.I(p)<=p.p.In))(q.sim(rearm))},{t:$t('The breaker protects the cable','Disjunctorul protejează cablul'),f:q=>q.all('cab').length>0&&guarded(q)&&q.all('mcb').every(p=>p.p.In>=32)}],
+ hints:['I = P / U = 7000 / 230 ≈ 30 A.',$t('The next breaker size above 30 A is 32 A.','Următoarea treaptă de disjunctor peste 30 A e 32 A.'),$t('In a wall, 4 mm² carries 26 A and 6 mm² carries 34 A. Only 6 mm² stays above 32 A.','În perete, 4 mm² duc 26 A, iar 6 mm² duc 34 A. Doar 6 mm² rămân peste 32 A.')],
+ quiz:{q:$t('The breaker of the hob trips. Is it enough to replace only the breaker with a 32 A one?','Disjunctorul plitei sare. Ajunge să schimbi doar disjunctorul cu unul de 32 A?'),a:[$t('Yes, it no longer trips','Da, nu mai sare'),$t('No, the 2.5 mm² cable would overheat','Nu, cablul de 2,5 mm² s-ar încinge'),$t('Yes, if the hob is new','Da, dacă plita e nouă')],ok:1,w:$t('2.5 mm² carries 19.5 A in a wall, and the hob draws 30 A. The breaker would hold while the cable cooks inside the wall.','2,5 mm² duc 19,5 A în perete, iar plita cere 30 A. Disjunctorul ar ține, în timp ce cablul s-ar coace în perete.')}},
 {id:'pamantare',m:'tablou',t:$t('What earthing is for','La ce folosește împământarea'),
  th:$t(`<p>Inside the washing machine AP1, a worn wire touches the metal case. The machine still works, but <b>its case is at 230 V</b>. OM1 touches it.</p><p>With the case tied to PE, the fault becomes a short circuit: hundreds of amps flow through PE and the breaker trips in an instant, <b>before</b> anyone touches the case.</p><p>Connect what is missing.</p>`,`<p>În mașina de spălat AP1, un fir ros atinge carcasa metalică. Mașina merge în continuare, dar <b>carcasa ei are 230 V</b>. OM1 o atinge.</p><p>Cu carcasa legată la PE, defectul devine un scurtcircuit: prin PE trec sute de amperi și disjunctorul sare într-o clipă, <b>înainte</b> să atingă cineva carcasa.</p><p>Leagă ce lipsește.</p>`),
  start:'RT1 mains 0 0 0; Q1 mcb 7 -2 0; AP1 apl 18 0 0 P=2000 def=true; OM1 om 14 8 1; GND1 gnd 14 13 0 | RT1.0-Q1.0 Q1.1-AP1.0 RT1.1-AP1.1 OM1.0-AP1.2 OM1.1-GND1.0',
@@ -1886,6 +2152,107 @@ const LESSONS=[
  hints:[$t('Switch off AP1 and AP2, lift QD1, then start them one at a time.','Oprește AP1 și AP2, ridică QD1, apoi pornește-le pe rând.'),$t('The lamp has its phase. Test its other end: if the tester glows there too, the neutral is broken.','Lampa are fază. Verifică și celălalt capăt: dacă luminează și acolo, nulul e întrerupt.'),$t('The cable CB1 has 2.5 mm² and carries 19.5 A in a wall. Q2 is 25 A.','Cablul CB1 are 2,5 mm² și duce 19,5 A în perete. Q2 are 25 A.')],
  quiz:{q:$t('Why was the neighbour\'s “repair” the most dangerous of the three problems?','De ce „reparația” vecinului era cea mai periculoasă dintre cele trei probleme?'),a:[$t('It costs more','Costă mai mult'),$t('It gives no sign until the cable burns','Nu dă niciun semn până arde cablul'),$t('A 25 A breaker trips too often','Un disjunctor de 25 A sare prea des')],ok:1,w:$t('The other two announce themselves. An oversized breaker looks like a success, because the tripping stops.','Celelalte două se anunță singure. Un disjunctor prea mare pare o reușită, pentru că nu mai sare nimic.')}},
 ];
+// Exercițiile din laborator: aceeași structură ca lecțiile, dar fără teorie și fără întrebare.
+const LABS=[
+/* ── LABORATORUL ── exerciții de construit, fără teorie proprie: trimit la lecțiile din REFS. */
+{id:'x-becuri',m:'x-baze',g:'baza',t:$t('Two rooms, two switches','Două camere, două întrerupătoare'),
+ th:$t(`<p>One battery, two bulbs. K1 must control only L1, and K2 only L2. Build the whole circuit.</p>`,`<p>O baterie, două becuri. K1 trebuie să comande doar L1, iar K2 doar L2. Construiește tot circuitul.</p>`),
+ start:'E1 bat 0 0 3 V=9; K1 sw 8 -8 0; K2 sw 8 -4 0; L1 bulb 16 0 1 R=90; L2 bulb 22 0 1 R=90 |',
+ sol:'E1 bat 0 0 3 V=9; K1 sw 8 -8 0; K2 sw 8 -4 0; L1 bulb 16 0 1 R=90; L2 bulb 22 0 1 R=90 | E1.1-K1.0 E1.1-K2.0 K1.1-L1.0 K2.1-L2.0 L1.1-E1.0 L2.1-L1.1',
+ goals:[[1,0,$t('K1 alone lights only L1','Doar K1 închis: luminează doar L1')],[0,1,$t('K2 alone lights only L2','Doar K2 închis: luminează doar L2')],[1,1,$t('Both closed: both are lit','Ambele închise: luminează amândouă')]].map(([a,b,t])=>({t,f:q=>['K1','K2','L1','L2'].every(i=>byId(q,i))&&(x=>x.ok&&on(x,byId(x,'L1'))===!!a&&on(x,byId(x,'L2'))===!!b)(q.sim(setK({K1:a,K2:b})))})),
+ hints:[$t('Two loops that share only the battery: each has its own switch and its own bulb.','Două bucle care au în comun doar bateria: fiecare cu întrerupătorul și becul ei.'),$t('+ goes to both switches. The bottom ends of both bulbs go to −.','+ merge la ambele întrerupătoare. Capetele de jos ale becurilor merg la −.')]},
+{id:'x-150',m:'x-baze',g:'baza',t:$t('Make 150 Ω out of three of 100 Ω','Fă 150 Ω din trei de câte 100 Ω'),
+ th:$t(`<p>You have only three 100 Ω resistors, and the circuit needs 150 Ω. Use all three, without changing their values.</p>`,`<p>Ai doar trei rezistențe de 100 Ω, iar circuitul cere 150 Ω. Folosește-le pe toate trei, fără să le schimbi valoarea.</p>`),
+ start:'E1 bat 0 0 3 V=9; R1 res 7 -6 0 R=100; R2 res 15 -6 0 R=100; R3 res 15 -2 0 R=100 |',
+ sol:'E1 bat 0 0 3 V=9; R1 res 7 -6 0 R=100; R2 res 15 -6 0 R=100; R3 res 15 -2 0 R=100 | E1.1-R1.0 R1.1-R2.0 R1.1-R3.0 R2.1-R3.1 R3.1-E1.0',
+ goals:[{t:$t('The battery sees 150 Ω (it delivers 60 mA)','Bateria vede 150 Ω (livrează 60 mA)'),f:q=>q.ok&&q.near(q.req,150,.005)},{t:$t('All three resistors have 100 Ω and carry current','Toate trei au 100 Ω și sunt străbătute de curent'),f:q=>q.all('res').length===3&&q.all('res').every(r=>r.p.R===100&&q.I(r)>1e-3)}],
+ hints:[$t('Two equal ones in parallel make half: 50 Ω.','Două egale în paralel fac jumătate: 50 Ω.'),$t('100 + 50 = 150: R1 in series with the pair R2 ∥ R3.','100 + 50 = 150: R1 în serie cu perechea R2 ∥ R3.')]},
+{id:'x-led',m:'x-baze',g:'baza',t:$t('A white LED on 12 V','Un LED alb la 12 V'),
+ th:$t(`<p>Power the white LED D1 from 12 V at about <b>15 mA</b>. A white LED keeps 3.2 V for itself. Calculate R1 first, then connect.</p>`,`<p>Alimentează LED-ul alb D1 de la 12 V, cu circa <b>15 mA</b>. Un LED alb păstrează pentru el 3,2 V. Calculează întâi R1, apoi leagă.</p>`),
+ start:'E1 bat 0 0 3 V=12; R1 res 7 -4 0 R=100; D1 led 14 0 1 col=alb |',
+ sol:'E1 bat 0 0 3 V=12; R1 res 7 -4 0 R=590; D1 led 14 0 1 col=alb | E1.1-R1.0 R1.1-D1.0 D1.1-E1.0',
+ goals:[{t:$t('The source is still 12 V and the LED is white','Sursa e tot de 12 V, iar LED-ul e alb'),f:q=>q.all('bat').length===1&&q.all('bat')[0].p.V===12&&q.all('led').some(d=>d.p.col==='alb')},{t:$t('Between 13 and 17 mA flow through the LED','Prin LED trec între 13 și 17 mA'),f:q=>q.all('led').some(d=>!d.broken&&q.I(d)>.013&&q.I(d)<.017)}],
+ hints:[$t('R1 takes the rest of the voltage: 12 − 3.2 = 8.8 V.','R1 preia restul tensiunii: 12 − 3,2 = 8,8 V.'),$t('R = 8.8 / 0.015 ≈ 590 Ω.','R = 8,8 / 0,015 ≈ 590 Ω.')]},
+{id:'x-cinci',m:'x-baze',g:'baza',t:$t('5 V out of 12 V','5 V din 12 V'),
+ th:$t(`<p>A sensor needs a 5 V reference, but you have 12 V. Choose R1 and R2 so that V1 shows 5 V, without wasting more than 6 mA.</p>`,`<p>Un senzor are nevoie de o referință de 5 V, dar tu ai 12 V. Alege R1 și R2 ca V1 să arate 5 V, fără să irosești peste 6 mA.</p>`),
+ start:'E1 bat 0 0 3 V=12; R1 res 6 -4 0 R=100; R2 res 12 0 1 R=100; V1 vm 19 0 1 | E1.1-R1.0 R1.1-R2.0 R2.1-E1.0 V1.0-R2.0 V1.1-R2.1',
+ sol:'E1 bat 0 0 3 V=12; R1 res 6 -4 0 R=1400; R2 res 12 0 1 R=1000; V1 vm 19 0 1 | E1.1-R1.0 R1.1-R2.0 R2.1-E1.0 V1.0-R2.0 V1.1-R2.1',
+ goals:[{t:$t('V1 shows 5 V from the 12 V source','V1 arată 5 V, din sursa de 12 V'),f:q=>q.ok&&q.all('bat')[0].p.V===12&&q.all('vm').some(v=>q.near(q.U(v),5,.01))},{t:$t('The battery delivers at most 6 mA','Bateria livrează cel mult 6 mA'),f:q=>q.ok&&q.I(q.all('bat')[0])>1e-9&&q.I(q.all('bat')[0])<=.006}],
+ hints:[$t('R2 takes 5 V and R1 takes 7 V, so R1 / R2 = 7 / 5.','R2 ia 5 V, iar R1 ia 7 V, deci R1 / R2 = 7 / 5.'),$t('With R2 = 1 kΩ, R1 = 1.4 kΩ.','Cu R2 = 1 kΩ, R1 = 1,4 kΩ.')]},
+{id:'x-tau',m:'x-timp',g:'av',t:$t('Twenty times faster','De douăzeci de ori mai repede'),
+ th:$t(`<p>C1 charges far too slowly: τ is 10 s. You need <b>0.5 s</b>, but R1 is soldered and must stay at 10 kΩ.</p>`,`<p>C1 se încarcă mult prea încet: τ e 10 s. Îți trebuie <b>0,5 s</b>, dar R1 e lipită și trebuie să rămână la 10 kΩ.</p>`),
+ start:'E1 bat 0 0 3 V=9; R1 res 5 -4 0 R=10000; C1 cap 10 0 1 C=0.001 | E1.1-R1.0 R1.1-C1.0 C1.1-E1.0 | C1.U R1.I',
+ sol:'E1 bat 0 0 3 V=9; R1 res 5 -4 0 R=10000; C1 cap 10 0 1 C=0.00005 | E1.1-R1.0 R1.1-C1.0 C1.1-E1.0 | C1.U R1.I',
+ goals:[{t:$t('τ = 0.5 s, with R1 = 10 kΩ','τ = 0,5 s, cu R1 = 10 kΩ'),f:q=>q.all('res').some(r=>r.p.R===10000)&&q.all('cap').some(p=>q.near(q.tau(p),.5,.03))}],
+ hints:[$t('A smaller bucket fills faster: C = τ / R.','O găleată mai mică se umple mai repede: C = τ / R.'),$t('0.5 / 10,000 = 0.00005 F = 50 µF.','0,5 / 10 000 = 0,00005 F = 50 µF.')]},
+{id:'x-viteze',m:'x-timp',g:'av',t:$t('Fill slowly, empty quickly','Umple încet, golește repede'),
+ th:$t(`<p>In position 1, C1 must charge through R1 with <b>τ = 2 s</b>. In position 2, it must discharge through R2 with <b>τ = 0.2 s</b>. Connect the two free terminals of K1 and choose R1 and R2. C1 stays at 1 mF.</p>`,`<p>În poziția 1, C1 trebuie să se încarce prin R1 cu <b>τ = 2 s</b>. În poziția 2, trebuie să se descarce prin R2 cu <b>τ = 0,2 s</b>. Leagă cele două borne libere ale lui K1 și alege R1 și R2. C1 rămâne la 1 mF.</p>`),
+ start:'E1 bat 0 2 3 V=9; R1 res 5 -2 0 R=500; K1 spdt 12 -5 0 pos=0; C1 cap 8 3 1 C=0.001; R2 res 22 2 1 R=500 | E1.1-R1.0 C1.1-E1.0 C1.0-K1.0 R2.1-C1.1 | C1.U R2.I',
+ sol:'E1 bat 0 2 3 V=9; R1 res 5 -2 0 R=2000; K1 spdt 12 -5 0 pos=0; C1 cap 8 3 1 C=0.001; R2 res 22 2 1 R=200 | E1.1-R1.0 C1.1-E1.0 C1.0-K1.0 R2.1-C1.1 K1.1-R1.1 K1.2-R2.0 | C1.U R2.I',
+ goals:[[0,2,$t('Position 1: charging with τ = 2 s','Poziția 1: încărcare cu τ = 2 s')],[1,.2,$t('Position 2: discharging with τ = 0.2 s, without the battery','Poziția 2: descărcare cu τ = 0,2 s, fără baterie')]].map(([k,T,t])=>({t,f:q=>{const o=byId(q,'C1');if(!o||!byId(q,'K1')||!q.near(o.p.C,.001,.001))return false;const x=q.sim(setK({K1:k})),r=x.tran({T:.02,n:4}).at(-1);return q.near(x.tau(byId(x,'C1')),T,.03)&&x.all('bat').some(e=>k?Math.abs(r.s.I[e.id])<1e-6:Math.abs(r.s.I[e.id])>1e-4)}})),
+ hints:[$t('R = τ / C: for 2 s it is 2000 Ω, for 0.2 s it is 200 Ω.','R = τ / C: pentru 2 s iese 2000 Ω, pentru 0,2 s ies 200 Ω.'),$t('Position 1 goes to the free end of R1, position 2 to the top of R2.','Poziția 1 merge la capătul liber al lui R1, poziția 2 la capătul de sus al lui R2.')]},
+{id:'x-invers',m:'x-semi',g:'av',t:$t('Protected against a reversed battery','Protejat la baterie pusă invers'),
+ th:$t(`<p>Somebody will put the battery in the wrong way round one day. Add <b>one part</b> so that the load works normally, but receives nothing when the battery is reversed.</p><div class="tip">To try it, select E1 and press <kbd>F</kbd>.</div>`,`<p>Cândva, cineva va pune bateria invers. Adaugă <b>o singură piesă</b>, astfel încât sarcina să meargă normal, dar să nu primească nimic când bateria e inversată.</p><div class="tip">Ca să încerci, selectează E1 și apasă <kbd>F</kbd>.</div>`),
+ start:'E1 bat 0 0 3 V=9; L1 bulb 13 0 1 R=90 | E1.1-L1.0 L1.1-E1.0',
+ sol:'E1 bat 0 0 3 V=9; D1 dio 7 -4 0; L1 bulb 13 0 1 R=90 | E1.1-D1.0 D1.1-L1.0 L1.1-E1.0',
+ goals:[{t:$t('Battery the right way round: L1 is lit','Bateria pusă corect: L1 luminează'),f:q=>q.ok&&q.all('bulb').some(l=>on(q,l))},{t:$t('Battery reversed: no current through L1','Bateria inversată: prin L1 nu trece curent'),f:q=>q.ok&&q.all('bulb').some(l=>on(q,l))&&(x=>x.all('bulb').every(l=>x.I(l)<1e-4))(q.sim(invers('E1')))}],
+ hints:[$t('Which part lets current through in one direction only?','Ce piesă lasă curentul să treacă doar într-un sens?'),$t('A diode in series on the + wire, with the stripe towards the bulb.','O diodă în serie pe firul de +, cu dunga spre bec.')]},
+{id:'x-si3',m:'x-semi',g:'dig',t:$t('Three conditions at once','Trei condiții deodată'),
+ th:$t(`<p>A press starts only if the guard is down (IN1), the button is held (IN2) <b>and</b> nobody is inside (IN3). You have only gates with two inputs.</p>`,`<p>O presă pornește doar dacă apărătoarea e coborâtă (IN1), butonul e ținut (IN2) <b>și</b> nu e nimeni înăuntru (IN3). Ai doar porți cu două intrări.</p>`),
+ start:'IN1 lin 0 -5 0; IN2 lin 0 0 0; IN3 lin 0 5 0; U1 and 9 -3 0; U2 and 18 1 0; S1 probe 26 1 0 |',
+ sol:'IN1 lin 0 -5 0; IN2 lin 0 0 0; IN3 lin 0 5 0; U1 and 9 -3 0; U2 and 18 1 0; S1 probe 26 1 0 | IN1.0-U1.0 IN2.0-U1.1 U1.2-U2.0 IN3.0-U2.1 U2.2-S1.0',
+ goals:[{t:$t('S1 is 1 only when all three inputs are 1','S1 e 1 doar când toate cele trei intrări sunt 1'),f:q=>q.all('probe').length>0&&tabel(q,['IN1','IN2','IN3'],(a,b,c)=>a&b&c)}],
+ hints:[$t('The first gate checks two conditions. Its answer is one of the inputs of the second.','Prima poartă verifică două condiții. Răspunsul ei e una dintre intrările celei de-a doua.')]},
+{id:'x-sau',m:'x-semi',g:'dig',t:$t('OR built only from NAND','SAU făcut doar din ȘI-NU'),
+ th:$t(`<p>The drawer has only NAND gates left, and you need an OR. Three of them are enough.</p>`,`<p>În sertar au mai rămas doar porți ȘI-NU, iar ție îți trebuie un SAU. Ajung trei.</p>`),
+ start:'IN1 lin 0 -4 0; IN2 lin 0 4 0; U1 nand 9 -4 0; U2 nand 9 4 0; U3 nand 18 0 0; S1 probe 26 0 0 |',
+ sol:'IN1 lin 0 -4 0; IN2 lin 0 4 0; U1 nand 9 -4 0; U2 nand 9 4 0; U3 nand 18 0 0; S1 probe 26 0 0 | IN1.0-U1.0 IN1.0-U1.1 IN2.0-U2.0 IN2.0-U2.1 U1.2-U3.0 U2.2-U3.1 U3.2-S1.0',
+ goals:[{t:$t('S1 = IN1 OR IN2, using only NAND gates','S1 = IN1 SAU IN2, folosind doar porți ȘI-NU'),f:q=>q.all('probe').length>0&&q.c.parts.every(p=>['lin','nand','probe','node','gnd'].includes(p.t))&&tabel(q,['IN1','IN2'],(a,b)=>a|b)}],
+ hints:[$t('A NAND with both inputs tied together is a NOT.','Un ȘI-NU cu ambele intrări unite e un NU.'),$t('Invert both inputs, then put them into the third NAND.','Inversează ambele intrări, apoi du-le în al treilea ȘI-NU.')]},
+{id:'x-hol',m:'x-casa',g:'casa',t:$t('The hallway light, from scratch','Lumina de pe hol, de la zero'),
+ th:$t(`<p>All the parts are on the wall, no wire is drawn. The lamp L1 must be controlled from both ends of the hallway.</p>`,`<p>Toate piesele sunt pe perete, niciun fir nu e tras. Lampa L1 trebuie comandată din ambele capete ale holului.</p>`),
+ start:'RT1 mains 0 0 0; Q1 mcb 7 -2 0 In=10; K1 spdt 14 -5 0; K2 spdt 23 -5 2; L1 bulb 30 0 1 R=529 P=100 |',
+ sol:'RT1 mains 0 0 0; Q1 mcb 7 -2 0 In=10; K1 spdt 14 -5 0; K2 spdt 23 -5 2; L1 bulb 30 0 1 R=529 P=100 | RT1.0-Q1.0 Q1.1-K1.0 K1.1-K2.2 K1.2-K2.1 K2.0-L1.0 L1.1-RT1.1',
+ goals:[{t:$t('Each switch changes the lamp, whatever the position of the other','Fiecare întrerupător schimbă lampa, oricum ar sta celălalt'),f:q=>ways(q,['K1','K2'])[0]},{t:$t('When the lamp is off, it is not live','Când lampa e stinsă, nu e sub tensiune'),f:q=>ways(q,['K1','K2']).every(Boolean)},{t:$t('With Q1 off, the lamp is never live','Cu Q1 oprit, lampa nu e niciodată sub tensiune'),f:q=>ways(q,['K1','K2'])[0]&&q.all('mcb').length>0&&[0,1,2,3].every(m=>{const x=q.sim(c=>{setK({K1:m&1,K2:m>>1})(c);c.parts.forEach(p=>{if(p.t==='mcb')p.p.on=false})});return coldL(x,byId(x,'L1'))})}],
+ hints:[$t('The phase goes through Q1 to the common of K1. The common of K2 goes to the lamp.','Faza trece prin Q1 la comunul lui K1. Comunul lui K2 merge la lampă.'),$t('Two wires between K1 and K2, and the neutral straight to the lamp.','Două fire între K1 și K2, iar nulul direct la lampă.')]},
+{id:'x-priza',m:'x-casa',g:'casa',t:$t('A safe socket, from the panel to the wall','O priză sigură, de la tablou la perete'),
+ th:$t(`<p>Build a complete socket circuit: RCD, breaker, 2.5 mm² cable, socket. One value on the bench is wrong for this cable. Correct it.</p>`,`<p>Construiește un circuit de priză complet: diferențial, disjunctor, cablu de 2,5 mm², priză. Una dintre valorile de pe masă nu se potrivește cu acest cablu. Corecteaz-o.</p>`),
+ start:'RT1 mains 0 0 0; QD1 rcd 9 -1 0; Q1 mcb 17 -2 0 In=32; CB1 cab 24 -2 0 S=2.5; PZ1 prz 33 0 0 |',
+ sol:'RT1 mains 0 0 0; QD1 rcd 9 -1 0; Q1 mcb 17 -2 0 In=16; CB1 cab 24 -2 0 S=2.5; PZ1 prz 33 0 0 | RT1.0-QD1.0 RT1.1-QD1.1 QD1.2-Q1.0 Q1.1-CB1.0 CB1.1-PZ1.0 QD1.3-PZ1.1 RT1.2-PZ1.2',
+ goals:[{t:$t('The socket is wired correctly and runs a 2000 W appliance without tripping','Priza e legată corect și duce un aparat de 2000 W fără să sară ceva'),f:q=>{const z=q.all('prz')[0];if(!z||!M230(q)||Engine.socket(q.sim(rearm).s,z.id)!=='ok')return false;const x=q.sim(c=>{rearm(c);const a=Engine.addPart(c,'apl',90,90,0,{P:2000});for(const i of[0,1,2])Engine.connect(c,[a.id,i],[z.id,i])});return loads(x)}},{t:$t('The breaker protects the 2.5 mm² cable','Disjunctorul protejează cablul de 2,5 mm²'),f:q=>q.all('cab').some(k=>k.p.S===2.5)&&guarded(q)},{t:$t('Whoever touches the phase in the socket is saved by the RCD','Cine atinge faza din priză e salvat de diferențial'),f:q=>{const z=q.all('prz')[0];if(!z||!M230(q)||Engine.socket(q.sim(rearm).s,z.id)!=='ok')return false;const x=q.sim(c=>{rearm(c);const o=Engine.addPart(c,'om',90,90,0),g=Engine.addPart(c,'gnd',90,95,0);Engine.connect(c,[o.id,0],[z.id,0]);Engine.connect(c,[o.id,1],[g.id,0])});return x.all('rcd').some(p=>p.broken&&p.p.Idn<=.03)&&x.all('om').every(p=>x.I(p)<5e-4)}}],
+ hints:[$t('L and N go through QD1. PE goes past it, straight to the socket.','L și N trec prin QD1. PE trece pe lângă el, direct la priză.'),$t('2.5 mm² carries 19.5 A, so Q1 can be at most 16 A.','2,5 mm² duc 19,5 A, deci Q1 poate avea cel mult 16 A.')]},
+{id:'x-bucatarie',m:'x-casa',g:'casa',t:$t('Four appliances, two circuits','Patru aparate, două circuite'),
+ th:$t(`<p>In the kitchen, all four appliances may run at once: 2200, 2000, 1500 and 1200 W. You have two 16 A breakers. Only one way of pairing them works. Connect the phases.</p><div class="formula">16 A · 230 V = 3680 W</div>`,`<p>În bucătărie, toate cele patru aparate pot merge deodată: 2200, 2000, 1500 și 1200 W. Ai două disjunctoare de 16 A. O singură împărțire pe perechi e bună. Leagă fazele.</p><div class="formula">16 A · 230 V = 3680 W</div>`),
+ start:'RT1 mains 0 0 0; Q1 mcb 7 -2 0; Q2 mcb 7 -8 0; AP1 apl 24 -15 0 P=2200; AP2 apl 24 -5 0 P=2000; AP3 apl 24 5 0 P=1500; AP4 apl 24 15 0 P=1200 | RT1.0-Q1.0 RT1.0-Q2.0 RT1.1-AP1.1 RT1.1-AP2.1 RT1.1-AP3.1 RT1.1-AP4.1 RT1.2-AP1.2 RT1.2-AP2.2 RT1.2-AP3.2 RT1.2-AP4.2',
+ sol:'RT1 mains 0 0 0; Q1 mcb 7 -2 0; Q2 mcb 7 -8 0; AP1 apl 24 -15 0 P=2200; AP2 apl 24 -5 0 P=2000; AP3 apl 24 5 0 P=1500; AP4 apl 24 15 0 P=1200 | RT1.0-Q1.0 RT1.0-Q2.0 RT1.1-AP1.1 RT1.1-AP2.1 RT1.1-AP3.1 RT1.1-AP4.1 RT1.2-AP1.2 RT1.2-AP2.2 RT1.2-AP3.2 RT1.2-AP4.2 Q2.1-AP1.0 Q2.1-AP4.0 Q1.1-AP2.0 Q1.1-AP3.0',
+ goals:[{t:$t('All four run at the same time','Toate patru merg deodată'),f:q=>q.all('apl').length>3&&loads(q.sim(rearm))},{t:$t('No breaker exceeds its 16 A, and none is bypassed','Niciun disjunctor nu trece de cei 16 A ai lui și niciunul nu e ocolit'),f:q=>{if(q.all('apl').length<4)return false;const x=q.sim(rearm),y=q.sim(c=>{rearm(c);c.parts.forEach(p=>{if(p.t==='mcb')p.p.on=false})}),W=x.all('apl').map(p=>p.p.P).sort((a,b)=>a-b).join();return W==='1200,1500,2000,2200'&&loads(x)&&x.all('mcb').every(p=>p.p.In<=16&&x.I(p)<=p.p.In)&&y.all('apl').every(p=>cold(y,p,0))}}],
+ hints:[$t('Start with the largest: 2200 W leaves 1480 W free on its circuit. Who fits?','Începe cu cel mai mare: 2200 W lasă 1480 W liberi pe circuitul lui. Cine încape?'),$t('2200 + 1200 = 3400 W and 2000 + 1500 = 3500 W.','2200 + 1200 = 3400 W și 2000 + 1500 = 3500 W.')]},
+];
+/* ── ANTRENAMENTUL ── exerciții de calcul cu valori noi de fiecare dată. gen(pick) întoarce întrebarea, răspunsul în unitatea de bază,
+   pașii și, unde se poate, circuitul (src) și cum se citește răspunsul din simulare (get): așa îl verifică testele. */
+const DRILLS=(()=>{
+const F=(v,u)=>Engine.fmt(v,u),R=[100,150,220,330,470,680,1000,2200,4700],V=[3,5,6,9,12,24];
+return[
+{id:'ohm',ref:'ohm',t:$t('Ohm\'s law','Legea lui Ohm'),gen:k=>{const U=k(V),r=k(R);return{u:'A',a:U/r,q:$t(`A resistor of ${F(r,'Ω')} is connected to ${F(U,'V')}. What current flows?`,`O rezistență de ${F(r,'Ω')} e legată la ${F(U,'V')}. Ce curent trece?`),
+  steps:['I = U / R',`I = ${U} / ${r} = <b>${F(U/r,'A')}</b>`],src:`E1 bat 0 0 3 V=${U}; R1 res 9 0 1 R=${r} | E1.1-R1.0 R1.1-E1.0`,get:s=>s.I.R1}}},
+{id:'serie',ref:'serie',t:$t('Series','Serie'),gen:k=>{const U=k(V),a=k(R),b=k(R);return{u:'V',a:U*b/(a+b),q:$t(`R1 = ${F(a,'Ω')} and R2 = ${F(b,'Ω')} are in series on ${F(U,'V')}. What is the voltage across R2?`,`R1 = ${F(a,'Ω')} și R2 = ${F(b,'Ω')} sunt în serie la ${F(U,'V')}. Ce tensiune e pe R2?`),
+  steps:[`R = R1 + R2 = ${F(a+b,'Ω')}`,`I = U / R = ${F(U/(a+b),'A')}`,`U2 = I · R2 = <b>${F(U*b/(a+b),'V')}</b>`],src:`E1 bat 0 0 3 V=${U}; R1 res 6 -4 0 R=${a}; R2 res 12 0 1 R=${b} | E1.1-R1.0 R1.1-R2.0 R2.1-E1.0`,get:s=>s.U.R2}}},
+{id:'paralel',ref:'req-paralel',t:$t('Parallel','Paralel'),gen:k=>{const U=k(V),a=k(R),b=k(R),r=a*b/(a+b);return{u:'Ω',a:r,q:$t(`R1 = ${F(a,'Ω')} and R2 = ${F(b,'Ω')} are in parallel. What is the equivalent resistance?`,`R1 = ${F(a,'Ω')} și R2 = ${F(b,'Ω')} sunt în paralel. Care e rezistența echivalentă?`),
+  steps:['R = R1 · R2 / (R1 + R2)',`R = ${a} · ${b} / ${a+b} = <b>${F(r,'Ω')}</b>`,$t('Check: it must be smaller than the smaller of the two.','Verificare: trebuie să fie mai mică decât cea mai mică dintre ele.')],src:`E1 bat 0 0 3 V=${U}; R1 res 9 0 1 R=${a}; R2 res 16 0 1 R=${b} | E1.1-R1.0 R1.1-E1.0 R2.0-R1.0 R2.1-R1.1`,get:s=>U/s.I.E1}}},
+{id:'putere',ref:'putere',t:$t('Power','Putere'),gen:k=>{const U=k(V),r=k([10,15,22,33,47,68,100]);return{u:'W',a:U*U/r,q:$t(`A resistor of ${F(r,'Ω')} is connected to ${F(U,'V')}. How much power does it turn into heat?`,`O rezistență de ${F(r,'Ω')} e legată la ${F(U,'V')}. Ce putere transformă în căldură?`),
+  steps:[`I = U / R = ${F(U/r,'A')}`,`P = U · I = <b>${F(U*U/r,'W')}</b>`],src:`E1 bat 0 0 3 V=${U}; R1 res 9 0 1 R=${r} | E1.1-R1.0 R1.1-E1.0`,get:s=>s.P.R1}}},
+{id:'led',ref:'led',t:$t('Resistor for an LED','Rezistența LED-ului'),gen:k=>{const U=k([5,9,12,24]),c=k(['rosu','verde','albastru','alb']),d=Engine.LED[c],mA=k([5,10,15,20]),r=(U-d.Vf)/(mA/1000);return{u:'Ω',a:r,tol:.05,q:$t(`A ${d.n} LED (${F(d.Vf,'V')}) must glow at ${mA} mA from ${F(U,'V')}. What resistor does it need?`,`Un LED ${d.n} (${F(d.Vf,'V')}) trebuie să lumineze cu ${mA} mA de la ${F(U,'V')}. Ce rezistență îi trebuie?`),
+  steps:[$t(`The resistor takes ${F(U,'V')} − ${F(d.Vf,'V')} = ${F(U-d.Vf,'V')}`,`Rezistența preia ${F(U,'V')} − ${F(d.Vf,'V')} = ${F(U-d.Vf,'V')}`),`R = ${F(U-d.Vf,'V')} / ${mA} mA = <b>${F(r,'Ω')}</b>`],src:`E1 bat 0 0 3 V=${U}; R1 res 6 -4 0 R=${Math.round(r)}; D1 led 12 0 1 col=${c} | E1.1-R1.0 R1.1-D1.0 D1.1-E1.0`,hide:1}}},
+{id:'tau',ref:'tau',t:$t('Time constant','Constanta de timp'),gen:k=>{const r=k([1000,2200,4700,10000,22000,47000,100000]),C=k([1e-6,4.7e-6,1e-5,4.7e-5,1e-4,4.7e-4]);return{u:'s',a:r*C,q:$t(`C = ${F(C,'F')} charges through R = ${F(r,'Ω')}. How long is τ?`,`C = ${F(C,'F')} se încarcă prin R = ${F(r,'Ω')}. Cât e τ?`),
+  steps:['τ = R · C',$t('Shortcut: kΩ · µF = ms','Scurtătură: kΩ · µF = ms'),`${F(r/1000,'')} · ${F(C*1e6,'')} = ${r*C<.9995&&r*C>=.001?'':F(r*C*1000,'')+' ms = '}<b>${F(r*C,'s')}</b>`],src:`E1 bat 0 0 3 V=9; R1 res 6 -4 0 R=${r}; C1 cap 12 0 1 C=${C} | E1.1-R1.0 R1.1-C1.0 C1.1-E1.0`,tau:1}}},
+{id:'umplut',ref:'tau',t:$t('How full is the capacitor','Cât de plin e condensatorul'),gen:k=>{const U=k([5,9,10,12]),T=k([.1,.5,1,2]),n=k([1,2,3]),p=[.632,.865,.95][n-1];return{u:'V',a:U*(1-Math.exp(-n)),q:$t(`An empty capacitor charges from ${F(U,'V')} with τ = ${F(T,'s')}. What voltage does it have after ${F(n*T,'s')}?`,`Un condensator gol se încarcă de la ${F(U,'V')}, cu τ = ${F(T,'s')}. Ce tensiune are după ${F(n*T,'s')}?`),
+  steps:[`${F(n*T,'s')} / ${F(T,'s')} = ${n}τ`,$t('In every τ, 63% of the distance still left is covered: 1τ → 63%, 2τ → 86%, 3τ → 95%.','În fiecare τ se parcurge 63% din distanța rămasă: 1τ → 63%, 2τ → 86%, 3τ → 95%.'),`${Math.floor(p*100)}% · ${F(U,'V')} ≈ <b>${F(U*(1-Math.exp(-n)),'V')}</b>`]}}},
+{id:'aparat',ref:'incarcare',t:$t('Current at 230 V','Curentul la 230 V'),gen:k=>{const a=k([60,100,800,1000,1500]),b=k([1200,1800,2000,2200]),I=(a+b)/230;return{u:'A',a:I,q:$t(`On the same circuit run an appliance of ${a} W and one of ${b} W. What current flows through the breaker?`,`Pe același circuit merg un aparat de ${a} W și unul de ${b} W. Ce curent trece prin disjunctor?`),
+  steps:[`P = ${a} + ${b} = ${a+b} W`,`I = P / 230 V = <b>${F(I,'A')}</b>`,I>16?$t('That is over 16 A: they need two circuits.','E peste 16 A: au nevoie de două circuite.'):I>10?$t('A 16 A breaker holds, a 10 A one doesn\'t.','Un disjunctor de 16 A ține, unul de 10 A nu.'):$t('Even a 10 A breaker holds.','Ține și un disjunctor de 10 A.')],src:`RT1 mains 0 0 0; Q1 mcb 7 -2 0 In=32; AP1 apl 18 -5 0 P=${a}; AP2 apl 18 5 0 P=${b} | RT1.0-Q1.0 Q1.1-AP1.0 Q1.1-AP2.0 RT1.1-AP1.1 RT1.1-AP2.1 RT1.2-AP1.2 RT1.2-AP2.2`,get:s=>Math.abs(s.I.Q1)}}},
+{id:'energie',ref:'putere',t:$t('Energy used','Energia consumată'),gen:k=>{const P=k([40,100,150,800,1500,2000]),h=k([.5,1,2,3,5,8]),z=k([1,7,30]),E=P*h*z/1000;return{u:'kWh',a:E,q:$t(`An appliance of ${P} W runs ${h} h a day. How many kWh does it use in ${z} ${z>1?'days':'day'}?`,`Un aparat de ${P} W merge ${String(h).replace('.',',')} h pe zi. Câți kWh consumă în ${z===1?'o zi':z===30?'30 de zile':z+' zile'}?`),
+  steps:['E = P · t',`${F(P/1000,'')} kW · ${F(h*z,'')} h = <b>${F(E,'')} kWh</b>`]}}},
+];})();
+const checkDrill=(d,txt)=>{const v=Engine.parse(d.u==='kWh'?txt.replace(/\s*kwh$/i,''):txt);if(v===null)return'bad';const ok=x=>Math.abs(x-d.a)<=d.a*(d.tol||.03);return ok(v)?'ok':[1e3,1e-3,1e6,1e-6].some(m=>ok(v*m))?'unit':'no'};
 </script>
 <script id="theory">
 /* ═══ TEORIA ═══ o pagină pentru fiecare lecție, afișată în popup-ul „Teorie”.
@@ -1910,13 +2277,105 @@ function dig(rows,cap){
   const n=rows[0][1].length,w=440/n,H=rows.length*40+8;
   return fig(`<svg class="plot" viewBox="0 0 520 ${H}" role="img" aria-label="${(cap||'').replace(/[*"]/g,'')}">${Array.from({length:n+1},(_,i)=>`<path class="gr" d="M${66+i*w} 4V${H-4}"/>`).join('')}${rows.map(([nm,b],i)=>{const y=q=>i*40+(q==='1'?12:36);let d=`M66 ${y(b[0])}`;[...b].forEach((q,k)=>{d+=`V${y(q)}H${+(66+(k+1)*w).toFixed(1)}`});return`<text x="56" y="${i*40+29}" text-anchor="end">${nm}</text><path class="cv s${i%3+1}" d="${d}"/>`}).join('')}</svg>`,cap);
 }
-const html=id=>S[id]?page($t(S[id].en,S[id].ro),S[id].figs):'';
-function page(src,figs=[]){
+// Literele care apar doar în teorie. Restul se iau din LEGEND, aceeași listă ca în lecție.
+const TLEG={
+putere:$t(`R|the resistance of the part, in ohms.`,`R|rezistența piesei, în ohmi.`),
+serie:$t(`U|the voltage of the source, in volts.
+U₁, U₂|the voltage across each part. Together they make up U.`,`U|tensiunea sursei, în volți.
+U₁, U₂|tensiunea de pe fiecare piesă. Împreună fac U.`),
+'req-serie':$t(`R_eq|the equivalent resistance: a single resistor that would replace them all, in ohms.
+U|the voltage of the battery, in volts.
+I|the total current delivered by the battery, in amps.`,`R_ech|rezistența echivalentă: una singură, care le-ar înlocui pe toate, în ohmi.
+U|tensiunea bateriei, în volți.
+I|curentul total livrat de baterie, în amperi.`),
+kcl:$t(`I_in|all the currents that enter the node, added up, in amps.
+I_out|all the currents that leave it, added up.`,`I_intră|toți curenții care intră în nod, adunați, în amperi.
+I_iese|toți curenții care ies din el, adunați.`),
+siguranta:$t(`I_normal|the current when everything works well, in amps.
+I_fuse|the limit written on the fuse.
+I_fault|the current when the fault appears.`,`I_normal|curentul când totul merge bine, în amperi.
+I_siguranță|limita scrisă pe siguranță.
+I_defect|curentul când apare defectul.`),
+interna:$t(`R|the resistance of the load, in ohms: here, R1.`,`R|rezistența consumatorului, în ohmi: aici, R1.`),
+punte:$t(`R₁, R₂|the two resistors of the first divider, in ohms.
+R₃, R₄|the two resistors of the second divider.`,`R₁, R₂|cele două rezistențe ale primului divizor, în ohmi.
+R₃, R₄|cele două rezistențe ale celui de-al doilea.`),
+blitz:$t(`P|the power, in watts: how strong the flash is.
+E|the energy stored in the capacitor, in joules (J).
+t|the time in which you release it, in seconds.`,`P|puterea, în wați: cât de tare e fulgerul.
+E|energia adunată în condensator, în jouli (J).
+t|timpul în care o eliberezi, în secunde.`),
+bobina:$t(`u|the voltage across the inductor, in volts.
+Δi|“delta i”: how much the current changes, in amps.
+Δt|“delta t”: in how much time it changes, in seconds.`,`u|tensiunea de pe bobină, în volți.
+Δi|„delta i”: cu cât se schimbă curentul, în amperi.
+Δt|„delta t”: în cât timp se schimbă, în secunde.`),
+scanteie:$t(`U_peak|the voltage that appears at the moment of opening, in volts.
+I|the current that was flowing through the inductor, in amps.
+R_path|the resistance of the path left for the current, in ohms.`,`U_vârf|tensiunea care apare în clipa deschiderii, în volți.
+I|curentul care trecea prin bobină, în amperi.
+R_drum|rezistența drumului rămas pentru curent, în ohmi.`),
+reactanta:$t(`Z|the impedance: how much the whole circuit opposes the current, in ohms.
+R|the resistance, in ohms: here, that of the bulb.
+X|the reactance calculated above, in ohms.`,`Z|impedanța: cât se opune tot circuitul, în ohmi.
+R|rezistența, în ohmi: aici, a becului.
+X|reactanța calculată mai sus, în ohmi.`),
+rezonanta:$t(`Z|the impedance: how much the whole circuit opposes the current, in ohms.
+R|the resistance of R1, in ohms.
+X_L|the reactance of the inductor, in ohms. It grows with the frequency.
+X_C|the reactance of the capacitor, in ohms. It falls with the frequency.`,`Z|impedanța: cât se opune tot circuitul, în ohmi.
+R|rezistența lui R1, în ohmi.
+X_L|reactanța bobinei, în ohmi. Crește cu frecvența.
+X_C|reactanța condensatorului, în ohmi. Scade cu frecvența.`),
+zener:$t(`I_R1|the current through the series resistor, in amps.
+I_zener|the part that goes through the Zener diode.
+I_load|the part that goes to the load.`,`I_R1|curentul prin rezistența din serie, în amperi.
+I_zener|partea care trece prin dioda Zener.
+I_sarcină|partea care ajunge la consumator.`),
+comparator:$t(`U_out|the voltage at the output, in volts. It can't exceed the supply.
+U_plus|the voltage at the + input.
+U_minus|the voltage at the − input.`,`U_ieșire|tensiunea la ieșire, în volți. Nu poate depăși alimentarea.
+U_plus|tensiunea la intrarea +.
+U_minus|tensiunea la intrarea −.`),
+nand:$t(`A, B|the two inputs, each 0 or 1. Here + reads “OR” and · reads “AND”.`,`A, B|cele două intrări, fiecare 0 sau 1. Aici + se citește „SAU”, iar · se citește „ȘI”.`),
+vot:$t(`Y|the result of the vote, 0 or 1.
+A, B, C|the three votes, each 0 or 1. Here + reads “OR” and · reads “AND”.`,`Y|rezultatul votului, 0 sau 1.
+A, B, C|cele trei voturi, fiecare 0 sau 1. Aici + se citește „SAU”, iar · se citește „ȘI”.`),
+'divizor-f':$t(`f_out|the frequency at the output, in hertz.
+f_in|the frequency of the clock, in hertz.
+n|how many flip-flops you put in a row. 2ⁿ is 2 multiplied by itself n times.`,`f_ieșire|frecvența la ieșire, în hertzi.
+f_intrare|frecvența ceasului, în hertzi.
+n|câte bistabile pui la rând. 2ⁿ e 2 înmulțit cu el însuși de n ori.`),
+zecimal:$t(`N|how many digits you want to count: 10 for 0 to 9.`,`N|câte cifre vrei să numeri: 10 pentru 0–9.`),
+soc:$t(`U|the voltage touched, in volts.
+R_body|the resistance of the body, in ohms: 1500 Ω in the simulation.`,`U|tensiunea atinsă, în volți.
+R_corp|rezistența corpului, în ohmi: 1500 Ω în simulare.`),
+trifazat:$t(`U_LL|the voltage between two phases (line to line), in volts.
+U_LN|the voltage between one phase and neutral: 230 V.`,`U_LL|tensiunea dintre două faze, în volți.
+U_LN|tensiunea dintre o fază și nul: 230 V.`),
+disjunctor:$t(`I_n|the rated current: the number written on the breaker, in amps. B16 means 16 A.`,`I_n|curentul nominal: numărul scris pe disjunctor, în amperi. B16 înseamnă 16 A.`),
+incarcare:$t(`U|the voltage of the mains, in volts.`,`U|tensiunea rețelei, în volți.`),
+plita:$t(`I|the current drawn by the hob, in amps. It comes out of the calculation.
+P|its power, in watts: it is written next to AP1 and, on a real one, on its label.
+U|the voltage of the mains: 230 V.`,`I|curentul consumat de plită, în amperi. Iese din calcul.
+P|puterea ei, în wați: e scrisă lângă AP1, iar la una reală, pe etichetă.
+U|tensiunea rețelei: 230 V.`),
+diferential:$t(`I_L|the current that leaves on the phase, in amps.
+I_N|the current that comes back on the neutral.`,`I_L|curentul care pleacă pe fază, în amperi.
+I_N|curentul care se întoarce pe nul.`),
+saredif:$t(`I|the leakage current. 230 V is the mains voltage and 4600 Ω the resistance of the damaged insulation.`,`I|curentul de scurgere. 230 V e tensiunea rețelei, iar 4600 Ω e rezistența izolației stricate.`),
+};
+// Simbolurile dintr-o formulă: o literă, eventual cu cifră sau indice. Cuvintele nu se pun.
+const symsOf=f=>(f.match(/(?<![\p{L}_])Δ?\p{L}[₀₁₂₃₄\d]*(?:_[\p{L}\d]+)?(?!\p{L})/gu)||[]).map(x=>x==='ⁿ'?'n':x);
+// Rândurile care explică formula, fără cele deja scrise mai sus pe aceeași pagină.
+const explainSyms=(id,f,seen)=>{const S=symsOf(f),rows=[LEGEND[id],TLEG[id]].filter(Boolean).flatMap(t=>t.split('\n')).filter(r=>!seen.has(r)&&r.split('|')[0].split(', ').some(x=>S.includes(x)));rows.forEach(r=>seen.add(r));return legendHtml(rows)};
+const html=id=>S[id]?page($t(S[id].en,S[id].ro),S[id].figs,id):'';
+function page(src,figs=[],id=''){const seen=new Set();
   let out='',list='';const close=()=>{if(list)out+=`</${list}>`;list=''},open=t=>{if(list!==t){close();out+=t==='table'?'<table class="tbl">':`<${t}>`;list=t;return true}};
   for(const l of src.trim().split('\n')){const k=l[0],x=inl(l.slice(2));
     if(k==='-'){open('ul');out+=`<li>${x}</li>`}else if(k==='>'){open('ol');out+=`<li>${x}</li>`}
     else if(k==='|'){const h=open('table')?'th':'td';out+=`<tr>${l.slice(1,-1).split('|').map(c=>`<${h}>${inl(c)}</${h}>`).join('')}</tr>`}
-    else{close();out+=k==='#'?`<h3>${x}</h3>`:k==='$'?`<div class="formula">${x}</div>`:k==='!'?`<div class="tip trap"><b>${$t('Pitfall.','Capcană.')}</b> ${x}</div>`:k==='='?`<div class="keep"><b>${$t('Remember','De reținut')}</b> ${x}</div>`:k==='['?figs[l.match(/\d+/)[0]-1]:`<p>${inl(l)}</p>`}}
+    else{close();out+=k==='#'?`<h3>${x}</h3>`:k==='$'?`<div class="formula">${x}</div>`+explainSyms(id,l.slice(2),seen):k==='!'?`<div class="tip trap"><b>${$t('Pitfall.','Capcană.')}</b> ${x}</div>`:k==='='?`<div class="keep"><b>${$t('Remember','De reținut')}</b> ${x}</div>`:k==='['?figs[l.match(/\d+/)[0]-1]:`<p>${inl(l)}</p>`}}
   close();return out;
 }
 const pi=Math.PI,sin=Math.sin,exp=Math.exp;
@@ -2761,6 +3220,53 @@ T('defecte',[],
 = Întâi scurtcircuitul, apoi drumurile întrerupte, apoi polaritatea.`);
 
 /* ── 6. condensatoare și bobine ── */
+// Vase comunicante: bateria e rezervorul mare, cu nivel constant; condensatorul se umple până la același nivel.
+const tanks=()=>{const T=(x,h,k)=>`<rect x="${x}" y="${110-90*h}" width="46" height="${90*h}" fill="var(--s2)" opacity=".55"/><path d="M${x} 14V110H${x+46}V14" fill="none" stroke="var(--muted)" stroke-width="2.5"/><text x="${x+23}" y="128" text-anchor="middle">${k}</text>`;
+  return fig(`<svg class="plot" viewBox="0 0 600 160" role="img" aria-label="${$t('A tank filling to the level of another','Un rezervor care se umple până la nivelul altuia')}">`+[[0,$t('empty: strong flow','gol: curge tare'),5],[.6,$t('half way: weaker flow','pe drum: curge mai slab'),2.5],[1,$t('full: no flow','plin: nu mai curge'),0]].map(([h,t,w],i)=>`<g transform="translate(${20+200*i} 0)">${T(0,1,'E1')}${T(108,h,'C1')}<path d="M46 104H108" stroke="var(--muted)" stroke-width="8"/>${w?`<path d="M54 92H96M88 86L97 92L88 98" fill="none" stroke="var(--s1)" stroke-width="${w}"/>`:''}<text x="77" y="150" text-anchor="middle">${t}</text></g>`).join('')+'</svg>',$t('The battery is the large tank, whose level never changes. The capacitor fills up to the same level, then the flow stops.','Bateria e rezervorul mare, al cărui nivel nu se schimbă. Condensatorul se umple până la același nivel, apoi curgerea se oprește.'))};
+T('umplere',[tanks()],
+`A capacitor stores a small amount of electricity and gives it back. It isn't a battery: it makes nothing, it only holds what was put into it.
+[1]
+# Translating from water
+|Water|Electricity|
+|the level in the tank|the voltage, in volts|
+|the flow through the pipe|the current, in amps|
+|the width of the tank|the capacitance C, in farads|
+|a narrow pipe|a large resistance R|
+# What happens in the lesson
+- *At first* C1 is empty. The difference between it and the battery is large: 9 V against 0 V. A lot of current flows and the bulb is bright.
+- *On the way* C1 rises to 3 V, 6 V, 8 V. The difference shrinks, so the current and the light shrink too.
+- *At the end* C1 has 9 V, like the battery. No difference, no current, no light.
+- *In the other position* C1 has 9 V and nothing opposes it. It pushes the current back through the bulb until it is empty.
+# Where you meet it
+In the light of a device that fades slowly after you unplug it, in a camera flash, in every phone charger.
+# How to approach the mission
+> Click K1 once and look only at the bulb.
+> Wait until it goes out. Look at the voltage of C1: it is close to 9 V.
+> Click K1 again. The battery is no longer in the loop, yet the bulb lights up.
+! “Full” doesn't mean that the current goes through the capacitor. Between its plates there is an insulator. The current only fills one side and empties the other.
+= Current flows only while the capacitor fills or empties. Full or empty, it stands still.`,
+`Un condensator adună puțină electricitate și o dă înapoi. Nu e o baterie: nu produce nimic, doar ține ce s-a pus în el.
+[1]
+# Traducerea din apă
+|Apa|Electricitatea|
+|nivelul din rezervor|tensiunea, în volți|
+|cât curge prin țeavă|curentul, în amperi|
+|lățimea rezervorului|capacitatea C, în farazi|
+|o țeavă îngustă|o rezistență R mare|
+# Ce se întâmplă în lecție
+- *La început* C1 e gol. Diferența dintre el și baterie e mare: 9 V față de 0 V. Trece mult curent și becul luminează tare.
+- *Pe drum* C1 urcă la 3 V, 6 V, 8 V. Diferența scade, deci scad și curentul, și lumina.
+- *La final* C1 are 9 V, ca bateria. Fără diferență, fără curent, fără lumină.
+- *În cealaltă poziție* C1 are 9 V și nu i se opune nimic. Împinge curentul înapoi prin bec până se golește.
+# Unde îl întâlnești
+La beculețul unui aparat care se stinge încet după ce îl scoți din priză, la blitz, în orice încărcător de telefon.
+# Cum abordezi misiunea
+> Dă un click pe K1 și uită-te doar la bec.
+> Așteaptă până se stinge. Uită-te la tensiunea lui C1: e aproape de 9 V.
+> Dă încă un click pe K1. Bateria nu mai e în buclă, dar becul se aprinde.
+! „Plin” nu înseamnă că trece curent prin condensator. Între plăcile lui e un izolator. Curentul doar umple o parte și o golește pe cealaltă.
+= Curentul curge doar cât timp condensatorul se umple sau se golește. Plin sau gol, stă pe loc.`);
+
 T('rezervor',[plot({x:[0,6],y:[0,1.05],c:[[t=>1-exp(-t),$t('voltage','tensiunea')],[t=>exp(-t),$t('current','curentul')]],xt:[[0,'0'],[1,'1 s'],[2,'2 s'],[3,'3 s'],[4,'4 s'],[5,'5 s']],yt:[[0,'0'],[.5,'50%'],[1,'100%']],xl:$t('time','timp')},$t('Charging through a resistor: the voltage rises while the current dies out.','Încărcarea printr-o rezistență: tensiunea urcă, iar curentul se stinge.'))],
 `Two metal plates, very close together, with an insulator between them. The battery pulls electrons from one plate and piles them onto the other. The plates end up with opposite charges, and between them appears a voltage.
 $ Q = C · U
@@ -3681,8 +4187,8 @@ E ca atunci când ții mașina pe mijlocul benzii: vezi o abatere și o corectez
 - Intrările au *aceeași tensiune*.
 - În intrări *nu intră curent*.
 # De la reguli la formulă
-Intrarea − stă la U_in. E totodată ieșirea divizorului R2–R1, deci U_in = U_out · R1 / (R1 + R2). Întors:
-$ U_out = U_in · (1 + R2 / R1)
+Intrarea − stă la U_intrare. E totodată ieșirea divizorului R2–R1, deci U_intrare = U_ieșire · R1 / (R1 + R2). Întors:
+$ U_ieșire = U_intrare · (1 + R2 / R1)
 [2]
 # Cum abordezi misiunea
 > Amplificarea dorită: 5 V / 1 V = 5.
@@ -3716,17 +4222,17 @@ Think of a plank with its pivot at the virtual ground. The input pushes one arm 
 `Intrarea + e legată la masă, deci e la 0 V. Reacția face intrarea − egală cu ea. Așadar, *și* intrarea − e la 0 V, deși niciun fir nu o leagă la masă. Aceasta e o *masă virtuală*.
 [1]
 # Urmărește curentul
-- Pe R1 stă U_in − 0, deci I = U_in / R1.
+- Pe R1 stă U_intrare − 0, deci I = U_intrare / R1.
 - Intrarea amplificatorului nu ia nimic, deci *același* I continuă prin R2.
 - R2 pornește de la 0 V, deci ieșirea e 0 − I · R2.
-$ U_out = − U_in · R2 / R1
+$ U_ieșire = − U_intrare · R2 / R1
 # Un balansoar
 Imaginează-ți o scândură cu pivotul în masa virtuală. Intrarea împinge un braț (R1) în sus; celălalt braț (R2) coboară. Cu cât al doilea braț e mai lung, cu atât mișcarea e mai mare.
 # Comparat cu cel neinversor
 ||Neinversor|Inversor|
 |amplificare|1 + R2 / R1|−R2 / R1|
 |sub 1?|imposibil|posibil|
-|sursa dă|niciun curent|U_in / R1|
+|sursa dă|niciun curent|U_intrare / R1|
 |bun pentru|senzori slabi|amestecat semnale|
 # Cum abordezi misiunea
 > Fără o legătură de la ieșire la intrarea − nu există reacție, iar ieșirea stă la o extremă.
@@ -4932,6 +5438,46 @@ Cablurile lungi pierd tensiune pe drum. La 20 m, 2,5 mm² și 15 A se pierd circ
 ! „Sare prea des, pun unul mai mare” e felul în care încep incendiile electrice. Disjunctorul se alege după cablu, nu după aparate.
 = Consumatori ≤ disjunctor ≤ cablu.`);
 
+T('plita',[cir('RT1 mains 0 0 0; Q1 mcb 7 -2 0 In=32; CB1 cab 14 -2 0 S=6; AP1 apl 24 0 0 P=7000 | RT1.0-Q1.0 Q1.1-CB1.0 CB1.1-AP1.0 RT1.1-AP1.1 RT1.2-AP1.2',$t('One circuit, one appliance: breaker, cable and load match each other.','Un circuit, un aparat: disjunctorul, cablul și sarcina se potrivesc.'))],
+`A few appliances draw so much that they need a circuit of their own: the hob, the oven, the instantaneous water heater, the electric car.
+$ I = P / U
+[1]
+# Always in the same order
+|Step|Question|Hob of 7000 W|
+|1|What current does it draw?|7000 / 230 ≈ 30 A|
+|2|What breaker holds it?|32 A|
+|3|What cable survives that breaker?|6 mm² (34 A in a wall)|
+The current decides the breaker and the breaker decides the cable. Never the other way round.
+# One phase or more
+Many hobs can be connected to one phase or to several. With the same power split over three phases, each wire carries less and the cable can be thinner. The diagram under the hob or in its manual shows the bridges for each case.
+# Hob and socket
+An ordinary socket is made for at most 16 A, about 3680 W. A large hob is connected to a terminal box, not to a socket. Small hobs with a plug from the factory are an exception: the manual says so.
+# How to approach the mission
+> Select AP1 and read the power. Divide by 230 V.
+> Set Q1 to the first size above that current.
+> Set CB1 to the first section whose I_z is above Q1.
+! The circuit of a hob is work for an authorised electrician. A wrong bridge at three phases puts 400 V where there should be 230 V.
+= Current, then breaker, then cable. A large appliance gets its own circuit.`,
+`Câteva aparate consumă atât de mult, încât le trebuie un circuit doar al lor: plita, cuptorul, boilerul instant, mașina electrică.
+$ I = P / U
+[1]
+# Mereu în aceeași ordine
+|Pas|Întrebare|Plită de 7000 W|
+|1|Ce curent consumă?|7000 / 230 ≈ 30 A|
+|2|Ce disjunctor îl ține?|32 A|
+|3|Ce cablu rezistă la acel disjunctor?|6 mm² (34 A în perete)|
+Curentul hotărăște disjunctorul, iar disjunctorul hotărăște cablul. Niciodată invers.
+# O fază sau mai multe
+Multe plite se pot lega la o fază sau la mai multe. Cu aceeași putere împărțită pe trei faze, fiecare fir duce mai puțin, iar cablul poate fi mai subțire. Schema de sub plită sau din manual arată punțile pentru fiecare caz.
+# Plita și priza
+O priză obișnuită e făcută pentru cel mult 16 A, circa 3680 W. O plită mare se leagă într-o cutie cu borne, nu la priză. Excepție fac plitele mici, cu ștecher din fabrică: scrie în manual.
+# Cum abordezi misiunea
+> Selectează AP1 și citește puterea. Împarte la 230 V.
+> Pune Q1 pe prima treaptă de peste acel curent.
+> Pune CB1 pe prima secțiune cu I_z peste Q1.
+! Circuitul plitei e treaba unui electrician autorizat. O punte greșită la trei faze pune 400 V unde trebuie 230 V.
+= Curentul, apoi disjunctorul, apoi cablul. Un aparat mare primește circuitul lui.`);
+
 T('pamantare',[cir('RT1 mains 0 0 0; Q1 mcb 8 -2 0; AP1 apl 20 0 0 P=2000 def=true | RT1.0-Q1.0 Q1.1-AP1.0 RT1.1-AP1.1 RT1.2-AP1.2',$t('The phase touches the case. Through PE the current is huge, so the breaker opens.','Faza atinge carcasa. Prin PE curentul e uriaș, deci disjunctorul se deschide.'))],
 `Appliances with a metal case (class I) have three wires, and the third is tied to the case. Those with a double-insulated plastic case (class II, the symbol with two squares) have only two, and they don't need earth.
 [1]
@@ -5711,7 +6257,7 @@ Sigiliile contorului și tot ce e înaintea lui țin de distribuitor. Nimeni alt
 const REFS=Object.fromEntries(`intrerupator:primul scurt:primul schema:primul,intrerupator masoara:primul ohm:masoara putere:ohm led:ohm polaritate:led
 serie:ohm,masoara paralel:ohm,serie req-serie:serie,ohm req-paralel:paralel,ohm mixt:req-serie,req-paralel kcl:paralel,masoara kvl:serie,ohm divizor:serie,kvl pot:divizor sarcina:divizor,req-paralel
 siguranta:ohm,paralel,kcl scara:intrerupator interna:kvl,putere punte:divizor defecte:scurt,polaritate,paralel
-rezervor:ohm,intrerupator tau:rezervor blitz:tau,rezervor stingere:tau,led,paralel cond-paralel:tau,rezervor bobina:tau,ohm scanteie:bobina
+umplere:primul,intrerupator rezervor:umplere,ohm tau:rezervor blitz:tau,rezervor stingere:tau,led,paralel cond-paralel:tau,rezervor bobina:tau,ohm scanteie:bobina
 alternativ:putere reactanta:rezervor,alternativ trece-jos:divizor,reactanta trece-sus:trece-jos,reactanta rezonanta:reactanta,bobina
 dioda:polaritate,led redresor:dioda,alternativ punte-dio:redresor,dioda filtraj:punte-dio,stingere zener:dioda,ohm,sarcina volant:scanteie,dioda
 npn:ohm,led beta:npn,ohm temporizator:npn,tau pnp:npn mosfet:npn,ohm comparator:divizor,pot neinversor:divizor,comparator inversor:neinversor,ohm oscilator:comparator,tau
@@ -5719,13 +6265,15 @@ biti:pot,masoara poarta-si:biti poarta-sau:poarta-si,biti pulldown:biti,ohm cent
 latch:poarta-sau,centura bistabil:latch divizor-f:bistabil numara4:divizor-f,bistabil numarator:numara4 zecimal:numarator,poarta-si registru:bistabil
 astabil:tau,comparator,latch monostabil:astabil,tau cronometru:astabil,numarator,zecimal
 faza:primul,alternativ masoara230:faza,masoara priza:faza,masoara230 soc:faza,ohm trifazat:alternativ,faza
-disjunctor:siguranta,faza incarcare:disjunctor,putere,paralel cablu:incarcare,disjunctor pamantare:soc,disjunctor diferential:soc,pamantare,kcl tabloul:diferential,cablu,disjunctor
+disjunctor:siguranta,faza incarcare:disjunctor,putere,paralel cablu:incarcare,disjunctor plita:cablu,incarcare pamantare:soc,disjunctor diferential:soc,pamantare,kcl tabloul:diferential,cablu,disjunctor
 pefaza:soc,intrerupator dublu:pefaza,paralel capscara:pefaza,scara capcruce:capscara doza:pefaza,priza camera:pefaza,priza,doza
-prizamoarta:masoara230,doza nulrupt:prizamoarta,faza saredisj:disjunctor,incarcare saredif:diferential,saredisj borna:putere,prizamoarta inlocuire:soc,pefaza vizita:nulrupt,saredif,cablu`.split(/\s+/).map(l=>{const[a,b]=l.split(':');return[a,b.split(',')]}));
+prizamoarta:masoara230,doza nulrupt:prizamoarta,faza saredisj:disjunctor,incarcare saredif:diferential,saredisj borna:putere,prizamoarta inlocuire:soc,pefaza vizita:nulrupt,saredif,cablu
+x-becuri:intrerupator,paralel x-150:req-paralel,req-serie x-led:led,ohm x-cinci:divizor x-tau:tau x-viteze:blitz,tau x-invers:dioda x-si3:poarta-si x-sau:nand,poarta-sau
+x-hol:capscara,pefaza x-priza:diferential,cablu,priza x-bucatarie:incarcare`.split(/\s+/).map(l=>{const[a,b]=l.split(':');return[a,b.split(',')]}));
 const refs=id=>REFS[id]||[];
 // Pe scurt: prima formulă și rândul „De reținut” al unei pagini.
 const brief=id=>{const L=$t(S[id].en,S[id].ro).split('\n'),g=k=>inl(L.find(l=>l.startsWith(k+' '))?.slice(2)||'');return{f:g('$'),keep:g('=')}};
-return{ids:Object.keys(S),html,src:S,refs,brief,sheets:SHEETS,sheet:id=>{const s=SHEETS.find(x=>x.id===id)||SHEETS[0];return page($t(s.en,s.ro))}};
+return{ids:Object.keys(S),symsOf,TLEG,html,src:S,refs,brief,sheets:SHEETS,sheet:id=>{const s=SHEETS.find(x=>x.id===id)||SHEETS[0];return page($t(s.en,s.ro))}};
 })();
 </script>
 <script id="app-js">
@@ -5744,14 +6292,14 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 // Textele statice din HTML: engleza e scrisă în pagină, româna vine din atributele data-ro*.
 document.documentElement.lang=LANG;
 if(LANG==='ro'){for(const e of document.querySelectorAll('[data-ro]'))e.innerHTML=e.dataset.ro;for(const a of['title','aria-label'])for(const e of document.querySelectorAll(`[data-ro-${a}]`))e.setAttribute(a,e.getAttribute('data-ro-'+a))}
-let mem={done:{},circ:{},quiz:{},cur:'primul',view:'real',vals:true,flow:1,theme:'dark',lvl:1,tab:'scope',grp:'baza',sec:'en',book:'',rail:matchMedia('(max-width:1180px)').matches,lw:0};
+let mem={done:{},circ:{},quiz:{},cur:'primul',view:'real',vals:true,flow:1,theme:'dark',lvl:1,tab:'scope',grp:'baza',sec:'en',book:'',rail:matchMedia('(max-width:1180px)').matches,lw:0,dh:0,ew:0,sw:0,drill:{},bench:true};
 try{const m=JSON.parse(localStorage.getItem(KEY));if(m&&typeof m==='object')for(const k in mem)if(typeof m[k]===typeof mem[k])mem[k]=m[k]}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch{}};
 let c={parts:[],wires:[]},sol,routes={},sel=new Set(),selW=null,vw={x:0,y:0,k:1};
 let range=[0,0],hist=[],hi=-1,drag=null,draft=null,plan=[],hints=0,once={},clip=null,mouse=[0,0],lastTap=null,solved=false,shown=false,marks=new Set();
-const lesson=()=>LESSONS.find(l=>l.id===mem.cur);
-// Cuprinsul are două secțiuni; lecțiile se numără separat în fiecare.
-const secOf=l=>MODULES.find(m=>m.id===l.m).sec||'en',inSec=s=>LESSONS.filter(l=>secOf(l)===s),numOf=l=>inSec(secOf(l)).indexOf(l)+1;
+const ALL=[...LESSONS,...LABS],lesson=()=>ALL.find(l=>l.id===mem.cur),isLab=l=>!l.quiz;
+// Cuprinsul are trei secțiuni; lecțiile se numără separat în fiecare.
+const secOf=l=>MODULES.find(m=>m.id===l.m).sec||'en',inSec=s=>ALL.filter(l=>secOf(l)===s),numOf=l=>inSec(secOf(l)).indexOf(l)+1;
 const part=id=>c.parts.find(p=>p.id===id);
 const nameOf=p=>p.t==='out'&&esc(p.p.nm).trim()||p.id;
 
@@ -6214,7 +6762,7 @@ window.addEventListener('keydown',e=>{
   if(k==='delete'||k==='backspace'){e.preventDefault();del()}
   else if(k==='r')sel.size&&rotateSel();else if(k==='f')flip();else if(k==='b')rail(!mem.rail);else if(k==='p')pause();else if(k==='s')setView(mem.view==='real'?'schema':'real');
   else if(k===' '&&!focusBtn){e.preventDefault();const p=part([...sel][0]);if(p?.t==='btn'){if(!held)press(p)}else if(!e.repeat)toggle(p)}
-  else if(k==='?')help();else if(k==='t')openBook();else if(k==='+'||k==='=')zoom(1.2);else if(k==='-')zoom(1/1.2);else if(k==='h')fit();
+  else if(k==='?')help();else if(k==='t')openBook();else if(k==='+'||k==='=')zoom(1.2);else if(k==='-')zoom(1/1.2);else if(k==='h')fit();else if(k==='e')big();
   else if(DIGIT.includes(k)&&PAL[DIGIT.indexOf(k)])addFree(PAL[DIGIT.indexOf(k)]);
   else if(k.startsWith('arrow')&&sel.size&&e.target===svg){e.preventDefault();for(const id of sel){const p=part(id);p.x+=(k==='arrowright')-(k==='arrowleft');p.y+=(k==='arrowdown')-(k==='arrowup')}change()}
 });
@@ -6379,9 +6927,24 @@ function goals(tick){
   if(tick&&Object.keys(once).length===had)return; // rulează la fiecare cadru: un fulger durează puțin
   const was=solved;lastR=r;solved=r.every(Boolean);
   document.querySelectorAll('.goal').forEach((e,i)=>{e.classList.toggle('ok',r[i]);e.firstChild.textContent=r[i]?'✓':''});
-  if(solved&&!drag?.moved&&!mem.done[l.id]){mem.done[l.id]=1;save();nav();toast($t('Mission accomplished!','Misiune îndeplinită!'))}
-  const w=$('win');if(w){w.hidden=!solved&&!mem.done[l.id];if(solved&&!was&&!drag?.moved)w.scrollIntoView({block:'nearest'})}
+  if(solved&&!drag?.moved&&mem.done[l.id]!==1){mem.done[l.id]=1;save();nav();markUI();toast($t('Mission accomplished!','Misiune îndeplinită!'))}
+  const w=$('win');if(w){w.hidden=!solved&&mem.done[l.id]!==1;if(solved&&!was&&!drag?.moved)w.scrollIntoView({block:'nearest'})}
 }
+// Bifa pusă sau scoasă de mână. Scoasă = lecția se ia de la capăt, altfel circuitul rezolvat ar bifa-o la loc.
+// Al doilea click aduce înapoi ce era, cât timp pagina e deschisă.
+const undone={};
+function mark(id){
+  const cur=id===mem.cur,l=ALL.find(x=>x.id===id);
+  if(mem.done[id]){
+    undone[id]={d:mem.done[id],q:mem.quiz[id],c:cur?clone(c):mem.circ[id]};delete mem.done[id];delete mem.quiz[id];delete mem.circ[id];
+    if(cur)restart(l);toast($t('Unticked: it starts from the beginning. Tick it again to get your circuit back.','Bifa e scoasă: o iei de la capăt. Bifeaz-o la loc și îți revine circuitul.'));
+  }else{
+    const u=undone[id];delete undone[id];mem.done[id]=u?u.d:2;
+    if(u){if(u.q!==undefined)mem.quiz[id]=u.q;if(u.c&&!cur)mem.circ[id]=u.c;if(cur){if(u.c)load(u.c);renderLesson();goals();commit()}}else if(cur)markUI();
+  }
+  save();nav();
+}
+function markUI(){const b=document.querySelector('.mk'),l=lesson();if(!b||!l)return;const d=mem.done[l.id];b.classList.toggle('ok',!!d);b.setAttribute('aria-pressed',!!d);b.firstChild.textContent=d?'✓':'';b.lastChild.textContent=d?$t('Done. Click to go through it again','Făcută. Click ca s-o mai treci o dată'):$t('Mark as done','Marchează ca făcută')}
 const diffOf=l=>l.diff||=Engine.compare(Engine.read(l.start),Engine.read(l.sol));
 // Soluția spusă în cuvinte: la multe lecții se schimbă doar un număr, ceea ce pe schemă se observă greu.
 function solution(l){
@@ -6405,18 +6968,25 @@ function recall(l){
   const r=Theory.refs(l.id);if(!r.length)return'';
   return`<h3>${$t('Refresh your memory','Reîmprospătează-ți cunoștințele')}</h3>`+r.map(id=>{const b=Theory.brief(id);return`<details class="rec"><summary>${LESSONS.find(x=>x.id===id).t}</summary>${b.f?`<div class="formula">${b.f.replace(/\s{2,}/g,'<br>')}</div>`:''}<p>${b.keep}</p><button class="btn" data-b="${id}">📖 ${$t('Read the whole page','Citește toată pagina')}</button></details>`}).join('');
 }
+// Ce e fiecare piesă de pe masă. Rămâne deschis sau închis, cum l-ai lăsat.
+function benchBox(l){
+  const b=benchOf(l);if(!b.length)return'';
+  return`<details class="rec bn" ${mem.bench?'open':''}><summary>${$t('What is on the bench','Ce e pe masă')}</summary><p class="muted">${$t('The letter tells the kind of part, the number tells them apart. Click a name to select it.','Litera spune felul piesei, iar numărul le deosebește. Click pe un nume ca s-o selectezi.')}</p>${b.map(([t,ids])=>`<p>${ids.map(id=>`<button class="pc" data-p="${id}">${id}</button>`).join(' ')} <b>${DEF[t].n}</b>: ${WHAT[t]}</p>`).join('')}</details>`;
+}
+$('lesson').addEventListener('toggle',e=>{if(e.target.classList.contains('bn')){mem.bench=e.target.open;save()}},true);
 function renderLesson(){
-  const l=lesson(),el=$('lesson');el.hidden=!l;if(!l)return;const m=MODULES.find(x=>x.id===l.m),i=LESSONS.indexOf(l),qz=mem.quiz[l.id];
-  el.innerHTML=`<div class="k">${m.t} · ${LEVELS[m.lvl]}${$t(' · lesson ',' · lecția ')}${numOf(l)}${$t(' of ',' din ')}${inSec(secOf(l)).length}</div><h1>${l.t}</h1><button class="btn th" data-a="book"><span aria-hidden="true">📖</span><span>${$t('Theory: understand it first','Teorie: înțelege întâi')}</span><kbd>T</kbd></button>${l.th}
-  ${recall(l)}<h3>${$t('Your mission','Misiunea ta')}</h3>${where(l)}${l.goals.map(g=>`<div class="goal"><i></i><span>${g.t}</span></div>`).join('')}
+  const l=lesson(),el=$('lesson');el.hidden=!l;if(!l)return;const m=MODULES.find(x=>x.id===l.m),i=ALL.indexOf(l),qz=mem.quiz[l.id],lab=isLab(l),nx=ALL[i+1],go=!nx?$t('Go to the workshop','Mergi în atelier'):isLab(nx)!==lab?$t('On to the lab','Mergi la laborator'):lab?$t('Next exercise','Exercițiul următor'):$t('Next lesson','Lecția următoare'),dn=mem.done[l.id];
+  el.innerHTML=`<div class="k">${m.t} · ${LEVELS[m.lvl]}${lab?$t(' · exercise ',' · exercițiul '):$t(' · lesson ',' · lecția ')}${numOf(l)}${$t(' of ',' din ')}${inSec(secOf(l)).length}</div><h1>${l.t}</h1>${lab?'':`<button class="btn th" data-a="book"><span aria-hidden="true">📖</span><span>${$t('Theory: understand it first','Teorie: înțelege întâi')}</span><kbd>T</kbd></button>`}${lessonText(l)}
+  ${benchBox(l)}${recall(l)}<h3>${$t('Your mission','Misiunea ta')}</h3>${where(l)}${l.goals.map(g=>`<div class="goal"><i></i><span>${g.t}</span></div>`).join('')}
   ${l.hints.slice(0,hints).map(h=>`<div class="hint">${h}</div>`).join('')}${shown?solution(l):''}
   <div class="row">${hints<l.hints.length?`<button class="btn" data-a="hint">${$t('Hint','Indiciu')} (${hints}/${l.hints.length})</button>`:`<button class="btn" data-a="sol">${$t('Show the solution','Arată soluția')}</button>`}</div>
-  <div class="win" id="win" hidden>${$t('<b>Mission accomplished.</b> Keep playing with the values or move on.','<b>Misiune îndeplinită.</b> Mai joacă-te cu valorile sau mergi mai departe.')}<div class="row"><button class="btn pri" data-a="next">${i<LESSONS.length-1?$t('Next lesson','Lecția următoare'):$t('Go to the workshop','Mergi în atelier')}</button></div></div>
-  <h3>${$t('Check yourself','Verifică-te')}</h3><p>${l.quiz.q}</p>${l.quiz.a.map((a,j)=>`<button class="qa ${qz===undefined?'':j===l.quiz.ok?'good':j===qz?'bad':''}" data-q="${j}" ${qz===undefined?'':'disabled'}>${a}</button>`).join('')}
-  ${qz===undefined?'':`<div class="hint">${qz===l.quiz.ok?$t('Correct. ','Corect. '):$t('Not quite. ','Nu chiar. ')}${l.quiz.w}</div>`}
-  <div class="row" style="margin-top:20px"><button class="btn" data-a="prev" ${i?'':'disabled'}>${$t('Back','Înapoi')}</button><button class="btn pri" data-a="next">${i<LESSONS.length-1?$t('Next lesson','Lecția următoare'):$t('Go to the workshop','Mergi în atelier')}</button></div>`;
+  <div class="win" id="win" hidden>${$t('<b>Mission accomplished.</b> Keep playing with the values or move on.','<b>Misiune îndeplinită.</b> Mai joacă-te cu valorile sau mergi mai departe.')}<div class="row"><button class="btn pri" data-a="next">${go}</button></div></div>
+  ${lab?'':`<h3>${$t('Check yourself','Verifică-te')}</h3><p>${l.quiz.q}</p>${l.quiz.a.map((a,j)=>`<button class="qa ${qz===undefined?'':j===l.quiz.ok?'good':j===qz?'bad':''}" data-q="${j}" ${qz===undefined?'':'disabled'}>${a}</button>`).join('')}
+  ${qz===undefined?'':`<div class="hint">${qz===l.quiz.ok?$t('Correct. ','Corect. '):$t('Not quite. ','Nu chiar. ')}${l.quiz.w}</div>`}`}
+  <button class="btn mk ${dn?'ok':''}" data-a="mark" aria-pressed="${!!dn}"><i>${dn?'✓':''}</i><span>${dn?$t('Done. Click to go through it again','Făcută. Click ca s-o mai treci o dată'):$t('Mark as done','Marchează ca făcută')}</span></button>
+  <div class="row" style="margin-top:20px"><button class="btn" data-a="prev" ${i?'':'disabled'}>${$t('Back','Înapoi')}</button><button class="btn pri" data-a="next">${go}</button></div>`;
 }
-$('lesson').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=lesson(),i=LESSONS.indexOf(l);
+$('lesson').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=lesson(),i=ALL.indexOf(l);
   if(b.dataset.b)return openBook(b.dataset.b);
   if(b.dataset.p){if(part(b.dataset.p)){sel=new Set([b.dataset.p]);selW=null;update()}else toast($t(`${b.dataset.p} is not on the bench.`,`${b.dataset.p} nu e pe masă.`));return}
   if(b.dataset.q!==undefined){mem.quiz[l.id]=+b.dataset.q;save();renderLesson();goals()}
@@ -6424,21 +6994,21 @@ $('lesson').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=
     const d=diffOf(l);c=Engine.read(l.sol);resetTime();live=false;sel=new Set([...d.set.map(x=>x.id),...d.add]);selW=null;change();marks=new Set(d.wires);draw();fit();
     shown=true;renderLesson();goals();
     const rest=l.goals.filter((g,j)=>!lastR[j]);if(rest.length)$('solBox').insertAdjacentHTML('beforeend',`<p style="margin:8px 0 0"><b>${$t('The circuit is ready. The rest is up to you:','Circuitul e gata. Restul îl faci tu:')}</b> ${rest.map(g=>g.t).join(' → ')}</p>`);
-    $('solBox').scrollIntoView({block:'nearest'})},prev(){open(LESSONS[i-1].id)},next(){open(LESSONS[i+1]?.id||'atelier')}})[b.dataset.a]?.()};
+    $('solBox').scrollIntoView({block:'nearest'})},mark(){mark(l.id)},prev(){open(ALL[i-1].id)},next(){open(ALL[i+1]?.id||'atelier')}})[b.dataset.a]?.()};
 function nav(){
   if(!SECTIONS.some(s=>s.id===mem.sec))mem.sec='en';
   const all=inSec(mem.sec),n=all.filter(l=>mem.done[l.id]).length;$('progT').textContent=$t(`${n} of ${all.length} missions accomplished`,`${n} din ${all.length} misiuni îndeplinite`);$('progB').style.width=100*n/all.length+'%';
   $('sec').innerHTML=SECTIONS.map(s=>`<button data-sec="${s.id}" class="${mem.sec===s.id?'on':''}" aria-pressed="${mem.sec===s.id}" title="${s.t}" aria-label="${s.t}">${s.icon}<span> ${s.t}</span></button>`).join('');
-  $('nav').innerHTML=MODULES.filter(m=>(m.sec||'en')===mem.sec).map(m=>{const ls=LESSONS.filter(l=>l.m===m.id);return`<div class="mod" title="${m.t}"><span>${m.icon}</span><span>${m.t}</span><span>${ls.filter(l=>mem.done[l.id]).length}/${ls.length}</span><button class="mbk" data-b="${ls[0].id}" title="${$t('Theory','Teorie')}: ${m.t}" aria-label="${$t('Theory','Teorie')}: ${m.t}">📖</button></div>`+ls.map(l=>`<button class="les ${l.id===mem.cur?'on':''} ${mem.done[l.id]?'done':''}" data-l="${l.id}" title="${l.t}" aria-label="${l.t}${mem.done[l.id]?$t(', completed',', îndeplinită'):''}" ${l.id===mem.cur?'aria-current="page"':''}><i>${mem.done[l.id]?'✓':numOf(l)}</i><span>${l.t}</span></button>`).join('')}).join('');
+  $('nav').innerHTML=MODULES.filter(m=>(m.sec||'en')===mem.sec).map(m=>{const ls=ALL.filter(l=>l.m===m.id);return`<div class="mod" title="${m.t}"><span>${m.icon}</span><span>${m.t}</span><span>${ls.filter(l=>mem.done[l.id]).length}/${ls.length}</span>${isLab(ls[0])?'':`<button class="mbk" data-b="${ls[0].id}" title="${$t('Theory','Teorie')}: ${m.t}" aria-label="${$t('Theory','Teorie')}: ${m.t}">📖</button>`}</div>`+ls.map(l=>`<button class="les ${l.id===mem.cur?'on':''} ${mem.done[l.id]?'done':''}" data-l="${l.id}" title="${l.t}" aria-label="${l.t}${mem.done[l.id]?$t(', completed',', îndeplinită'):''}" ${l.id===mem.cur?'aria-current="page"':''}><i title="${mem.done[l.id]?$t('Untick, to go through it again','Scoate bifa, ca s-o mai treci o dată'):$t('Tick it as done','Bifeaz-o ca făcută')}">${mem.done[l.id]?'✓':numOf(l)}</i><span>${l.t}</span></button>`).join('')}).join('');
   $('shop').classList.toggle('on',!lesson());
-  $('sheets').hidden=mem.sec!=='el';
+  $('sheets').hidden=mem.sec!=='el';$('drill').hidden=mem.sec!=='lab';
 }
 $('sec').onclick=e=>{const b=e.target.closest('button');if(b){mem.sec=b.dataset.sec;save();nav();$('nav').scrollTop=0}};
-$('nav').onclick=e=>{const k=e.target.closest('.mbk');if(k)return openBook(k.dataset.b);const b=e.target.closest('.les');if(!b)return;open(b.dataset.l);if(!mem.rail&&matchMedia('(max-width:1180px)').matches)rail(true)};$('shop').onclick=()=>open('atelier');
+$('nav').onclick=e=>{const k=e.target.closest('.mbk');if(k)return openBook(k.dataset.b);const b=e.target.closest('.les');if(!b)return;if(!mem.rail&&e.target.tagName==='I')return mark(b.dataset.l);open(b.dataset.l);if(!mem.rail&&matchMedia('(max-width:1180px)').matches)rail(true)};$('shop').onclick=()=>open('atelier');
 const SHOP='E1 bat 0 0 3 V=9; K1 sw 5 -4 0; L1 bulb 10 0 1 | E1.1-K1.0 K1.1-L1.0 L1.1-E1.0';
 function load(x){c=x;resetTime();live=false;chKey='';sel.clear();selW=null;draft=null;drag=null;plan=[];$('menu').hidden=true;editKey='';update();fit()}
 function open(id){
-  mem.cur=LESSONS.some(l=>l.id===id)?id:'atelier';hints=0;shown=false;marks.clear();once={};solved=false;hist=[];hi=-1;clearTimeout(gT);gMs=0;const l=lesson();
+  mem.cur=ALL.some(l=>l.id===id)?id:'atelier';hints=0;shown=false;marks.clear();once={};solved=false;hist=[];hi=-1;clearTimeout(gT);gMs=0;const l=lesson();
   for(const b of['bEx','bSave','bLoad'])$(b).hidden=!!l;$('bReset').textContent=l?$t('Start over','Ia-o de la capăt'):$t('Clear the bench','Golește masa');
   if(l)mem.sec=secOf(l);
   if(l){const g=l.g?l.g:secOf(l)==='el'?'casa':['timp','ca','dioda','tranz','ao'].includes(l.m)?'av':['logica','memorie','t555'].includes(l.m)?'dig':'baza';if(g!==mem.grp){mem.grp=g;chrome()}}
@@ -6466,38 +7036,82 @@ function rail(v){mem.rail=v;save();layout();document.querySelector('.les.on')?.s
 function layout(){
   $('app').classList.toggle('rail',mem.rail);$('bSide').setAttribute('aria-expanded',!mem.rail);$('grip').hidden=!lesson();
   $('lesson').style.width=mem.lw?Math.max(260,Math.min(mem.lw,$('lesson').parentElement.clientWidth-420))+'px':'';
+  // De la 330 px în sus e loc și pentru un scris mai mare.
+  const d=$('dock'),W=d.clientWidth,both=W>=980,lim=Math.min(330,dockMax()),h=mem.dh?Math.max(150,Math.min(mem.dh,dockMax())):0;
+  d.style.height=h?h+'px':'';d.classList.toggle('big',h>=lim);$('bBig').textContent=h>=lim?'⤡':'⤢';$('bBig').setAttribute('aria-pressed',h>=lim);
+  $('edit').style.width=mem.ew?Math.max(200,Math.min(mem.ew,W*.45))+'px':'';
+  const sc=mem.sw&&both;$('scope').style.width=sc?Math.max(300,Math.min(mem.sw,W-$('edit').offsetWidth-260))+'px':'';$('scope').style.flex=sc?'none':'';
 }
-{const g=$('grip');let on=null;
-  g.onpointerdown=e=>{if(e.button)return;on=[e.clientX,$('lesson').offsetWidth];g.setPointerCapture(e.pointerId);g.classList.add('on');e.preventDefault()};
-  g.onpointermove=e=>{if(on&&e.clientX!==on[0]){mem.lw=Math.max(260,on[1]+e.clientX-on[0]);layout()}};
-  g.onpointerup=g.onpointercancel=()=>{if(!on)return;on=null;g.classList.remove('on');if(mem.lw)mem.lw=$('lesson').offsetWidth;save()};
-  g.ondblclick=()=>{mem.lw=0;layout();save()};
-  g.onkeydown=e=>{const d={ArrowLeft:-24,ArrowRight:24}[e.key];if(d){e.preventDefault();mem.lw=$('lesson').offsetWidth+d;layout();save()}}}
+// Toate marginile care se trag: elementul, dimensiunea lui, sensul și cheia din mem. 0 = cea implicită.
+for(const[id,el,k,sg]of[['grip','lesson','lw',1],['gDock','dock','dh',-1],['gEdit','edit','ew',1],['gScope','scope','sw',-1]]){
+  const g=$(id),v=k==='dh',size=()=>v?$(el).offsetHeight:$(el).offsetWidth,at=e=>v?e.clientY:e.clientX;let on=null;
+  const fin=()=>{if(mem[k])mem[k]=size();save()};
+  g.onpointerdown=e=>{if(e.button)return;on=[at(e),size()];g.setPointerCapture(e.pointerId);g.classList.add('on');e.preventDefault()};
+  g.onpointermove=e=>{if(on&&at(e)!==on[0]){mem[k]=Math.max(1,on[1]+sg*(at(e)-on[0]));layout()}};
+  g.onpointerup=g.onpointercancel=()=>{if(!on)return;on=null;g.classList.remove('on');fin()};
+  g.ondblclick=()=>{mem[k]=0;layout();save()};
+  g.onkeydown=e=>{const d=(v?{ArrowUp:-24,ArrowDown:24}:{ArrowLeft:-24,ArrowRight:24})[e.key];if(d){e.preventDefault();e.stopPropagation();mem[k]=size()+sg*d;layout();fin()}}}
+const dockMax=()=>$('dock').parentElement.clientHeight-$('palette').offsetHeight-150;
+function big(){mem.dh=$('dock').classList.contains('big')?0:Math.max(330,Math.round(dockMax()*.65));layout();save()}
+$('bBig').onclick=big;
 $('bUndo').onclick=()=>go(-1);$('bRedo').onclick=()=>go(1);$('zIn').onclick=()=>zoom(1.25);$('zOut').onclick=()=>zoom(.8);$('zFit').onclick=fit;
+function restart(l){
+  clearTimeout(gT);once={};solved=shown=false;hints=0;lastR=[];marks.clear();
+  load(l?Engine.read(l.start):{parts:[],wires:[]});renderLesson();$('lesson').scrollTop=0;goals();commit();nav();
+}
 // În lecție reia tot: circuitul, obiectivele, bifa, indiciile și răspunsul. În atelier golește masa.
 $('bReset').onclick=()=>{
-  const l=lesson();clearTimeout(gT);once={};solved=shown=false;hints=0;lastR=[];marks.clear();if(l){delete mem.done[l.id];delete mem.quiz[l.id]}
-  load(l?Engine.read(l.start):{parts:[],wires:[]});renderLesson();$('lesson').scrollTop=0;goals();commit();nav();
+  const l=lesson();if(l){delete mem.done[l.id];delete mem.quiz[l.id]}restart(l);
   toast(l?$t('Lesson restarted from the beginning. Ctrl+Z brings your circuit back.','Lecția a fost luată de la capăt. Ctrl+Z aduce înapoi circuitul tău.'):$t('The bench is empty. Ctrl+Z brings the circuit back.','Masa e goală. Ctrl+Z aduce circuitul înapoi.'))};
 $('bSave').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(c,null,1)],{type:'application/json'}));a.download='circuit.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('bLoad').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let x=null;try{x=Engine.sanitize(JSON.parse(await f.text()))}catch{}if(!x)return toast($t('The file does not contain a valid circuit.','Fișierul nu conține un circuit valid.'));load(x);commit()};
 const dlg=$('dlg');dlg.onclick=e=>{if(e.target===dlg||e.target.dataset.x!==undefined)dlg.close()};
-$('bEx').onclick=()=>{dlg.innerHTML=`<h2>${$t('Examples','Exemple')}</h2><p class="muted" style="margin-bottom:12px">${$t('They open in the workshop, replacing the current circuit. Ctrl+Z takes you back.','Se deschid în atelier, în locul circuitului de acum. Poți reveni cu Ctrl+Z.')}</p><div class="ex">${LESSONS.map(l=>`<button data-e="${l.id}">${l.t}</button>`).join('')}</div><div class="row"><button class="btn" data-x>${$t('Close','Închide')}</button></div>`;dlg.showModal();
-  dlg.querySelector('.ex').onclick=e=>{const l=LESSONS.find(x=>x.id===e.target.dataset.e);if(l){dlg.close();load(Engine.read(l.sol));commit()}}};
+$('bEx').onclick=()=>{dlg.innerHTML=`<h2>${$t('Examples','Exemple')}</h2><p class="muted" style="margin-bottom:12px">${$t('They open in the workshop, replacing the current circuit. Ctrl+Z takes you back.','Se deschid în atelier, în locul circuitului de acum. Poți reveni cu Ctrl+Z.')}</p><div class="ex">${ALL.map(l=>`<button data-e="${l.id}">${l.t}</button>`).join('')}</div><div class="row"><button class="btn" data-x>${$t('Close','Închide')}</button></div>`;dlg.showModal();
+  dlg.querySelector('.ex').onclick=e=>{const l=ALL.find(x=>x.id===e.target.dataset.e);if(l){dlg.close();load(Engine.read(l.sol));commit()}}};
 // Fișele rapide ale electricianului: tabele de consultat, nu lecții.
 let shId='';
 function sheets(id){
   shId=id||shId||Theory.sheets[0].id;dlg.className='wide';
-  dlg.innerHTML=`<h2>${$t('Quick sheets','Fișe rapide')}</h2><div class="seg" role="group" aria-label="${$t('Sheet','Fișa')}">${Theory.sheets.map(s=>`<button data-sh="${s.id}" class="${s.id===shId?'on':''}" aria-pressed="${s.id===shId}">${s.t}</button>`).join('')}</div><div class="bkb" tabindex="0">${Theory.sheet(shId)}</div><div class="row"><button class="btn pri" data-x>${$t('Close','Închide')}</button></div>`;
+  dlg.innerHTML=`<h2>${$t('Quick sheets','Fișe rapide')}</h2><div class="seg" role="group" aria-label="${$t('Sheet','Fișa')}">${Theory.sheets.map(s=>`<button data-sh="${s.id}" class="${s.id===shId?'on':''}" aria-pressed="${s.id===shId}">${s.t}</button>`).join('')}</div><div class="bkb" tabindex="0">${Theory.sheet(shId)}</div><div class="row"><button class="btn pri" data-x>${$t('Close','Închide')}</button><button class="btn" data-pr="1">🖨️ ${$t('Print this sheet','Tipărește fișa')}</button><button class="btn" data-pr="all">${$t('Print all','Tipărește toate')}</button></div>`;
   if(!dlg.open)dlg.showModal();
+  dlg.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>printSheets(b.dataset.pr==='all'?Theory.sheets:Theory.sheets.filter(s=>s.id===shId)));
   dlg.querySelector('.seg').onclick=e=>{const b=e.target.closest('[data-sh]');if(b){sheets(b.dataset.sh);dlg.querySelector('.seg .on').focus()}};
 }
+// Fișele pe hârtie (sau PDF, din dialogul browserului): doar conținutul lor, pe fond alb.
+function printSheets(l){
+  const t=mem.theme,root=document.documentElement;
+  $('print').innerHTML=l.map(s=>`<section><h1>${s.t}</h1><div class="bkb">${Theory.sheet(s.id)}</div><footer>Circuit Atlas · ${$t('For learning and checking. Work on the installation belongs to an authorised electrician.','Pentru învățat și verificat. Lucrările la instalație sunt treaba unui electrician autorizat.')}</footer></section>`).join('');
+  root.dataset.theme='light';root.classList.add('pr');
+  addEventListener('afterprint',()=>{root.dataset.theme=t;root.classList.remove('pr');$('print').innerHTML=''},{once:true});print();
+}
+/* ── antrenamentul de calcul ── */
+let dr=null,drK='';
+function drill(kind=drK,keep){
+  drK=kind;const pick=a=>a[Math.floor(Math.random()*a.length)];
+  if(!keep){const k=DRILLS.find(d=>d.id===kind)||pick(DRILLS);dr={k,...k.gen(pick),tries:0,end:false,msg:''}}
+  const n=mem.drill.n||0,ok=mem.drill.ok||0;dlg.className='wide';
+  dlg.innerHTML=`<h2>${$t('Calculation practice','Antrenament de calcul')}</h2><div class="drh"><select class="btn" id="drS" aria-label="${$t('Topic','Tema')}"><option value="">${$t('Mixed','Amestecate')}</option>${DRILLS.map(d=>`<option value="${d.id}" ${d.id===kind?'selected':''}>${d.t}</option>`).join('')}</select><span class="muted">${$t(`${ok} right out of ${n}`,`${ok} corecte din ${n}`)}</span></div>
+  <div class="bkb"><p class="drq">${dr.q}</p><form id="drF"><input id="drA" type="text" autocomplete="off" aria-label="${$t('Answer','Răspuns')}" placeholder="${$t('e.g.','de ex.')} ${{A:'20 mA',V:$t('4.5 V','4,5 V'),'Ω':$t('1.5 k','1,5 k'),W:$t('0.25 W','0,25 W'),s:'470 ms',kWh:$t('1.2','1,2')}[dr.u]}" ${dr.end?'disabled':''}/> <span class="muted">${dr.u}</span> <button class="btn pri" ${dr.end?'disabled':''}>${$t('Check','Verifică')}</button></form>
+  ${dr.msg?`<div class="hint" role="status">${dr.msg}</div>`:''}${dr.end?`<ol class="drs">${dr.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`:''}</div>
+  <div class="row"><button class="btn ${dr.end?'pri':''}" data-dr="next">${$t('Next question','Altă întrebare')}</button>${dr.end?'':`<button class="btn" data-dr="show">${$t('Show me how','Arată-mi cum')}</button>`}<button class="btn" data-dr="book">📖 ${$t('Theory','Teorie')}</button><button class="btn" data-x>${$t('Close','Închide')}</button></div>`;
+  if(!dlg.open)dlg.showModal();
+  const fin=good=>{dr.end=true;mem.drill={n:n+1,ok:ok+(good?1:0)};save()};
+  $('drS').onchange=e=>drill(e.target.value);(dr.end?dlg.querySelector('[data-dr=next]'):$('drA')).focus();
+  $('drF').onsubmit=e=>{e.preventDefault();const v=$('drA').value.trim();if(!v)return;const x=checkDrill(dr,v);
+    if(x==='bad')dr.msg=$t('I can\'t read that number. Write it like 0.02 or 20 mA.','Nu pot citi numărul. Scrie-l ca 0,02 sau 20 mA.');
+    else if(x==='ok'){dr.msg=$t(`<b>Correct.</b> ${esc(v)}`,`<b>Corect.</b> ${esc(v)}`);fin(!dr.tries)}
+    else if(++dr.tries>2){dr.msg=$t('Not this time. This is how it goes:','Nu de data asta. Iată cum se face:');fin(false)}
+    else dr.msg=x==='unit'?$t('The digits are right, the unit isn\'t: check milli, kilo, micro.','Cifrele sunt bune, unitatea nu: verifică mili, kilo, micro.'):$t('Not yet. First step: ','Încă nu. Primul pas: ')+dr.steps[0];
+    drill(drK,true);if(!dr.end){$('drA').value=v;$('drA').select()}};
+  dlg.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>({next(){drill()},show(){dr.msg='';fin(false);drill(drK,true)},book(){const id=dr.k.ref;dlg.close();openBook(id)}})[b.dataset.dr]());
+}
+$('drill').onclick=()=>drill();
 dlg.addEventListener('close',()=>{dlg.className=''});
 $('sheets').onclick=()=>sheets();
 function help(){
   const r=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`,k=s=>s.split('+').map(x=>`<kbd>${x}</kbd>`).join(' + ');
-  dlg.innerHTML=`<h2>${$t('How to work','Cum lucrezi')}</h2><table>${[[$t('Connect two parts','Leagă două piese'),$t('Drag from one end to the other, or click one and then the other','Trage de la un capăt la altul sau click pe unul, apoi pe celălalt')],[$t('New branch','Ramură nouă'),$t('Drag straight from a wire','Trage direct dintr-un fir')],[$t('Part at the end of a wire','Piesă la capătul firului'),$t('Drop the wire on empty space and pick from the menu','Lasă firul în gol și alege din meniu')],[$t('Insert in series','Inserează în serie'),$t('Drop the part onto a wire','Lasă piesa peste un fir')],[$t('Quick add','Adaugă rapid'),$t('Digits ','Cifrele ')+k('1')+' – '+k('0')+$t(' or double-click the bench',' sau dublu-click pe masă')],[$t('Rotate / swap ends','Rotește / inversează capetele'),k('R')+' / '+k('F')],[$t('Duplicate / copy / paste','Duplică / copiază / lipește'),k('Ctrl+D')+', '+k('Ctrl+C')+', '+k('Ctrl+V')],[$t('Undo / redo','Anulează / refă'),k('Ctrl+Z')+', '+k('Ctrl+Y')],[$t('Parts or schematic','Piese sau schemă'),k('S')],[$t('Theory for this topic','Teoria acestei teme'),k('T')],[$t('Pause time','Pauză în timp'),k('P')],[$t('Collapse the contents','Restrânge cuprinsul'),k('B')],[$t('Widen the lesson','Lățește lecția'),$t('Drag its right edge','Trage de marginea ei din dreapta')],[$t('Flip a switch','Acționează întrerupătorul'),$t('Click it or ','Click pe el sau ')+k('Space')],[$t('Press a button','Apasă butonul'),$t('Hold it down or hold ','Ține apăsat pe el sau ține ')+k('Space')],[$t('Select several','Selectează mai multe'),k('Shift')+$t(' + click or ',' + click sau ')+k('Shift')+$t(' + drag',' + trage')],[$t('Pan / zoom / fit','Mută masa / mărește / încadrează'),$t('Drag the background / wheel / ','Trage de fundal / rotița / ')+k('H')]].map(x=>r(...x)).join('')}</table>
+  dlg.innerHTML=`<h2>${$t('How to work','Cum lucrezi')}</h2><table>${[[$t('Connect two parts','Leagă două piese'),$t('Drag from one end to the other, or click one and then the other','Trage de la un capăt la altul sau click pe unul, apoi pe celălalt')],[$t('New branch','Ramură nouă'),$t('Drag straight from a wire','Trage direct dintr-un fir')],[$t('Part at the end of a wire','Piesă la capătul firului'),$t('Drop the wire on empty space and pick from the menu','Lasă firul în gol și alege din meniu')],[$t('Insert in series','Inserează în serie'),$t('Drop the part onto a wire','Lasă piesa peste un fir')],[$t('Quick add','Adaugă rapid'),$t('Digits ','Cifrele ')+k('1')+' – '+k('0')+$t(' or double-click the bench',' sau dublu-click pe masă')],[$t('Rotate / swap ends','Rotește / inversează capetele'),k('R')+' / '+k('F')],[$t('Duplicate / copy / paste','Duplică / copiază / lipește'),k('Ctrl+D')+', '+k('Ctrl+C')+', '+k('Ctrl+V')],[$t('Undo / redo','Anulează / refă'),k('Ctrl+Z')+', '+k('Ctrl+Y')],[$t('Parts or schematic','Piese sau schemă'),k('S')],[$t('Theory for this topic','Teoria acestei teme'),k('T')],[$t('Pause time','Pauză în timp'),k('P')],[$t('Collapse the contents','Restrânge cuprinsul'),k('B')],[$t('Widen the lesson','Lățește lecția'),$t('Drag its right edge','Trage de marginea ei din dreapta')],[$t('Enlarge the bottom panel','Mărește panoul de jos'),k('E')+$t(' or drag its top edge',' sau trage de marginea lui de sus')],[$t('Go through a lesson again','Mai treci o dată o lecție'),$t('Click its ✓ in the contents','Click pe ✓ din cuprins')],[$t('Flip a switch','Acționează întrerupătorul'),$t('Click it or ','Click pe el sau ')+k('Space')],[$t('Press a button','Apasă butonul'),$t('Hold it down or hold ','Ține apăsat pe el sau ține ')+k('Space')],[$t('Select several','Selectează mai multe'),k('Shift')+$t(' + click or ',' + click sau ')+k('Shift')+$t(' + drag',' + trage')],[$t('Pan / zoom / fit','Mută masa / mărește / încadrează'),$t('Drag the background / wheel / ','Trage de fundal / rotița / ')+k('H')]].map(x=>r(...x)).join('')}</table>
   <p class="muted" style="margin-top:12px">${$t('Wires, ammeters and switches are ideal (0 Ω). The multimeter, in the “Advanced” group, measures V, A or Ω. On Ω, take the source out of the circuit first. Digital parts are powered internally at 5 V. The bulb has a constant resistance; a real one has less when cold. In the “Home” group, the mains is calculated in RMS values and the breakers trip at once, not after minutes. It is for learning: never work on a live installation. Progress is saved in this browser.','Firele, ampermetrul și întrerupătorul sunt ideale (0 Ω). Multimetrul, din grupa „Avansate”, măsoară V, A sau Ω. Pe Ω, scoate întâi sursa din circuit. Piesele digitale sunt alimentate intern la 5 V. Becul are rezistență constantă, iar un bec real are mai puțin la rece. În grupa „Casă”, rețeaua e calculată în valori eficace, iar disjunctoarele sar imediat, nu după minute. E pentru învățat: nu lucra niciodată la o instalație sub tensiune. Progresul se salvează în acest browser.')}</p><div class="row"><button class="btn pri" data-x>${$t('Got it','Am înțeles')}</button></div>`;dlg.showModal();
 }
 $('bHelp').onclick=help;$('bBook').onclick=()=>openBook();
@@ -6523,21 +7137,21 @@ function showTopic(id){
   const l=LESSONS.find(x=>x.id===id)||LESSONS[0],i=LESSONS.indexOf(l),m=MODULES.find(x=>x.id===l.m);bkId=mem.book=l.id;save();
   $('bkK').textContent=`${m.icon} ${m.t} · ${numOf(l)} / ${inSec(secOf(l)).length}`;$('bkT').textContent=l.t;$('bkS').value=l.id;$('bkP').disabled=!i;$('bkN').disabled=i===LESSONS.length-1;
   $('bkGo').textContent=l.id===mem.cur?$t('Back to the mission','Înapoi la misiune'):$t('Practice this','Exersează');
-  const r=Theory.refs(l.id),home=lesson();$('bkBack').hidden=!home||home===l;if(home)$('bkBack').textContent=$t('← My lesson','← Lecția mea');
+  const r=Theory.refs(l.id),home=lesson();$('bkBack').hidden=!home||home===l;if(home)$('bkBack').textContent=isLab(home)?$t('← My exercise','← Exercițiul meu'):$t('← My lesson','← Lecția mea');
   $('bkB').innerHTML=(r.length?`<div class="refs"><span>${$t('Builds on:','Se bazează pe:')}</span>${r.map(id=>`<button class="pc" data-b="${id}">${LESSONS.find(x=>x.id===id).t}</button>`).join('')}</div>`:'')+Theory.html(l.id);$('bkB').scrollTop=0;
   for(const e of $('bkB').querySelectorAll('.figc')){e.innerHTML=figure(e.dataset.src);const s=e.firstChild,b=s.getBBox(),w=b.width+24,h=b.height+24;s.setAttribute('viewBox',`${b.x-12} ${b.y-12} ${w} ${h}`);s.style.maxWidth=w*1.1+'px';s.style.margin='0 auto'}
 }
-function openBook(id){hideMenu();const b=$('book');if(!b.open)b.showModal();showTopic(id||(lesson()?mem.cur:mem.book))}
-$('bkS').innerHTML=MODULES.map(m=>`<optgroup label="${m.t}">${LESSONS.filter(l=>l.m===m.id).map(l=>`<option value="${l.id}">${l.t}</option>`).join('')}</optgroup>`).join('');
+function openBook(id){hideMenu();const b=$('book');if(!b.open)b.showModal();showTopic(id||(h=>!h?mem.book:isLab(h)?Theory.refs(h.id)[0]:h.id)(lesson()))}
+$('bkS').innerHTML=MODULES.filter(m=>m.sec!=='lab').map(m=>`<optgroup label="${m.t}">${LESSONS.filter(l=>l.m===m.id).map(l=>`<option value="${l.id}">${l.t}</option>`).join('')}</optgroup>`).join('');
 $('bkS').onchange=e=>showTopic(e.target.value);
 {const step=d=>{const l=LESSONS[LESSONS.findIndex(x=>x.id===bkId)+d];if(l)showTopic(l.id)},b=$('book');
-  $('bkP').onclick=()=>step(-1);$('bkN').onclick=()=>step(1);$('bkX').onclick=()=>b.close();$('bkBack').onclick=()=>showTopic(mem.cur);$('bkB').onclick=e=>{const id=e.target.dataset.b;if(id)showTopic(id)};b.onclick=e=>{if(e.target===b)b.close()};
+  $('bkP').onclick=()=>step(-1);$('bkN').onclick=()=>step(1);$('bkX').onclick=()=>b.close();$('bkBack').onclick=()=>isLab(lesson())?b.close():showTopic(mem.cur);$('bkB').onclick=e=>{const id=e.target.dataset.b;if(id)showTopic(id)};b.onclick=e=>{if(e.target===b)b.close()};
   $('bkGo').onclick=()=>{b.close();if(bkId!==mem.cur)open(bkId)};
   b.onkeydown=e=>{if(e.target.tagName!=='SELECT'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}}}
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3200)}
 let rw;new ResizeObserver(()=>{const w=$('stage').clientWidth,h=$('stage').clientHeight;if(rw&&(rw[0]!==w||rw[1]!==h)){if(auto)fit();else{vw.x+=(w-rw[0])/2;vw.y+=(h-rw[1])/2;camera()}}rw=[w,h]}).observe($('stage'));
 addEventListener('resize',layout);
-new ResizeObserver(()=>{$('palette').classList.toggle('tight',$('palette').clientWidth<1150);scopeUI()}).observe($('dock'));
+new ResizeObserver(()=>{$('palette').classList.toggle('tight',$('palette').clientWidth<1150);layout();scopeUI()}).observe($('dock'));
 chrome();open(mem.cur);
 })();
 </script>
