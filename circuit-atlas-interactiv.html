@@ -94,7 +94,7 @@ nav{flex:1;overflow:auto;padding:0 10px 16px}
 #cv{flex:1;min-height:0;width:100%;display:block;border-radius:8px;background:var(--canvas)}
 .muted{color:var(--muted)}
 .grp{flex:none;display:flex;flex-direction:column;gap:3px;justify-content:center;margin-right:6px}.grp button{border:1px solid var(--line2);background:none;border-radius:7px;padding:3px 9px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}.grp button.on{background:var(--accent);border-color:var(--accent);color:var(--ink)}
-.tight .pal{flex:1 1 0;min-width:40px;letter-spacing:-.02em}.tight .pal svg{width:40px;height:30px}.pal .s{display:none}.tight .pal .s{display:inline}.tight .pal .w{display:none}
+.tight .pal{flex:1 1 0;min-width:37px;letter-spacing:-.02em}.tight .pal svg{width:37px;height:30px}.pal .s{display:none}.tight .pal .s{display:inline}.tight .pal .w{display:none}
 .toast{position:absolute;left:50%;bottom:16px;transform:translate(-50%,20px);opacity:0;background:var(--text);color:var(--bg);padding:9px 16px;border-radius:10px;font-weight:600;transition:.25s;pointer-events:none;z-index:20;max-width:90%;width:max-content}.toast.on{opacity:1;transform:translate(-50%,0)}
 dialog{border:1px solid var(--line2);border-radius:16px;background:var(--panel);color:var(--text);max-width:640px;width:calc(100% - 40px);padding:22px 26px;box-shadow:var(--shadow)}dialog::backdrop{background:#000a}dialog h2{margin-bottom:10px}dialog table{width:100%;border-collapse:collapse}dialog td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}dialog td:first-child{width:44%;padding-right:12px}
 .ex{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:55vh;overflow:auto}.ex button{text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:8px 11px}.ex button:hover{background:var(--raise)}
@@ -240,6 +240,8 @@ const DEF={
   cab:{n:$t('Cable','Cablu'),pre:'CB',pins:TWO,body:BODY,p:{S:1.5,len:20}},
   prz:{n:$t('Socket','Priză'),pre:'PZ',pins:[[-2,-2],[-2,0],[-2,2]],body:box(3,5),pn:[$t('L (phase)','L (faza)'),$t('N (neutral)','N (nulul)'),$t('PE (earth)','PE (împământarea)')],p:{}},
   apl:{n:$t('Appliance','Aparat'),pre:'AP',pins:[[-2,-2],[-2,0],[-2,2]],body:box(3,5),pn:[$t('L (phase)','L (faza)'),$t('N (neutral)','N (nulul)'),$t('PE (metal case)','PE (carcasa)')],p:{P:2000,on:true,def:false,fx:''}},
+  // Descărcătorul: len = lungimea legăturilor lui, dus și întors, în cm. Contează doar la o supratensiune (vezi surge).
+  spd:{n:$t('Surge protector','Descărcător'),pre:'DT',pins:[[-2,-1],[-2,1],[2,0]],body:WIDE,pn:[$t('L (phase)','L (faza)'),$t('N (neutral)','N (nulul)'),$t('PE (earth)','PE (împământarea)')],p:{len:50}},
   om:{n:$t('Person','Om'),pre:'OM',pins:TWO,body:BODY,pn:[$t('hand','mâna'),$t('feet','picioarele')],p:{R:1500}},
   tst:{n:$t('Voltage tester','Creion de tensiune'),pre:'TS',pins:[[-2,0]],body:BODY,pn:[$t('tip','vârful')],p:{}},
   crs:{n:$t('Intermediate switch','Întrerupător cap-cruce'),pre:'K',pins:[[-2,-1],[-2,1],[2,-1],[2,1]],body:WIDE,pn:[$t('in 1','intrarea 1'),$t('in 2','intrarea 2'),$t('out 1','ieșirea 1'),$t('out 2','ieșirea 2')],p:{pos:0}},
@@ -254,6 +256,9 @@ const LED={rosu:{n:$t('red','roșu'),Vf:2,c:'#ff4d5e'},galben:{n:$t('yellow','ga
 // Piesele cu memorie sau variabile în timp: circuitul se simulează pas cu pas.
 const TIME=new Set(['cap','ind','ac','clk']),isTime=c=>c.parts.some(p=>TIME.has(p.t));
 const SEMI=new Set(['npn','pnp','nmos']);
+// Supratensiunea (V) care vine din rețea, cât rezistă un aparat obișnuit (categoria II) și cât lasă să treacă
+// un descărcător de tip 2: 1300 V ai lui, plus circa 1000 V pentru fiecare metru de legătură.
+const SURGE=6000,WITHSTAND=2500,spdU=len=>1300+10*len;
 /* ── logica ──
    in/out = pinii de intrare și de ieșire; opt = intrări care pot rămâne nelegate (au în ele o tragere la 0).
    f(biții de intrare, starea veche {q,i}, proprietăți, t) → starea nouă {o: biții de ieșire, q}. s.i lipsește la pornire, deci nu apare un front fals. */
@@ -321,11 +326,13 @@ const ELEMENTS={
   cap:p=>[{k:'C',a:0,b:1,C:p.C}],
   ind:p=>[{k:'L',a:0,b:1,L:p.L}],
   // Rețeaua: sursa dintre N și L, plus legătura dintre N și PE, care se face în amonte, la furnizor.
-  mains:p=>[{k:'V',a:1,b:0,E:p.V,r:.1},{k:'R',a:1,b:2,R:.1,sub:' (PE)'}],
+  mains:p=>[p.sg?{k:'V',a:1,b:0,E:SURGE,r:2}:{k:'V',a:1,b:0,E:p.V,r:.1},{k:'R',a:1,b:2,R:p.sg?.001:.1,sub:' (PE)'}],
   cab:p=>[{k:'R',a:0,b:1,R:2*.0175*p.len/p.S}], // dus și întors, ca piesa să stea doar pe fază
   // fx = defect ascuns, activ doar cât aparatul e pornit: sc = scurtcircuit L–N, lk = scurgere de 50 mA la carcasă
   apl:p=>[{k:'R',a:0,b:1,R:!p.on?1e15:p.fx==='sc'?.3:230*230/Math.max(p.P,1)},...(p.on&&p.fx==='lk'?[{k:'R',a:0,b:2,R:4600,sub:$t(' (leak)',' (scurgere)')}]:[]),...(p.def?[{k:'R',a:0,b:2,R:.5,sub:$t(' (fault)',' (defect)')}]:[])],
   om:p=>[{k:'R',a:0,b:1,R:Math.max(p.R,1)}],
+  // La 230 V nu conduce. La supratensiune, rezistența e aleasă ca singur în circuit să lase chiar spdU(len).
+  spd:p=>{const T=Math.min(spdU(p.len),SURGE-100),R=p.sg?2*T/(SURGE-T):1e12;return[0,1].map(a=>({k:'R',a,b:2,R,sub:a?' (N)':' (L)'}))},
   clm:p=>p.st==='slab'?[{k:'R',a:0,b:1,R:1}]:[],
   rel:()=>[{k:'R',a:1,b:3,R:12e3,sub:$t(' (coil)',' (bobina)')}],
   pir:()=>[{k:'R',a:0,b:1,R:23e4,sub:$t(' (supply)',' (alimentare)')}],
@@ -545,6 +552,16 @@ function solve(c,{dt=0,state={},t=0,theta=.55,off=false}={}){
   }
   return{I,U,P,ei,wireI,pole,els,net,V:(id,i)=>V(net(id,i)),state:next,converged,dig,osc};
 }
+/* O supratensiune ține milionimi de secundă: disjunctoarele nu apucă să sară, deci se rezolvă separat, fără settle.
+   Întoarce, pentru fiecare aparat, cea mai mare tensiune dintre bornele lui și dacă îl strică (peste WITHSTAND). */
+function surge(c){
+  const x=clone(c);for(const p of x.parts)if(p.t==='mains'||p.t==='spd')p.p.sg=true;
+  const s=solve(x);
+  return x.parts.filter(p=>p.t==='apl'&&!p.broken).map(p=>{
+    const v=[0,1,2].map(i=>s.V(p.id,i)),U=Math.max(...[[0,1],[0,2],[1,2]].map(([a,b])=>v[a]===null||v[b]===null?0:Math.abs(v[a]-v[b])));
+    return{id:p.id,U,hit:U>WITHSTAND};
+  });
+}
 /* Piesele care comută singure. Releul își schimbă contactul când bobina primește curent, senzorul îl închide când
    trece cineva (mv, ținut doar până aici) și îl pierde fără alimentare. Întoarce true dacă s-a schimbat un contact. */
 function react(c,s){
@@ -592,6 +609,7 @@ const RANK={err:0,warn:1,info:2,ok:3},bySev=l=>l.sort((x,y)=>RANK[x.sev]-RANK[y.
 const TRIP={
   mcb:n=>$t(`Breaker ${n} tripped: a short circuit or too many appliances. Find the cause, then lift its lever.`,`Disjunctorul ${n} a sărit: scurtcircuit sau prea mulți consumatori. Găsește cauza, apoi ridică-i maneta.`),
   rcd:n=>$t(`RCD ${n} tripped: part of the current did not come back through the neutral. It leaked through earth or through a person.`,`Diferențialul ${n} a sărit: o parte din curent nu s-a întors pe nul. S-a scurs prin pământ sau printr-un om.`),
+  apl:n=>$t(`The electronics of ${n} burned out from a surge. Protect the installation, then replace the appliance.`,`Electronica lui ${n} s-a ars de la o supratensiune. Protejează instalația, apoi înlocuiește aparatul.`),
   cab:n=>$t(`Cable ${n} overheated and its insulation melted. The breaker in front of it is too big for this section.`,`Cablul ${n} s-a încins și i s-a topit izolația. Disjunctorul din fața lui e prea mare pentru această secțiune.`)};
 const LIVE=50; // peste atâția volți față de pământ, un punct e considerat periculos
 const hotAt=(s,id,i)=>Math.abs(s.V(id,i)??0)>LIVE;
@@ -613,6 +631,7 @@ function diagnoseMains(c,s,of,add){
   const burn=of('clm').reduce((t,p)=>t+(p.p.st==='slab'?Math.abs(s.P[p.id]||0):0),0);
   if(burn>5)add('warn',$t(`It smells of burning: one of the connections turns ${b(fmt(burn,'W'))} into heat, and no breaker notices.`,`Miroase a ars: una dintre legături transformă ${b(fmt(burn,'W'))} în căldură și niciun disjunctor nu observă.`));
   for(const p of of('mcb'))if(!p.broken&&Math.abs(s.I[p.id])>p.p.In)add('warn',$t(`${fmt(Math.abs(s.I[p.id]),'A')} flows through ${b(p.id)}, above its ${fmt(p.p.In,'A')}. It holds for a while, but this load is too much for the circuit.`,`Prin ${b(p.id)} trec ${fmt(Math.abs(s.I[p.id]),'A')}, peste cei ${fmt(p.p.In,'A')} ai lui. Mai ține o vreme, dar sarcina e prea mare pentru circuit.`),p.id);
+  for(const p of of('spd'))if(hotAt(s,p.id,0)&&!of('mains').some(m=>s.net(m.id,2)===s.net(p.id,2)))add('warn',$t(`${b(p.id)} is not connected to earth (PE). A surge has nowhere to go, so it reaches the appliances.`,`${b(p.id)} nu e legat la împământare (PE). Supratensiunea nu are unde să se ducă, deci ajunge la aparate.`),p.id);
   for(const p of of('pir'))if(hotAt(s,p.id,0)&&!(Math.abs(s.ei[p.id][0].I)>6e-4))add('warn',$t(`Sensor ${b(p.id)} has the phase but no neutral. Its electronics get no power, so it never switches on.`,`Senzorul ${b(p.id)} are fază, dar nu are nul. Partea lui electronică nu e alimentată, deci nu aprinde niciodată.`),p.id);
   for(const p of c.parts.filter(isOhm))if(readOhm(c,s,p.id).hot)add('err',$t(`${b(p.id)} is set to Ω on a live circuit. A real meter could blow up in your hand. Switch the circuit off first.`,`${b(p.id)} e pus pe Ω într-un circuit sub tensiune. Un aparat real îți poate exploda în mână. Oprește întâi circuitul.`),p.id);
   const pe=Math.abs(s.ei[M.id][1].I);
@@ -963,7 +982,9 @@ function explain(c,s,id,info){
       formula=[$t(`Rule: I<sub>load</sub> ≤ I<sub>breaker</sub> ≤ I<sub>z</sub> = ${b(fmt(z,'A'))}`,`Regula: I<sub>consumatori</sub> ≤ I<sub>disjunctor</sub> ≤ I<sub>z</sub> = ${b(fmt(z,'A'))}`),$t(`R = ρ · 2 · length / S = ${fmt(2*.0175*p.p.len/p.p.S,'Ω')}. Voltage lost on the way: ${fU}`,`R = ρ · 2 · lungime / S = ${fmt(2*.0175*p.p.len/p.p.S,'Ω')}. Tensiune pierdută pe drum: ${fU}`)];break}
     case'prz':{const k=socket(s,id);simple=$t(`The socket is ${SOCKET[k]}.`,`Priza e ${SOCKET[k]}.`);const v=(i,j)=>{const x=s.V(id,i),y=s.V(id,j);return x===null||y===null?'—':fmt(Math.abs(x-y),'V')};
       formula=[`L–N = ${v(0,1)} | L–PE = ${v(0,2)} | N–PE = ${v(1,2)}`,$t('The two round holes are L and N. The metal clips on the edge are PE.','Cele două găuri rotunde sunt L și N. Lamelele metalice de pe margine sunt PE.')];break}
-    case'apl':{const x=s.ei[id][0],h=hotAt(s,id,2);simple=(h?$t(`Danger: the phase touches the case, which is at ${fmt(Math.abs(s.V(id,2)),'V')}. `,`Pericol: faza atinge carcasa, care e la ${fmt(Math.abs(s.V(id,2)),'V')}. `):'')+(Math.abs(x.I)>1e-6?$t(`The appliance is running and draws ${b(fmt(Math.abs(x.I),'A'))}.`,`Aparatul merge și consumă ${b(fmt(Math.abs(x.I),'A'))}.`):p.p.on?$t('The appliance is on, but it gets no power.','Aparatul e pornit, dar nu primește curent.'):$t('The appliance is off. Click it to start it.','Aparatul e oprit. Dă click pe el ca să îl pornești.'));
+    case'spd':simple=$t(`At 230 V it does nothing. If a surge comes, it opens a path to earth for an instant. With connections of ${fmt(p.p.len,'cm')}, about ${b(fmt(spdU(p.p.len),'V'))} still reach the appliances.`,`La 230 V nu face nimic. Dacă vine o supratensiune, îi deschide pentru o clipă drum spre pământ. Cu legături de ${fmt(p.p.len,'cm')}, la aparate tot ajung circa ${b(fmt(spdU(p.p.len),'V'))}.`);
+      formula=[`U ≈ 1300 V + 10 V/cm · ${fmt(p.p.len,'cm')} = ${b(fmt(spdU(p.p.len),'V'))}`,$t(`An ordinary appliance withstands ${fmt(WITHSTAND,'V')}.`,`Un aparat obișnuit rezistă la ${fmt(WITHSTAND,'V')}.`)];break;
+    case'apl':if(p.broken){simple=$t('Its electronics burned out from a surge. Replace the appliance after you have protected the installation.','Electronica lui s-a ars de la o supratensiune. Înlocuiește aparatul după ce ai protejat instalația.');break}{const x=s.ei[id][0],h=hotAt(s,id,2);simple=(h?$t(`Danger: the phase touches the case, which is at ${fmt(Math.abs(s.V(id,2)),'V')}. `,`Pericol: faza atinge carcasa, care e la ${fmt(Math.abs(s.V(id,2)),'V')}. `):'')+(Math.abs(x.I)>1e-6?$t(`The appliance is running and draws ${b(fmt(Math.abs(x.I),'A'))}.`,`Aparatul merge și consumă ${b(fmt(Math.abs(x.I),'A'))}.`):p.p.on?$t('The appliance is on, but it gets no power.','Aparatul e pornit, dar nu primește curent.'):$t('The appliance is off. Click it to start it.','Aparatul e oprit. Dă click pe el ca să îl pornești.'));
       formula=[`I = P / U = ${fmt(p.p.P,'W')} / 230 V = ${b(fmt(p.p.P/230,'A'))}`,$t('PE is tied to the metal case. In normal use it carries no current.','PE e legat la carcasa metalică. În mod normal, prin el nu trece curent.')];break}
     case'om':simple=I<5e-4?$t(`No dangerous current flows through this person: ${fI}.`,`Prin acest om nu trece curent periculos: ${fI}.`):$t(`${b(fI)} flows through the body, from hand to feet: ${SHOCK[shock(I)]}.`,`Prin corp trec ${b(fI)}, de la mână la picioare: ${SHOCK[shock(I)]}.`);
       formula=[`I = U / R = ${fU} / ${fmt(p.p.R,'Ω')} = ${b(fI)}`,$t('0.5 mA: felt. 10 mA: the hand may not let go. 30 mA: deadly danger.','0,5 mA: se simte. 10 mA: mâna poate să nu mai dea drumul. 30 mA: pericol de moarte.')];break;
@@ -1176,7 +1197,7 @@ function compare(a,b){
   return{set,add:[...B.keys()].filter(i=>!A.has(i)),del:[...A.keys()].filter(i=>!B.has(i)),wires:fresh(lb,nets(a)).map(l=>l.w.id),
     on:uniq(lb,nets(a)),off:uniq(la.filter(l=>B.has(l.a[0])&&B.has(l.b[0])),nets(b))};
 }
-return{hasMains,izOf,CU,leak,socket,shock,hotAt,compare,DEF,MODES,isA,isOhm,ohm:readOhm,LED,LED_MAX,SHORT_A,clone,key,rotate,pinPos,topo,solve,settle,warm,fmt,parse,diagnose,explain,analysis,digSteps,reduce,makeRouter,routeAll,addPart,connect,tapWire,tidy,removeParts,dropPlan,applyPlan,read,sanitize,probe,facade,SEMI,LOGIC,GNAME,isDig,segVal,modeOf,isTime,timeInfo,analysisT};
+return{hasMains,surge,SURGE,WITHSTAND,spdU,izOf,CU,leak,socket,shock,hotAt,compare,DEF,MODES,isA,isOhm,ohm:readOhm,LED,LED_MAX,SHORT_A,clone,key,rotate,pinPos,topo,solve,settle,warm,fmt,parse,diagnose,explain,analysis,digSteps,reduce,makeRouter,routeAll,addPart,connect,tapWire,tidy,removeParts,dropPlan,applyPlan,read,sanitize,probe,facade,SEMI,LOGIC,GNAME,isDig,segVal,modeOf,isTime,timeInfo,analysisT};
 })();
 </script>
 <script id="lessons">
@@ -1211,6 +1232,9 @@ const MODULES=[
 const SECTIONS=[{id:'en',icon:'💡',t:$t('Electronics','Electronică')},{id:'el',icon:'🏠',t:$t('Electrician','Electrician')},{id:'lab',icon:'🧪',t:$t('Lab','Laborator')}];
 // Ce înseamnă literele din formula lecției: simbol | înțeles, unitate, de unde se ia valoarea pe masă.
 const LEGEND={
+descarcator:$t(`U|the voltage that still reaches the appliances during a surge, in volts.
+l|the length of the connections of DT1, in cm. Each cm adds about 10 V to the 1300 V of DT1 itself.`,`U|tensiunea care tot ajunge la aparate în timpul unei supratensiuni, în volți.
+l|lungimea legăturilor lui DT1, în cm. Fiecare cm adaugă circa 10 V la cei 1300 V ai lui DT1.`),
 ohm:$t(`I|the current, in amps (A). The ammeter A1 shows it.
 U|the voltage, in volts (V). It is given by the battery E1: 9 V.
 R|the resistance, in ohms (Ω). It is written next to R1, and you choose it.`,`I|curentul, în amperi (A). Îl arată ampermetrul A1.
@@ -1427,6 +1451,7 @@ mcb:$t('trips when too much current passes. The number on it is in amps.','sare 
 rcd:$t('trips when part of the current doesn\'t come back, for example through a person.','sare când o parte din curent nu se întoarce, de exemplu trece printr-un om.'),
 cab:$t('the wire inside the wall. The thicker it is (mm²), the more current it can carry.','firul din perete. Cu cât e mai gros (mm²), cu atât duce mai mult curent.'),
 prz:$t('has three terminals: phase, neutral and earth.','are trei borne: fază, nul și împământare.'),
+spd:$t('leads a surge from the network to earth, before it reaches the appliances. At 230 V it does nothing.','duce spre pământ o supratensiune venită din rețea, înainte să ajungă la aparate. La 230 V nu face nimic.'),
 apl:$t('a consumer in the house. Its power is in watts (W). Click it to switch it on or off.','un consumator din casă. Puterea lui e în wați (W). Dă click ca să îl pornești sau să îl oprești.'),
 om:$t('stands on the ground. You see how much current would pass through the body.','stă pe pământ. Vezi cât curent ar trece prin corp.'),
 tst:$t('lights up if the wire it touches is live.','luminează dacă firul atins e sub tensiune.'),
@@ -2092,6 +2117,20 @@ const LESSONS=[
  goals:[{t:$t('When the person touches the phase, a 30 mA RCD cuts the current','Când omul atinge faza, un diferențial de 30 mA întrerupe curentul'),f:q=>{const x=q.sim(rearm);return x.all('om').length>0&&x.all('apl').length>0&&x.all('om').every(p=>x.s.net(p.id,0)===x.s.net('AP1',0)&&x.I(p)<5e-4&&x.s.V(p.id,1)!==null)&&x.all('rcd').some(p=>p.broken&&p.p.Idn<=.03)}},{t:$t('With nobody touching, the appliance runs and the RCD holds','Când nu atinge nimeni, aparatul merge, iar diferențialul ține'),f:q=>q.all('rcd').length>0&&loads(q.sim(c=>{rearm(c);Engine.removeParts(c,c.parts.filter(p=>p.t==='om').map(p=>p.id))}))}],
  hints:[$t('Drag QD1 down until it sits on both the brown and the blue wire, then drop it. The wires split by themselves.','Trage QD1 în jos până stă pe ambele fire, maro și albastru, apoi lasă-l. Firele se despart singure.'),$t('Or by hand: delete the L and N wires, bring them from RT1 to the inputs of QD1, and from its outputs to AP1.','Sau cu mâna: șterge firele L și N, adu-le de la RT1 la intrările lui QD1, apoi de la ieșirile lui la AP1.'),$t('PE goes past the RCD, not through it.','PE trece pe lângă diferențial, nu prin el.')],
  quiz:{q:$t('A person touches the phase with one hand and the neutral with the other, standing on dry wood. Does the RCD trip?','Un om atinge faza cu o mână și nulul cu cealaltă, stând pe lemn uscat. Sare diferențialul?'),a:[$t('Yes, always','Da, întotdeauna'),$t('No: all the current returns on the neutral','Nu: tot curentul se întoarce pe nul'),$t('Only if it is new','Doar dacă e nou')],ok:1,w:$t('For the RCD, that person looks like an ordinary appliance. It saves lives often, but not always. Switching off and checking remain the first rule.','Pentru diferențial, omul arată ca un aparat obișnuit. Salvează vieți des, dar nu mereu. Prima regulă rămâne: oprești și verifici.')}},
+{id:'baie',m:'tablou',needs:['QD1'],t:$t('The bathroom: water changes everything','Baia: apa schimbă totul'),
+ th:$t(`<p>Dry skin holds the current back. <b>Wet skin</b> doesn't: the body drops to about 1000 Ω or less, and barefoot you stand directly on earth. The same fault becomes much more dangerous.</p><p>Here, the phase inside the water heater AP1 touches its metal case. OM1, wet, has a hand on the case. About 230 mA flow through the body, and nothing trips! There are <b>two mistakes</b>:</p><ul><li>the RCD is set to 300 mA: it protects against fire, not people</li><li>the case has no earth</li></ul><p>Repair both. When QD1 trips, repair the fault too: select AP1 and press the fault button, then lift the levers.</p><div class="tip">In Romania and in Moldova alike, the bathroom needs a 30 mA RCD.</div>`,`<p>Pielea uscată ține curentul pe loc. <b>Pielea udă</b> nu: corpul scade la circa 1000 Ω sau mai puțin, iar desculț stai direct pe pământ. Același defect devine mult mai periculos.</p><p>Aici, în boilerul AP1, faza atinge carcasa metalică. OM1 e ud și ține mâna pe carcasă. Prin corp trec circa 230 mA și nu sare nimic! Sunt <b>două greșeli</b>:</p><ul><li>diferențialul e de 300 mA: protejează de incendiu, nu oamenii</li><li>carcasa nu are împământare</li></ul><p>Repară-le pe amândouă. După ce sare QD1, repară și defectul: selectează AP1 și apasă butonul de defect, apoi ridică manetele.</p><div class="tip">Și în România, și în Moldova, baia are nevoie de diferențial de 30 mA.</div>`),
+ start:'RT1 mains 0 0 0; QD1 rcd 9 -1 0 Idn=0.3; Q1 mcb 17 -2 0; AP1 apl 27 0 0 P=2000 def=true; OM1 om 36 2 1 R=1000; GND1 gnd 36 7 0 | RT1.0-QD1.0 RT1.1-QD1.1 QD1.2-Q1.0 Q1.1-AP1.0 QD1.3-AP1.1 OM1.0-AP1.2 OM1.1-GND1.0',
+ sol:'RT1 mains 0 0 0; QD1 rcd 9 -1 0 Idn=0.03; Q1 mcb 17 -2 0; AP1 apl 27 0 0 P=2000; OM1 om 36 2 1 R=1000; GND1 gnd 36 7 0 | RT1.0-QD1.0 RT1.1-QD1.1 QD1.2-Q1.0 Q1.1-AP1.0 QD1.3-AP1.1 OM1.0-AP1.2 OM1.1-GND1.0 RT1.2-AP1.2',
+ goals:[{t:$t('At a fault, a 30 mA RCD cuts the current, even if it is only a small leak','La defect, un diferențial de 30 mA întrerupe curentul, chiar dacă e doar o scurgere mică'),f:q=>q.all('om').length>0&&q.all('apl').length>0&&[['def',true],['fx','lk']].every(([k,v])=>{const x=q.sim(c=>{rearm(c);for(const p of c.parts)if(p.t==='apl'){p.p.on=true;p.p.def=false;p.p.fx='';p.p[k]=v}});return x.all('rcd').some(p=>p.broken&&p.p.Idn<=.03)&&x.all('apl').every(p=>cold(x,p,0))&&x.all('om').every(p=>x.I(p)<5e-4)})},{t:$t('The case of the water heater is earthed (PE)','Carcasa boilerului e legată la împământare (PE)'),f:q=>q.all('apl').length>0&&q.all('apl').every(p=>sameNet(q,p,2,2))},{t:$t('With the fault repaired, the water heater runs','Cu defectul reparat, boilerul merge'),f:q=>q.all('apl').every(p=>!p.p.def&&!p.p.fx)&&loads(q)&&q.all('om').every(p=>q.I(p)<5e-4)}],
+ hints:[$t('Select QD1. Above what current does it trip?','Selectează QD1. Peste ce curent sare?'),$t('Bring PE from RT1 to the lower terminal of AP1.','Adu PE de la RT1 la borna de jos a lui AP1.'),$t('Select AP1 and press “Fault: the phase touches the case” to repair it. Then lift QD1 and Q1.','Selectează AP1 și apasă „Defect: faza atinge carcasa” ca să îl repari. Apoi ridică QD1 și Q1.')],
+ quiz:{q:$t('Where in the bathroom may you have an ordinary 230 V socket for the washing machine?','Unde în baie poate sta o priză obișnuită de 230 V, pentru mașina de spălat?'),a:[$t('Above the bathtub, if it is high enough','Deasupra căzii, dacă e destul de sus'),$t('Anywhere, if it has a lid','Oriunde, dacă are capac'),$t('More than 60 cm from the edge of the bathtub, behind a 30 mA RCD','La peste 60 cm de marginea căzii, printr-un diferențial de 30 mA')],ok:2,w:$t('The first 60 cm around the bathtub are zone 2, where such sockets are forbidden. Beyond it they are allowed, with an RCD. Moldovan rules call that place zone 3. For a shower without a tray, the distance is 120 cm from the shower head.','Primii 60 cm din jurul căzii sunt zona 2, unde astfel de prize sunt interzise. Dincolo de ea sunt permise, cu diferențial. Normele din Moldova numesc acel loc zona 3. La un duș fără cădiță, distanța e de 120 cm de la para de duș.')}},
+{id:'descarcator',m:'tablou',needs:['DT1'],t:$t('The surge protector: when lightning strikes nearby','Descărcătorul: când trăsnește în apropiere'),
+ th:$t(`<p>When lightning strikes nearby or something large is switched in the network, thousands of volts can arrive on the wires, for a few millionths of a second. A breaker is far too slow. The electronics burn out.</p><p>The <b>surge protector</b> is like the overflow of a sink: normally nothing goes through it. When the level rises too high, it opens a path to earth, then closes by itself.</p><div class="formula">U ≈ 1300 + 10 · l</div><p>An ordinary appliance withstands about 2500 V. DT1 has <b>two mistakes</b>: a missing wire and connections that are far too long. Repair them, then test.</p><div class="tip">Select RT1 and press “Send a surge”. If AP1 burns out, replace it with the button in its panel.</div>`,`<p>Când trăsnește în apropiere sau se comută ceva mare în rețea, pe fire pot veni mii de volți, timp de câteva milionimi de secundă. Un disjunctor e mult prea lent. Electronica se arde.</p><p><b>Descărcătorul</b> e ca preaplinul unei chiuvete: în mod normal nu trece nimic prin el. Când nivelul crește prea mult, deschide un drum spre pământ, apoi se închide singur.</p><div class="formula">U ≈ 1300 + 10 · l</div><p>Un aparat obișnuit rezistă la circa 2500 V. DT1 are <b>două greșeli</b>: îi lipsește un fir, iar legăturile lui sunt mult prea lungi. Repară-le, apoi încearcă.</p><div class="tip">Selectează RT1 și apasă „Trimite o supratensiune”. Dacă AP1 se arde, înlocuiește-l din panoul lui.</div>`),
+ start:'RT1 mains 0 0 0; DT1 spd 11 6 0 len=200; Q1 mcb 11 -6 0; AP1 apl 23 0 0 P=100 | RT1.0-Q1.0 Q1.1-AP1.0 RT1.1-AP1.1 RT1.2-AP1.2 RT1.0-DT1.0 RT1.1-DT1.1',
+ sol:'RT1 mains 0 0 0; DT1 spd 11 6 0 len=50; Q1 mcb 11 -6 0; AP1 apl 23 0 0 P=100 | RT1.0-Q1.0 Q1.1-AP1.0 RT1.1-AP1.1 RT1.2-AP1.2 RT1.0-DT1.0 RT1.1-DT1.1 RT1.2-DT1.2',
+ goals:[{t:$t('AP1 runs and would survive a surge of 6000 V','AP1 merge și ar rezista la o supratensiune de 6000 V'),f:q=>{const x=q.sim(c=>{rearm(c);for(const p of c.parts)if(p.t==='apl')delete p.broken});return loads(x)&&Engine.surge(x.c).every(p=>!p.hit)}},{t:$t('DT1 has L, N and PE, with connections of at most 50 cm','DT1 are L, N și PE, cu legături de cel mult 50 cm'),f:q=>(x=>x.all('spd').some(p=>p.p.len<=50&&[0,1,2].every(i=>sameNet(x,p,i,i))))(q.sim(rearm))}],
+ hints:[$t('Which terminal of DT1 has no wire?','Care bornă a lui DT1 nu are niciun fir?'),$t('Select DT1 and shorten its connections: with 200 cm, 3300 V are left.','Selectează DT1 și scurtează-i legăturile: cu 200 cm rămân 3300 V.')],
+ quiz:{q:$t('After a storm, the little window of the surge protector has turned red. What does it mean?','După o furtună, ferestruica descărcătorului s-a făcut roșie. Ce înseamnă?'),a:[$t('It worked and is ready for the next one','A funcționat și e gata pentru următoarea'),$t('It is worn out and no longer protects: it has to be replaced','E uzat și nu mai protejează: trebuie înlocuit'),$t('The mains voltage is too high right now','Tensiunea rețelei e prea mare chiar acum')],ok:1,w:$t('Every surge wears it a little. The house still has power, so you notice only by looking at the window. Check it after storms.','Fiecare supratensiune îl uzează puțin. În casă curentul merge mai departe, deci observi doar dacă te uiți la ferestruică. Verific-o după furtuni.')}},
 {id:'tabloul',m:'tablou',needs:['CB2','QD1'],t:$t('Challenge: the board with two mistakes','Provocare: tabloul cu două greșeli'),
  th:$t(`<p>A small panel: a 30 mA RCD for everything, then two circuits. Q1 feeds the light through 1.5 mm², Q2 feeds a socket appliance through 2.5 mm².</p><p>It has <b>two mistakes</b>, both common:</p><ul><li>the RCD trips as soon as AP1 starts, although nobody touches anything</li><li>one cable isn't protected by its breaker</li></ul><p>Find them and repair them.</p>`,`<p>Un tablou mic: un diferențial de 30 mA pentru tot, apoi două circuite. Q1 alimentează lumina prin 1,5 mm², Q2 un aparat de la priză prin 2,5 mm².</p><p>Are <b>două greșeli</b>, amândouă des întâlnite:</p><ul><li>diferențialul sare imediat ce pornește AP1, deși nu atinge nimeni nimic</li><li>un cablu nu e protejat de disjunctorul lui</li></ul><p>Găsește-le și repară-le.</p>`),
  start:'RT1 mains 0 0 0; QD1 rcd 9 -1 0; Q1 mcb 17 -8 0 In=16; CB1 cab 24 -8 0 S=1.5; L1 bulb 32 -6 1 R=529 P=100; Q2 mcb 17 -2 0 In=16; CB2 cab 24 -2 0 S=2.5; AP1 apl 34 5 0 P=2000 | RT1.0-QD1.0 RT1.1-QD1.1 QD1.2-Q1.0 QD1.2-Q2.0 Q1.1-CB1.0 CB1.1-L1.0 L1.1-QD1.3 Q2.1-CB2.0 CB2.1-AP1.0 AP1.1-RT1.1 RT1.2-AP1.2',
@@ -2334,6 +2373,11 @@ function dig(rows,cap){
 }
 // Literele care apar doar în teorie. Restul se iau din LEGEND, aceeași listă ca în lecție.
 const TLEG={
+baie:$t(`I|the current through the body, in amps.
+U|the voltage between the two points touched, in volts. Here 230 V.
+R|the resistance of the body, in ohms.`,`I|curentul prin corp, în amperi.
+U|tensiunea dintre cele două puncte atinse, în volți. Aici 230 V.
+R|rezistența corpului, în ohmi.`),
 putere:$t(`R|the resistance of the part, in ohms.`,`R|rezistența piesei, în ohmi.`),
 serie:$t(`U|the voltage of the source, in volts.
 U₁, U₂|the voltage across each part. Together they make up U.`,`U|tensiunea sursei, în volți.
@@ -5635,6 +5679,137 @@ Creează o scurgere mică, intenționată. Apasă-l regulat, cum spune producăt
 ! Cu un singur diferențial pentru toată casa, o scurgere în bucătărie lasă toată locuința pe întuneric. Mai bine două sau mai multe.
 = Disjunctorul păzește firele, diferențialul te păzește pe tine.`);
 
+// Zonele băii, văzute din lateral, la scară: 100 px = 1 m.
+const bathZones=()=>{const Z=(x,y,w,h,k,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${k}" opacity="${o}"/>`,L=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`,ax='fill="none" stroke="var(--muted)" stroke-width="1.5"';
+  return fig(`<svg class="plot" viewBox="0 0 600 310" role="img" aria-label="${$t('The zones of a bathroom','Zonele unei băi')}">${Z(60,35,170,170,'#f0752c',.3)}${Z(60,205,170,55,'#e5324a',.45)}${Z(230,35,60,225,'#e8a92c',.3)}${Z(290,35,250,225,'#3fae55',.15)}<path d="M60 205V260H230V205" fill="none" stroke="var(--text)" stroke-width="3"/><path d="M20 260H560" stroke="var(--muted)" stroke-width="2.5"/><path d="M48 35V260M43 35H53M43 260H53M230 274H290M230 269V279M290 269V279" ${ax}/><rect x="390" y="140" width="34" height="34" rx="6" fill="var(--canvas)" stroke="var(--text)" stroke-width="2"/><circle cx="401" cy="157" r="3" fill="var(--text)"/><circle cx="413" cy="157" r="3" fill="var(--text)"/>${L(145,238,$t('zone 0','zona 0'))}${L(145,120,$t('zone 1','zona 1'))}${L(260,120,$t('zone 2','zona 2'))}${L(415,75,$t('outside the zones','în afara zonelor'))}${L(407,196,$t('socket, with a 30 mA RCD','priză, cu diferențial de 30 mA'))}${L(44,24,$t('2.25 m','2,25 m'))}${L(260,296,'60 cm')}</svg>`,$t('Side view of a bathtub. In Moldova, the area just beyond zone 2 is still called zone 3.','O cadă văzută din lateral. În Moldova, locul de imediat după zona 2 se numește în continuare zona 3.'))};
+T('baie',[bathZones(),cir('RT1 mains 0 0 0; QD1 rcd 9 -1 0; Q1 mcb 17 -2 0; AP1 apl 27 0 0 P=2000 | RT1.0-QD1.0 RT1.1-QD1.1 QD1.2-Q1.0 Q1.1-AP1.0 QD1.3-AP1.1 RT1.2-AP1.2',$t('The water heater: 30 mA RCD, breaker, earthed case.','Boilerul: diferențial de 30 mA, disjunctor, carcasă legată la pământ.'))],
+`In the bathroom you are wet, barefoot and close to pipes, all at once. The rules are therefore stricter than anywhere else in the house.
+$ I = U / R
+|Body|Resistance|Current at 230 V|
+|dry skin|2000 Ω and more|at most 115 mA|
+|wet skin|about 1000 Ω|230 mA|
+Both are deadly. The difference is that, when wet, even a weak contact is enough.
+# The zones
+[1]
+|Zone|Where|What is allowed|
+|0|inside the bathtub or shower tray|only equipment made for it, at 12 V at most|
+|1|above it, up to 2.25 m|water heater, fan, light, fixed and made for zone 1|
+|2|the next 60 cm|the same, plus the special shaver socket|
+|outside|beyond 60 cm|sockets, with a 30 mA RCD|
+If the shower head is higher than 2.25 m, zone 1 rises up to it. For a shower without a tray, zone 1 extends 120 cm around the shower head and there is no zone 2.
+# Protection against water
+- *IPX7* in zone 0: withstands immersion
+- *IPX4* in zones 1 and 2: withstands splashes
+- *IPX5* where water jets are used for cleaning
+# Two layers of protection
+[2]
+- *The 30 mA RCD* cuts the current when it goes through a person.
+- *Earth* keeps the case near 0 V, so the RCD trips before anybody touches it.
+Metal pipes, a metal bathtub and the earthed cases are also joined together: this is the *supplementary bonding*. If everything you can touch is at the same voltage, no current goes through you.
+# Romania and Moldova
+Both rules start from the same standard, HD 60364-7-701. In Romania it is taken over in chapter 7.1 of I7: every bathroom circuit goes through a 30 mA RCD, except those at very low voltage or with a separation transformer. In Moldova, NCM G.01.02:2025 allows sockets only in zone 3, through an RCD or a separation transformer.
+# How to approach the mission
+> Select QD1 and set it to 30 mA.
+> Connect the PE of the mains to the case of AP1.
+> QD1 has tripped: repair the fault of AP1, then lift the levers.
+! No phone on the charger in the bathtub, no extension lead, no hair dryer near the water. An RCD reduces the danger, it doesn't remove it.
+= In the bathroom: sockets beyond 60 cm, everything through 30 mA, all metal earthed.`,
+`În baie ești ud, desculț și aproape de țevi, toate deodată. De aceea regulile sunt mai stricte decât oriunde în casă.
+$ I = U / R
+|Corpul|Rezistența|Curentul la 230 V|
+|piele uscată|2000 Ω sau mai mult|cel mult 115 mA|
+|piele udă|circa 1000 Ω|230 mA|
+Amândoi sunt mortali. Diferența e că, atunci când ești ud, ajunge și o atingere slabă.
+# Zonele
+[1]
+|Zona|Unde|Ce e permis|
+|0|în cadă sau în cădița de duș|doar aparate făcute pentru ea, la cel mult 12 V|
+|1|deasupra ei, până la 2,25 m|boiler, ventilator, lampă, fixe și făcute pentru zona 1|
+|2|următorii 60 cm|la fel, plus priza specială pentru aparat de ras|
+|în afară|dincolo de 60 cm|prize, cu diferențial de 30 mA|
+Dacă para de duș e mai sus de 2,25 m, zona 1 urcă până la ea. La un duș fără cădiță, zona 1 se întinde 120 cm în jurul parei, iar zona 2 nu există.
+# Protecția la apă
+- *IPX7* în zona 0: rezistă la scufundare
+- *IPX4* în zonele 1 și 2: rezistă la stropi
+- *IPX5* unde se curăță cu jet de apă
+# Două straturi de protecție
+[2]
+- *Diferențialul de 30 mA* întrerupe curentul când trece printr-un om.
+- *Împământarea* ține carcasa aproape de 0 V, iar diferențialul sare înainte să o atingă cineva.
+Țevile metalice, cada metalică și carcasele împământate se leagă și între ele: e *legătura de echipotențializare suplimentară*. Dacă tot ce poți atinge are aceeași tensiune, prin tine nu trece curent.
+# România și Moldova
+Ambele reguli pornesc de la același standard, HD 60364-7-701. În România e preluat în capitolul 7.1 din I7: fiecare circuit din baie trece printr-un diferențial de 30 mA, în afară de cele la tensiune foarte joasă sau cu transformator de separare. În Moldova, NCM G.01.02:2025 admite prize doar în zona 3, prin diferențial sau transformator de separare.
+# Cum abordezi misiunea
+> Selectează QD1 și pune-l pe 30 mA.
+> Leagă PE de la rețea la carcasa lui AP1.
+> QD1 a sărit: repară defectul lui AP1, apoi ridică manetele.
+! Fără telefon la încărcat în cadă, fără prelungitor, fără uscător de păr lângă apă. Diferențialul micșorează pericolul, nu îl elimină.
+= În baie: prizele dincolo de 60 cm, totul prin 30 mA, tot metalul la pământ.`);
+
+T('descarcator',[cir('RT1 mains 0 0 0; DT1 spd 11 6 0; Q1 mcb 11 -6 0; AP1 apl 23 0 0 P=100 | RT1.0-Q1.0 Q1.1-AP1.0 RT1.1-AP1.1 RT1.2-AP1.2 RT1.0-DT1.0 RT1.1-DT1.1 RT1.2-DT1.2',$t('DT1 stands beside the circuit, between the live wires and earth.','DT1 stă pe lângă circuit, între firele active și pământ.'))],
+`A surge is a very short and very high voltage. It comes from lightning, even kilometres away, or from large motors and lines being switched.
+[1]
+# How it works
+Inside is a part whose resistance depends on the voltage. At 230 V it is almost an open switch. At more than a thousand volts it conducts strongly and leads the surge to earth. Then it closes again by itself.
+$ U ≈ 1300 + 10 · l
+|Connections|What reaches the appliance|Appliance rated 2500 V|
+|30 cm|1600 V|survives|
+|50 cm|1800 V|survives|
+|100 cm|2300 V|barely survives|
+|200 cm|3300 V|burns out|
+The current rises so fast that even a straight wire opposes it, by about 1000 V for each metre. The figures are rounded, for learning.
+# The three types
+|Type|Where|Against what|
+|1|at the entry of a building with a lightning rod|part of the lightning current itself|
+|2|in the panel of the home|surges that come through the network|
+|3|next to a sensitive appliance|what is left after type 2|
+Type 3 works only behind a type 2.
+# When is it needed
+- *Romania, I7*: decided by the designer from the risk. It isn't needed against lightning if the supply comes entirely through underground cable.
+- *Moldova, NCM G.01.02:2025*: installed according to NCM G.02.02. With an overhead supply, it stands right at the entry to the house.
+With overhead lines, in the countryside, it is a good investment. In a flat fed underground, less urgent.
+# What it doesn't do
+- It doesn't protect against a broken neutral, when 300 or 400 V stay for minutes. That needs a voltage relay.
+- It doesn't replace the breaker, the RCD or the lightning rod.
+- It doesn't work without a good earth.
+# How to approach the mission
+> Bring PE to the free terminal of DT1.
+> Select DT1 and shorten its connections to 50 cm or less.
+> Select RT1 and send a surge.
+! Installing it means working in the panel, before the breakers, where the wires stay live. That is a job for an authorised electrician.
+= Short path to earth: L, N, PE and at most half a metre of wire.`,
+`O supratensiune e o tensiune foarte mare și foarte scurtă. Vine de la trăsnete, chiar aflate la kilometri distanță, sau de la comutarea unor motoare și linii mari.
+[1]
+# Cum funcționează
+Înăuntru e o piesă a cărei rezistență depinde de tensiune. La 230 V e aproape un întrerupător deschis. La peste o mie de volți conduce puternic și duce supratensiunea în pământ. Apoi se închide singură la loc.
+$ U ≈ 1300 + 10 · l
+|Legăturile|Ce ajunge la aparat|Aparat care ține 2500 V|
+|30 cm|1600 V|rezistă|
+|50 cm|1800 V|rezistă|
+|100 cm|2300 V|rezistă la limită|
+|200 cm|3300 V|se arde|
+Curentul crește atât de repede, încât și un fir drept i se opune, cu circa 1000 V pentru fiecare metru. Cifrele sunt rotunjite, pentru învățat.
+# Cele trei tipuri
+|Tipul|Unde|Împotriva a ce|
+|1|la intrarea unei clădiri cu paratrăsnet|o parte din chiar curentul trăsnetului|
+|2|în tabloul locuinței|supratensiunile venite prin rețea|
+|3|lângă un aparat sensibil|ce rămâne după tipul 2|
+Tipul 3 are efect doar în spatele unuia de tip 2.
+# Când e nevoie de el
+- *România, I7*: hotărăște proiectantul, după risc. Împotriva trăsnetului nu e necesar dacă alimentarea vine în întregime prin cablu subteran.
+- *Moldova, NCM G.01.02:2025*: se montează după NCM G.02.02. La alimentare aeriană, stă chiar la intrarea în casă.
+La linii aeriene, la țară, e o investiție bună. Într-un apartament alimentat subteran, mai puțin urgentă.
+# Ce nu face
+- Nu protejează la nul întrerupt, când 300 sau 400 V rămân minute întregi. Pentru asta e releul de tensiune.
+- Nu înlocuiește disjunctorul, diferențialul sau paratrăsnetul.
+- Nu funcționează fără o împământare bună.
+# Cum abordezi misiunea
+> Adu PE la borna liberă a lui DT1.
+> Selectează DT1 și scurtează-i legăturile la 50 cm sau mai puțin.
+> Selectează RT1 și trimite o supratensiune.
+! Montarea înseamnă lucru în tablou, înaintea disjunctoarelor, unde firele rămân sub tensiune. E treaba unui electrician autorizat.
+= Drum scurt spre pământ: L, N, PE și cel mult jumătate de metru de fir.`);
+
 T('tabloul',[],
 `A panel is a tree. The supply enters at the root, and every branch has its own guard.
 # From the entrance to the socket
@@ -6427,6 +6602,7 @@ Sigiliile contorului și tot ce e înaintea lui țin de distribuitor. Nimeni alt
 |electric hob|own circuit, calculated from its power|own circuit, breaker of at least 40 A, copper of at least 6 mm²|
 |30 mA RCD|general sockets up to 32 A, all bathroom circuits, lights in single-family homes|bathrooms, outdoor sockets, sockets on conductive floors; recommended for the others|
 |sockets in the bathroom|none at 230 V in zones 0, 1 and 2|only in zone 3, beyond zone 2, through an RCD or a separation transformer|
+|surge protector|not needed against lightning if the supply is entirely underground|according to NCM G.02.02; with an overhead supply, at the entry to the house|
 # In both countries
 - the switch goes on the phase
 - the breaker is chosen after the cable
@@ -6439,6 +6615,7 @@ The cable currents in this application come from the Romanian table for an insul
 |plita electrică|circuit propriu, calculat după putere|circuit propriu, disjunctor de cel puțin 40 A, cupru de cel puțin 6 mm²|
 |diferențial de 30 mA|prize obișnuite până la 32 A, toate circuitele din baie, lumini în locuințele unifamiliale|băi, prize de afară, prize pe pardoseli conductoare; recomandat la celelalte|
 |prize în baie|niciuna de 230 V în zonele 0, 1 și 2|doar în zona 3, dincolo de zona 2, prin diferențial sau transformator de separare|
+|descărcător|împotriva trăsnetului nu e necesar dacă alimentarea e toată subterană|după NCM G.02.02; la alimentare aeriană, la intrarea în casă|
 # În ambele țări
 - întrerupătorul se pune pe fază
 - disjunctorul se alege după cablu
@@ -6459,7 +6636,7 @@ biti:pot,masoara poarta-si:biti poarta-sau:poarta-si,biti pulldown:biti,ohm cent
 latch:poarta-sau,centura bistabil:latch divizor-f:bistabil numara4:divizor-f,bistabil numarator:numara4 zecimal:numarator,poarta-si registru:bistabil
 astabil:tau,comparator,latch monostabil:astabil,tau cronometru:astabil,numarator,zecimal
 faza:primul,alternativ masoara230:faza,masoara priza:faza,masoara230 soc:faza,ohm trifazat:alternativ,faza
-disjunctor:siguranta,faza incarcare:disjunctor,putere,paralel cablu:incarcare,disjunctor plita:cablu,incarcare pamantare:soc,disjunctor diferential:soc,pamantare,kcl tabloul:diferential,cablu,disjunctor
+disjunctor:siguranta,faza incarcare:disjunctor,putere,paralel cablu:incarcare,disjunctor plita:cablu,incarcare pamantare:soc,disjunctor diferential:soc,pamantare,kcl baie:soc,pamantare,diferential descarcator:pamantare,disjunctor tabloul:diferential,cablu,disjunctor
 pefaza:soc,intrerupator dublu:pefaza,paralel capscara:pefaza,scara capcruce:capscara releu:capcruce,paralel senzor:pefaza,faza doza:pefaza,priza camera:pefaza,priza,doza
 prizamoarta:masoara230,doza nulrupt:prizamoarta,faza saredisj:disjunctor,incarcare saredif:diferential,saredisj borna:putere,prizamoarta inlocuire:soc,pefaza vizita:nulrupt,saredif,cablu
 x-becuri:intrerupator,paralel x-150:req-paralel,req-serie x-led:led,ohm x-cinci:divizor x-tau:tau x-viteze:blitz,tau x-invers:dioda x-si3:poarta-si x-sau:nand,poarta-sau
@@ -6474,10 +6651,10 @@ return{ids:Object.keys(S),symsOf,TLEG,html,src:S,refs,brief,sheets:SHEETS,sheet:
 /* ═══ INTERFAȚA ═══ */
 (()=>{
 const{DEF,LED,fmt,parse,pinPos,key,clone}=Engine,$=id=>document.getElementById(id),G=20,KEY='circuit-atlas-v1';
-const GROUPS={baza:['bat','res','bulb','sw','led','am','vm','pot','fuse','spdt','btn','gnd','out'],av:['cap','ind','ac','dio','zen','npn','pnp','nmos','op','mm','gnd','out'],dig:['lin','clk','probe','not','and','or','nand','nor','xor','dff','cnt','seg','t555','gnd'],casa:['mains','mcb','rcd','cab','prz','apl','bulb','sw','btn','spdt','crs','rel','pir','clm','om','tst','mm','gnd']};
+const GROUPS={baza:['bat','res','bulb','sw','led','am','vm','pot','fuse','spdt','btn','gnd','out'],av:['cap','ind','ac','dio','zen','npn','pnp','nmos','op','mm','gnd','out'],dig:['lin','clk','probe','not','and','or','nand','nor','xor','dff','cnt','seg','t555','gnd'],casa:['mains','mcb','rcd','spd','cab','prz','apl','bulb','sw','btn','spdt','crs','rel','pir','clm','om','tst','mm','gnd']};
 const PAL=[...new Set(Object.values(GROUPS).flat())],isQ=p=>Engine.SEMI.has(p.t),DIGIT='1234567890';
-const SHORT={sw:$t('Switch','Întrerup.'),am:$t('Ammeter','Amperm.'),vm:'Voltm.',mm:'Multim.',pot:$t('Potent.','Potențiom.'),cap:$t('Capac.','Condens.'),fuse:$t('Fuse','Sigur.'),spdt:$t('2-way','Comut.'),ac:'Gener.',npn:'NPN',pnp:'PNP',nmos:'MOSFET',op:$t('Op-amp','Ampl. op.'),zen:'Zener',res:$t('Resist.','Rezist.'),lin:$t('Input','Intrare'),clk:$t('Clock','Ceas'),probe:$t('Probe','Sondă'),not:$t('NOT','NU'),and:$t('AND','ȘI'),or:$t('OR','SAU'),nand:$t('NAND','ȘI-NU'),nor:$t('NOR','SAU-NU'),xor:$t('XOR','SAU-EX'),dff:$t('Flip-flop','Bistabil'),cnt:$t('Counter','Numărăt.'),seg:$t('Display','Afișaj'),t555:'555',mains:$t('Mains','Rețea'),mcb:$t('Breaker','Disj.'),rcd:$t('RCD','Difer.'),tst:$t('Tester','Creion'),crs:$t('Cross','Cruce'),rel:$t('Relay','Releu'),pir:$t('Sensor','Senzor'),clm:$t('Connect.','Clemă')};
-const isDig=Engine.isDig,isGate2=p=>Engine.LOGIC[p.t]?.gate&&p.t!=='not',isTall=p=>p.t==='spdt'||p.t==='crs'||p.t==='rel'||p.t==='pir'||p.t==='op'||p.t==='rcd'||isGate2(p);
+const SHORT={sw:$t('Switch','Întrer.'),am:$t('Ammeter','Amperm.'),vm:'Voltm.',mm:'Multim.',pot:$t('Potent.','Potențiom.'),cap:$t('Capac.','Condens.'),fuse:$t('Fuse','Sigur.'),spdt:$t('2-way','Comut.'),ac:'Gener.',npn:'NPN',pnp:'PNP',nmos:'MOSFET',op:$t('Op-amp','Ampl. op.'),zen:'Zener',res:$t('Resist.','Rezist.'),lin:$t('Input','Intrare'),clk:$t('Clock','Ceas'),probe:$t('Probe','Sondă'),not:$t('NOT','NU'),and:$t('AND','ȘI'),or:$t('OR','SAU'),nand:$t('NAND','ȘI-NU'),nor:$t('NOR','SAU-NU'),xor:$t('XOR','SAU-EX'),dff:$t('Flip-flop','Bistabil'),cnt:$t('Counter','Numărăt.'),seg:$t('Display','Afișaj'),t555:'555',mains:$t('Mains','Rețea'),mcb:$t('Breaker','Disj.'),rcd:$t('RCD','Difer.'),spd:$t('Surge','Descăr.'),tst:$t('Tester','Creion'),crs:$t('Cross','Cruce'),rel:$t('Relay','Releu'),pir:$t('Sensor','Senzor'),clm:$t('Conn.','Clemă'),apl:$t('Appl.','Aparat')};
+const isDig=Engine.isDig,isGate2=p=>Engine.LOGIC[p.t]?.gate&&p.t!=='not',isTall=p=>p.t==='spdt'||p.t==='spd'||p.t==='crs'||p.t==='rel'||p.t==='pir'||p.t==='op'||p.t==='rcd'||isGate2(p);
 const BOX=new Set(['mains','prz','apl']); // piese înalte ale instalației, cu numele deasupra
 const BIG={dff:50,t555:50,cnt:70,seg:70,mains:50,prz:50,apl:50},isBig=p=>p.t in BIG; // jumătate din înălțimea capsulei, în px
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -6612,6 +6789,7 @@ Object.assign(REAL,{
   mcb:p=>ln('M-40 0H-20M20 0H40')+`<rect x="-21" y="-19" width="42" height="38" rx="4" fill="#e9edf5" stroke="var(--metal)" stroke-width="1.5"/>`+lever(p,-2)+txt(p,14,11,p.p.In,9,'#14203a')+txt(p,-14,11,'B',9,'#14203a'),
   rcd:p=>ln('M-40 -20H-26M26 -20H40',KL)+ln('M-40 20H-26M26 20H40',KN)+`<rect x="-27" y="-31" width="54" height="62" rx="4" fill="#e9edf5" stroke="var(--metal)" stroke-width="1.5"/>`+lever(p,-9)+txt(p,-1,20,Math.round(p.p.Idn*1000)+' mA',10,'#14203a')+`<circle cx="18" cy="-20" r="5" fill="#fbbf24" stroke="#8a6110"/>`+txt(p,18,-20,'T',7,'#231a02'),
   cab:p=>ln('M-40 0H40',KL,Math.min(8,2.5+p.p.S*.7))+`<rect x="-25" y="-9" width="50" height="18" rx="9" fill="${p.broken?'#3a1c1c':'#8a93a6'}" stroke="var(--metal)"/>`+txt(p,0,0,String(p.p.S).replace('.',$t('.',',')),10,p.broken?'#ff9aa8':'#14203a')+burnt(p),
+  spd:p=>ln('M-40 -20H-26',KL)+ln('M-40 20H-26',KN)+ln('M26 0H40',KP)+`<rect x="-27" y="-31" width="54" height="62" rx="4" fill="#e9edf5" stroke="var(--metal)" stroke-width="1.5"/><path d="M3 -24L-9 -4H-1L-4 12L9 -8H1Z" fill="#fbbf24" stroke="#8a6110"/><rect x="-7" y="18" width="14" height="7" rx="2" fill="#3fae55"/>`,
   prz:p=>leads(-40,-24)+`<rect x="-28" y="-46" width="62" height="92" rx="9" fill="#eef1f7" stroke="var(--metal)" stroke-width="2"/><circle cx="3" r="26" fill="#d9deea" stroke="#aab3c5" stroke-width="1.5"/><circle cx="3" cy="-10" r="4.5" fill="#1b2233"/><circle cx="3" cy="10" r="4.5" fill="#1b2233"/><path d="M-23 -5V5M29 -5V5" stroke="#b98a2c" stroke-width="5"/>`,
   apl:(p,s)=>{const on=s&&s.ei[p.id][0]&&Math.abs(s.ei[p.id][0].I)>1e-6,h=s&&Engine.hotAt(s,p.id,2);return leads(-40,-24)+`<rect x="-28" y="-46" width="62" height="92" rx="7" fill="#dfe5f0" stroke="${h?'#e5324a':'var(--metal)'}" stroke-width="${h?4:2}"/><rect x="-22" y="-40" width="50" height="12" rx="3" fill="#b9c3d6"/><circle cx="20" cy="-34" r="4" fill="${on?'#3fe06f':'#6b7690'}"/><circle cx="3" cy="4" r="22" fill="#8fa0bd" stroke="#5f6d88" stroke-width="3"/><path d="M-10 4q6 -6 13 0t13 0" stroke="${on?'#fff':'#c3ccdd'}" stroke-width="3" fill="none"/>`+(p.p.def?`<path d="M-14 -30L-22 -14H-15L-19 0L-7 -18H-14Z" fill="#e5324a"/>`:'')},
   rel:(p,s)=>{const k=s&&Math.abs(s.ei[p.id]?.[0]?.I||0)>.01;return ln('M-40 -20H-26M26 -20H40',KL)+ln('M-40 20H-26M26 20H40')+`<rect x="-27" y="-31" width="54" height="62" rx="4" fill="#e9edf5" stroke="var(--metal)" stroke-width="1.5"/>`+lever(p,-9)+txt(p,-15,20,'A1',8,'#14203a')+txt(p,15,20,'A2',8,'#14203a')+`<circle cy="20" r="4" fill="${k?'#ff7a2f':'#b3bccd'}"/>`},
@@ -6626,6 +6804,7 @@ Object.assign(SCH,{
   mcb:p=>contact(p,0)+Y('M12 -4L20 4M20 -4L12 4',2)+(p.broken?`<circle cy="-14" r="4" fill="var(--red)"/>`:''),
   rcd:p=>contact(p,-20)+contact(p,20)+`<ellipse cx="-27" rx="5" ry="29" fill="none" stroke="var(--sym)" stroke-width="2"/>`+txt(p,2,3,'IΔ',12,'var(--sym)')+(p.broken?`<circle cx="22" cy="0" r="4" fill="var(--red)"/>`:''),
   cab:p=>Y('M-40 0H40')+Y('M-8 9L0 -9M0 9L8 -9',2)+burnt(p),
+  spd:p=>`<rect x="-26" y="-31" width="52" height="62" fill="var(--canvas)" stroke="var(--sym)" stroke-width="2.5"/>`+Y('M-40 -20H-26M-40 20H-26M26 0H40')+Y('M-12 -10H12V10H-12ZM-20 14L16 -16',2)+txt(p,0,22,'SPD',10,'var(--sym)'),
   prz:p=>leads(-40,-22)+`<rect x="-22" y="-48" width="50" height="96" fill="var(--canvas)" stroke="var(--sym)" stroke-width="2.5"/>`+Y('M18 -20A20 20 0 0 0 18 20M-2 0H-14M-2 -12V12'),
   apl:p=>leads(-40,-22)+`<rect x="-22" y="-48" width="54" height="96" fill="var(--canvas)" stroke="var(--sym)" stroke-width="2.5"/>`+txt(p,5,0,fmt(p.p.P,'W'),11,'var(--sym)')+(p.p.def?ln('M-4 -40L-10 -24H-3L-8 -8','#e5324a',2.5):''),
   rel:p=>contact(p,-20)+Y('M-40 20H-14M14 20H40')+`<rect x="-14" y="11" width="28" height="18" fill="var(--canvas)" stroke="var(--sym)" stroke-width="2.5"/>`+`<path d="M0 11V-20" stroke="var(--sym)" stroke-width="1.5" stroke-dasharray="4 4"/>`,
@@ -6650,6 +6829,7 @@ function wireArt(w,d,role,k=4){
   if(r===2)return ln(d,KP,k)+ln(d,'#f2d024',k*.45).replace('/>',' stroke-dasharray="7 9"/>');
   return ln(d,r?KN:blind()||Engine.hotAt(sol,...w.a)?KL:`color-mix(in srgb,${KL} 45%,var(--wire))`,k);
 }
+for(const A of[REAL,SCH]){const f=A.apl;A.apl=(p,s)=>f(p,s)+burnt(p)}
 const art=(p,s)=>(mem.view==='schema'?SCH:REAL)[p.t](p,s);
 
 /* ── simulare + desen ── */
@@ -6720,6 +6900,7 @@ function inner(p){
   const e=sol.ei[p.id];
   if(p.t==='pot')return[['M-40 0H0',e[0].I],['M0 0H40',e[1].I],['M0 0V-40',e[0].I-e[1].I]];
   if(isDig(p)||p.t==='t555')return[];
+  if(p.t==='spd')return[];
   if(p.t==='mains')return[['M0 -40H40',e[0].I],['M40 0H0',e[0].I+e[1].I],['M40 40H0',-e[1].I]];
   if(p.t==='rcd'){const q=sol.pole[p.id]||[0,0];return[['M-40 -20H40',q[0]||0],['M-40 20H40',q[1]||0]]}
   if(p.t==='apl'&&e.length)return[['M-40 -40H0V0H-40',e[0].I],...(e[1]?[['M-40 -40H8V40H-40',e[1].I]]:[])];
@@ -6741,9 +6922,9 @@ const above=p=>{
 function label(p){
   if(p.t==='node'||p.t==='gnd')return'';
   if(p.t==='out'){const l=p.rot===2;return`<text class="lab-t" x="${p.x*G+(l?-14:14)}" y="${p.y*G+4}" text-anchor="${l?'end':'start'}">${nameOf(p)} <tspan class="v">${meter(p,sol)}</tspan></text>`}
-  const q=p.p,val={bat:()=>fmt(q.V,'V'),res:()=>fmt(q.R,'Ω'),bulb:()=>fmt(q.R,'Ω'),pot:()=>fmt(q.R,'Ω')+' · '+Math.round(q.k)+'%',fuse:()=>fmt(q.Imax,'A'),zen:()=>fmt(q.Vz,'V'),npn:()=>'β '+q.beta,pnp:()=>'β '+q.beta,cap:()=>fmt(q.C,'F'),ind:()=>fmt(q.L,'H'),ac:()=>`${fmt(q.V,'V')} · ${fmt(q.f,'Hz')}`,clk:()=>fmt(q.f,'Hz'),am:()=>mem.view==='schema'?meter(p,sol):'',vm:()=>mem.view==='schema'?meter(p,sol):'',mm:()=>mem.view==='schema'?meter(p,sol):'',mcb:()=>fmt(q.In,'A'),rcd:()=>fmt(q.Idn,'A'),cab:()=>fmt(q.S,'mm²'),pir:()=>q.dark?'':$t('day','zi'),apl:()=>fmt(q.P,'W'),mains:()=>'230 V'}[p.t]?.()||'';
+  const q=p.p,val={bat:()=>fmt(q.V,'V'),res:()=>fmt(q.R,'Ω'),bulb:()=>fmt(q.R,'Ω'),pot:()=>fmt(q.R,'Ω')+' · '+Math.round(q.k)+'%',fuse:()=>fmt(q.Imax,'A'),zen:()=>fmt(q.Vz,'V'),npn:()=>'β '+q.beta,pnp:()=>'β '+q.beta,cap:()=>fmt(q.C,'F'),ind:()=>fmt(q.L,'H'),ac:()=>`${fmt(q.V,'V')} · ${fmt(q.f,'Hz')}`,clk:()=>fmt(q.f,'Hz'),am:()=>mem.view==='schema'?meter(p,sol):'',vm:()=>mem.view==='schema'?meter(p,sol):'',mm:()=>mem.view==='schema'?meter(p,sol):'',mcb:()=>fmt(q.In,'A'),rcd:()=>fmt(q.Idn,'A'),cab:()=>fmt(q.S,'mm²'),pir:()=>q.dark?'':$t('day','zi'),spd:()=>fmt(q.len,'cm'),apl:()=>fmt(q.P,'W'),mains:()=>'230 V'}[p.t]?.()||'';
   const I=Math.abs(sol.I[p.id]),U=Math.abs(sol.U[p.id]||0);
-  const hot=heat.get(p.id),txt=hot>.02?(p.broken?$t('cooling','se răcește'):$t('heat','căldură'))+` ${Math.round(hot*100)}%`:p.t==='pir'&&p.p.on?$t('off in ','se stinge în ')+fmt(Math.ceil(hold.get(p.id)??p.p.tm),'s'):!mem.vals||['am','vm','mm','pot','sw','btn','spdt','crs','rel','pir','clm','fuse','mcb','rcd','cab','prz','tst'].includes(p.t)||isDig(p)||(!live&&I<1e-8)?'':I>(isMains()?200:Engine.SHORT_A)?$t('short circuit','scurtcircuit'):['bat','ac','mains','apl','om'].includes(p.t)?fmt(I,'A'):`${fmt(p.t==='op'?sol.U[p.id]:U,'V')} · ${fmt(I,'A')}`;
+  const hot=heat.get(p.id),txt=hot>.02?(p.broken?$t('cooling','se răcește'):$t('heat','căldură'))+` ${Math.round(hot*100)}%`:p.t==='pir'&&p.p.on?$t('off in ','se stinge în ')+fmt(Math.ceil(hold.get(p.id)??p.p.tm),'s'):!mem.vals||['am','vm','mm','pot','sw','btn','spdt','crs','rel','pir','spd','clm','fuse','mcb','rcd','cab','prz','tst'].includes(p.t)||isDig(p)||(!live&&I<1e-8)?'':I>(isMains()?200:Engine.SHORT_A)?$t('short circuit','scurtcircuit'):['bat','ac','mains','apl','om'].includes(p.t)?fmt(I,'A'):`${fmt(p.t==='op'?sol.U[p.id]:U,'V')} · ${fmt(I,'A')}`;
   let x=p.x*G,y=p.y*G,a='middle';const wide=isTall(p);
   if(BOX.has(p.t))return`<text class="lab-t" x="${x}" y="${y-(p.rot%2?62:58)-(txt?15:0)}" text-anchor="middle">${p.id}${val?` <tspan class="v">${val}</tspan>`:''}${txt?`<tspan x="${x}" dy="15">${txt}</tspan>`:''}</text>`;
   if(isBig(p))return p.t==='seg'?`<text class="lab-t" x="${x}" y="${y-(p.rot%2?56:78)}" text-anchor="middle">${p.id}</text>`:`<text class="lab-c" x="${x}" y="${y+(p.t==='t555'?-2:4)}" text-anchor="middle">${p.id}${p.t==='t555'?`<tspan x="${x}" dy="14">555</tspan>`:p.t==='cnt'?`<tspan class="n" x="${x}" dy="20">${sol.dig[p.id]?.q??0}</tspan>`:''}</text>`;
@@ -6938,6 +7119,13 @@ function hover(e){
 svg.addEventListener('pointerleave',()=>$('tipbox').hidden=true);
 
 /* ── acțiuni ── */
+// Supratensiunea trece într-o clipă: pe masă rămâne doar urma ei, aparatele arse.
+function strike(){
+  const l=Engine.surge(c).filter(x=>x.U>10);if(!l.length)return toast($t('The surge reached no appliance: the path to them is open.','Supratensiunea nu a ajuns la niciun aparat: drumul spre ele e întrerupt.'));
+  for(const x of l)if(x.hit)part(x.id).broken=true;
+  if(l.some(x=>x.hit))change();
+  toast(l.map(x=>{const u=fmt(Math.round(x.U/10)*10,'V');return x.hit?$t(`${x.id} got ${u} and burned out`,`${x.id} a primit ${u} și s-a ars`):$t(`${x.id} got ${u} and survived`,`${x.id} a primit ${u} și a rezistat`)}).join('. '));
+}
 function toggle(p){if(p?.t==='sw'||p?.t==='lin')p.p.on=!p.p.on;else if(p?.t==='apl')p.p.on=!p.p.on;else if(p?.t==='mcb'||p?.t==='rcd'){if(p.broken){delete p.broken;p.p.on=true}else p.p.on=!p.p.on}else if(p?.t==='rel')p.p.on=!p.p.on;else if(p?.t==='pir'){hold.delete(p.id);if(!p.p.dark)toast($t('Somebody passed, but it is daylight: the sensor leaves the lamp off.','A trecut cineva, dar e zi: senzorul lasă lampa stinsă.'));p.p.mv=true}else if(p?.t==='spdt'||p?.t==='crs')p.p.pos=p.p.pos?0:1;else return false;change();return true}
 function addFree(t){
   const W=$('stage').clientWidth,H=$('stage').clientHeight,[x0,y0]=grid([(W/2-vw.x)/vw.k,(H/2-vw.y)/vw.k]);
@@ -6990,6 +7178,7 @@ const FIELDS={
   mcb:[{k:'In',l:$t('Rated current','Curent nominal'),u:'A',only:1,pre:[6,10,16,20,25,32,40]}],
   rcd:[{k:'Idn',l:$t('Trips above','Sare peste'),u:'A',only:1,pre:[.03,.1,.3]}],
   cab:[{k:'S',l:$t('Section','Secțiune'),u:'mm²',only:1,pre:[1.5,2.5,4,6,10]},{k:'len',l:$t('Length','Lungime'),u:'m',min:1,max:50,st:1,lo:1,hi:200}],
+  spd:[{k:'len',l:$t('Length of its connections','Lungimea legăturilor lui'),u:'cm',only:1,pre:[30,50,100,200]}],
   pir:[{k:'tm',l:$t('Stays on for','Ține aprins'),u:'s',only:1,pre:[3,5,10,30]}],
   apl:[{k:'P',l:$t('Power','Putere'),u:'W',min:10,max:9000,log:1,lo:1,hi:20000,pre:[100,800,2000,3500]}],
   om:[{k:'R',l:$t('Body resistance','Rezistența corpului'),u:'Ω',min:500,max:1e5,log:1,lo:100,hi:1e6,pre:[1000,1500,10000]}],
@@ -7005,12 +7194,13 @@ let editKey='';
 const toS=(f,v)=>f.log?Math.log10(Math.max(v,f.min)):v;
 const nice=v=>Number(v.toPrecision(2));
 function dock(){
-  const p=sel.size===1&&part([...sel][0]),ed=$('edit'),k=p?[p.id,p.t,!!p.broken,p.p.on,p.p.pos,p.p.col,p.p.wave,p.p.mode,p.p.def,p.p.st,p.p.fx,p.p.S,p.p.In,p.p.Idn,p.p.tm,p.p.dark,live&&chans()].join():selW?'w'+selW:'n'+sel.size+c.parts.length;
+  const p=sel.size===1&&part([...sel][0]),ed=$('edit'),k=p?[p.id,p.t,!!p.broken,p.p.on,p.p.pos,p.p.col,p.p.wave,p.p.mode,p.p.def,p.p.st,p.p.fx,p.p.S,p.p.In,p.p.Idn,p.p.tm,p.p.dark,p.p.len,live&&chans()].join():selW?'w'+selW:'n'+sel.size+c.parts.length;
   if(k!==editKey){editKey=k;
     if(!p)ed.innerHTML=sel.size>1?`<h2>${sel.size}${$t(' parts selected',' piese selectate')}</h2><p class="muted" style="margin-top:6px">${$t('Drag any of them to move them together.','Trage de oricare ca să le muți împreună.')}</p>`:selW?`<h2>${$t('Wire','Fir')}</h2><p class="muted" style="margin-top:6px">${$t('Drag it to start a new branch. <kbd>Delete</kbd> removes it.','Trage de el ca să pornești o ramură nouă. <kbd>Delete</kbd> îl șterge.')}</p>`:`<h2>${$t('No part selected','Nicio piesă selectată')}</h2><p class="muted" style="margin-top:6px">${$t('Click a part to change its value and see what happens inside it.','Click pe o piesă ca să îi schimbi valoarea și să vezi ce se întâmplă în ea.')}</p>`;
     else ed.innerHTML=`<h2>${DEF[p.t].n}${p.t==='node'?'':' '+p.id}</h2>`+(p.broken?`<div class="row"><button class="btn pri" data-fix>${p.t==='mcb'||p.t==='rcd'?$t('Lift the lever','Ridică maneta'):$t('Replace the burned part','Înlocuiește piesa arsă')}</button></div>`:'')+
       (p.t==='sw'||p.t==='spdt'||p.t==='crs'?`<div class="row"><button class="btn pri" data-tg>${p.t!=='sw'?$t('Change position','Schimbă poziția'):p.p.on?$t('Open','Deschide'):$t('Close','Închide')}</button><span class="muted" style="align-self:center">${$t('or click the part','sau click pe piesă')}</span></div>`:'')+
       (p.t==='rel'||p.t==='pir'?`<div class="row"><button class="btn pri" data-tg>${p.t==='rel'?$t('Move the contact by hand','Mută contactul cu mâna'):$t('Pass in front of it','Treci prin fața lui')}</button><span class="muted" style="align-self:center">${$t('or click the part','sau click pe piesă')}</span></div>`:'')+
+      (p.t==='mains'||p.t==='spd'?`<div class="row"><button class="btn pri" data-sg>${$t('Send a surge','Trimite o supratensiune')}</button><span class="muted" style="align-self:center">${fmt(Engine.SURGE,'V')}</span></div>`:'')+
       (p.t==='pir'?`<div class="pre" style="margin-top:8px">${[[1,$t('It is dark','E întuneric')],[0,$t('It is daylight','E zi')]].map(([v,n])=>`<button data-dark="${v}" aria-pressed="${p.p.dark===!!v}" ${p.p.dark===!!v?'style="border-color:var(--accent)"':''}>${n}</button>`).join('')}</div>`:'')+
       (p.t==='lin'?`<div class="row"><button class="btn pri" data-tg>${$t('Set to ','Pune pe ')}${p.p.on?0:1}</button><span class="muted" style="align-self:center">${$t('or click the part','sau click pe piesă')}</span></div>`:'')+
       ((p.t==='mcb'||p.t==='rcd')&&!p.broken||p.t==='apl'?`<div class="row"><button class="btn pri" data-tg>${p.p.on?$t('Switch off','Oprește'):$t('Switch on','Pornește')}</button><span class="muted" style="align-self:center">${$t('or click the part','sau click pe piesă')}</span></div>`:'')+
@@ -7059,7 +7249,7 @@ $('edit').addEventListener('focusout',()=>setTimeout(dock));
 $('edit').addEventListener('focusin',e=>{if(e.target.type==='text')e.target.select()});
 $('edit').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.type==='text'){e.target.blur();svg.focus()}});
 $('edit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=part([...sel][0]);if(!p)return;
-  if('fix'in b.dataset){delete p.broken;change()}else if('dark'in b.dataset){p.p.dark=b.dataset.dark==='1';change()}else if('def'in b.dataset){p.p.def=!p.p.def;change()}else if('tight'in b.dataset){const w=p.p.st;p.p.st='ok';change();toast(w==='ok'?$t(`${p.id} was fine.`,`${p.id} era în regulă.`):$t(`${p.id} was the bad one. It is tight now.`,`${p.id} era vinovata. Acum e strânsă.`))}else if('hid'in b.dataset){p.p[p.t==='clm'?'st':'fx']=b.dataset.hid;change()}else if('tg'in b.dataset)toggle(p);else if(b.dataset.ch)channel(p.id,b.dataset.ch);else if(b.dataset.wave){p.p.wave=b.dataset.wave;change()}else if(b.dataset.mode){p.p.mode=b.dataset.mode;change()}else if(b.dataset.col){p.p.col=b.dataset.col;change()}else if(b.dataset.v){setProp(b.dataset.k,+b.dataset.v);commit()}});
+  if('fix'in b.dataset){delete p.broken;change()}else if('sg'in b.dataset)strike();else if('dark'in b.dataset){p.p.dark=b.dataset.dark==='1';change()}else if('def'in b.dataset){p.p.def=!p.p.def;change()}else if('tight'in b.dataset){const w=p.p.st;p.p.st='ok';change();toast(w==='ok'?$t(`${p.id} was fine.`,`${p.id} era în regulă.`):$t(`${p.id} was the bad one. It is tight now.`,`${p.id} era vinovata. Acum e strânsă.`))}else if('hid'in b.dataset){p.p[p.t==='clm'?'st':'fx']=b.dataset.hid;change()}else if('tg'in b.dataset)toggle(p);else if(b.dataset.ch)channel(p.id,b.dataset.ch);else if(b.dataset.wave){p.p.wave=b.dataset.wave;change()}else if(b.dataset.mode){p.p.mode=b.dataset.mode;change()}else if(b.dataset.col){p.p.col=b.dataset.col;change()}else if(b.dataset.v){setProp(b.dataset.k,+b.dataset.v);commit()}});
 $('whyH').addEventListener('click',e=>{const l=e.target.dataset.l;if(l){mem.lvl=+l;save();dock()}});
 
 /* ── osciloscopul ── */
@@ -7237,7 +7427,7 @@ function setView(v){mem.view=v;save();chrome();update()}
 function chrome(){
   document.documentElement.dataset.theme=mem.theme;$('svg').classList.toggle('schema',mem.view==='schema');document.querySelectorAll('#view button').forEach(b=>{b.classList.toggle('on',b.dataset.v===mem.view);b.setAttribute('aria-pressed',b.dataset.v===mem.view)});
   $('bVals').classList.toggle('on',mem.vals);$('bVals').setAttribute('aria-pressed',mem.vals);$('bFlow').textContent=mem.flow>0?$t('Current: + → −','Curent: + → −'):mem.flow<0?$t('Electrons: − → +','Electroni: − → +'):$t('Current: hidden','Curent: ascuns');$('bFlow').classList.toggle('on',!!mem.flow);
-  $('palette').innerHTML=`<div class="grp" role="group" aria-label="${$t('Part group','Grupa de piese')}">${[['baza',$t('Basic','De bază')],['av',$t('Advanced','Avansate')],['dig',$t('Digital','Digitale')],['casa',$t('Home','Casă')]].map(([g,n])=>`<button data-g="${g}" class="${mem.grp===g?'on':''}" aria-pressed="${mem.grp===g}">${n}</button>`).join('')}</div>`+GROUPS[mem.grp in GROUPS?mem.grp:'baza'].map(t=>{const i=PAL.indexOf(t);const p={id:'',t,rot:0,p:{...DEF[t].p,...(t==='bulb'?{}:{})}};return`<button class="pal" data-t="${t}" title="${DEF[t].n}${$t(': drag onto the bench or click',': trage pe masă sau click')}">${i<10?`<kbd>${DIGIT[i]}</kbd>`:''}<svg viewBox="${Engine.SEMI.has(t)?'-52 -32 104 64':t==='seg'?'-120 -74 240 148':BOX.has(t)?'-66 -52 132 104':t==='op'||t==='rcd'||t==='crs'||t==='rel'||t==='pir'||isGate2({t})?'-52 -34 104 68':`-42 -${t==='gnd'?14:26} 84 52`}">${isBig(p)&&t!=='seg'&&!BOX.has(t)?chipIcon(t):art(p,null)}</svg><span class="w">${DEF[t].n.replace($t(' gate','Poartă '),'').replace($t(' timer','Temporizator '),'')}</span><span class="s">${SHORT[t]||DEF[t].n}</span></button>`}).join('');
+  $('palette').innerHTML=`<div class="grp" role="group" aria-label="${$t('Part group','Grupa de piese')}">${[['baza',$t('Basic','De bază')],['av',$t('Advanced','Avansate')],['dig',$t('Digital','Digitale')],['casa',$t('Home','Casă')]].map(([g,n])=>`<button data-g="${g}" class="${mem.grp===g?'on':''}" aria-pressed="${mem.grp===g}">${n}</button>`).join('')}</div>`+GROUPS[mem.grp in GROUPS?mem.grp:'baza'].map(t=>{const i=PAL.indexOf(t);const p={id:'',t,rot:0,p:{...DEF[t].p,...(t==='bulb'?{}:{})}};return`<button class="pal" data-t="${t}" title="${DEF[t].n}${$t(': drag onto the bench or click',': trage pe masă sau click')}">${i<10?`<kbd>${DIGIT[i]}</kbd>`:''}<svg viewBox="${Engine.SEMI.has(t)?'-52 -32 104 64':t==='seg'?'-120 -74 240 148':BOX.has(t)?'-66 -52 132 104':t==='op'||t==='rcd'||t==='spd'||t==='crs'||t==='rel'||t==='pir'||isGate2({t})?'-52 -34 104 68':`-42 -${t==='gnd'?14:26} 84 52`}">${isBig(p)&&t!=='seg'&&!BOX.has(t)?chipIcon(t):art(p,null)}</svg><span class="w">${DEF[t].n.replace($t(' gate','Poartă '),'').replace($t(' timer','Temporizator '),'')}</span><span class="s">${SHORT[t]||DEF[t].n}</span></button>`}).join('');
 }
 $('palette').addEventListener('click',e=>{const g=e.target.dataset.g;if(g){mem.grp=g;save();chrome()}});
 $('palette').addEventListener('pointerdown',e=>{const b=e.target.closest('.pal');if(b&&!e.button){hideMenu();draft=null;drag={kind:'new',t:b.dataset.t,s:[e.clientX,e.clientY]}}});

@@ -504,6 +504,25 @@ test('senzorul: cere nul, aprinde doar pe întuneric și se stinge fără curent
   assert.deepEqual(met('senzor', start('senzor')), [false, false]);
   assert.deepEqual(met('senzor', wires('senzor', ['PS1.1-RT1.1', 'PS1.1-RT1.2'])), [false, false], 'împământarea nu ține loc de nul');
 });
+test('baia: 300 mA nu salvează omul ud, 30 mA da, iar împământarea se cere separat', () => {
+  const c = start('baie'), { s, burned } = settle(c); assert.deepEqual(burned, []); close(s.I.OM1, .23, 1e-2);
+  P(c, 'QD1').p.Idn = .03; assert.deepEqual(settle(c).burned.map(x => x.id), ['QD1']);
+  assert.deepEqual(met('baie', start('baie')), [false, false, false]);
+  const d = sol('baie'); P(d, 'QD1').p.Idn = .3; assert.deepEqual(met('baie', d), [false, true, true], 'cu 300 mA');
+  const e = wires('baie', ['RT1.2-AP1.2', 'RT1.2-AP1.2']); e.wires = e.wires.filter(w => !(w.a[0] === 'RT1' && w.a[1] === 2)); assert.deepEqual(met('baie', e), [true, false, true], 'fără PE');
+});
+test('descărcătorul: supratensiunea arde aparatul fără el, fără PE sau cu legături lungi', () => {
+  const U = f => { const c = sol('descarcator'); f?.(c); settle(c); return Engine.surge(c)[0]; };
+  const len = n => c => { P(c, 'DT1').p.len = n; };
+  for (const [n, u, hit] of [[30, 1600, false], [50, 1800, false], [100, 2300, false], [200, 3300, true]]) { const x = U(len(n)); close(x.U, u, .02); assert.equal(x.hit, hit, `${n} cm`); }
+  assert.ok(U(c => { c.parts = c.parts.filter(p => p.id !== 'DT1'); c.wires = c.wires.filter(w => w.a[0] !== 'DT1' && w.b[0] !== 'DT1'); }).hit, 'fără descărcător');
+  assert.ok(U(c => { c.wires = c.wires.filter(w => !(w.b[0] === 'DT1' && w.b[1] === 2)); }).hit, 'fără PE');
+  assert.ok(U(c => { P(c, 'Q1').p.on = false; }).U < 10, 'disjunctorul oprit izolează');
+  const c = sol('descarcator'); const { s } = settle(c); close(s.I.AP1, 100 / 230, 1e-3); assert.ok(Math.abs(s.pole.DT1?.[0] || s.ei.DT1[0].I) < 1e-8, 'la 230 V nu se văd puncte pe firele lui');
+  assert.match(codes(start('descarcator')), /warn:.*DT1.* nu e legat la împământare/); assert.deepEqual(met('descarcator', start('descarcator')), [false, false]);
+  P(c, 'DT1').p.len = 100; assert.deepEqual(met('descarcator', c), [true, false]);
+  P(c, 'AP1').broken = true; assert.match(codes(c), /err:.*AP1.*supratensiune/); for (const p of c.parts) assert.ok(Engine.explain(c, settle(c).s, p.id).simple);
+});
 test('camera: fiecare greșeală se vede separat', () => {
   assert.deepEqual(met('camera', start('camera')), [false, false, false]);
   assert.deepEqual(met('camera', wires('camera', ['RT1.2-PZ2.2', ''])), [true, true, false]);

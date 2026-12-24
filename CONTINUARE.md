@@ -1,21 +1,22 @@
 # De unde continuăm (24.12.2026)
 
-Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node --test test/engine.test.mjs` (90, toate trec).
+Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node --test test/engine.test.mjs` (92, toate trec).
 
 ## Ce e gata
-- 70 de lecții de electronică, 27 de electrician, 12 exerciții de laborator și antrenamentul de calcul, în română și engleză.
+- 70 de lecții de electronică, 29 de electrician, 12 exerciții de laborator și antrenamentul de calcul, în română și engleză.
 - Fișe rapide care se pot tipări, panoul de jos redimensionabil (tasta E), bifa care se poate scoate ca să reiei lecția.
 - La fiecare lecție: „Ce e pe masă”. Sub fiecare formulă: ce înseamnă literele și de unde se iau (`LEGEND`, `TLEG`, `WHAT`).
 - Suprasarcina: disjunctorul și cablul cedează după câteva secunde, cu „căldura” afișată lângă piesă. Scurtcircuitul sare pe loc. Obiectivele lecțiilor verifică starea finală (`settle` fără `heat`), masa folosește `warm`.
 - Releul de impuls (`rel`) și senzorul de mișcare (`pir`), cu câte o lecție. Comută singure în `react`, chemat de `settle`; timpul senzorului curge în `ambient`.
+- Baia (`baie`) și descărcătorul (`descarcator`, piesa `spd`). Supratensiunea nu trece prin `settle`: `Engine.surge` o rezolvă separat, iar butonul din panoul rețelei arde aparatele care primesc peste 2500 V.
+- Regula de 2 kW din I7 apare în „Cât duce un circuit”, „Disjunctorul protejează cablul” și în exercițiul cu bucătăria. Obiectivele lor verifică în continuare doar limita disjunctorului.
+- Diferențele dintre România și Moldova: fișa rapidă `tari` și textele de la plită, diferențial, baie și descărcător.
 
 ## Cum se scriu lecțiile
 Întâi o analogie și ceva ce se vede pe masă, apoi formula. Nicio literă și nicio piesă fără explicație (testele verifică).
 Rescrise mai simplu până acum: condensatorul, τ, blitzul. Celelalte se rescriu pe rând, când una pare grea.
 
 ## Ce a rămas
-- Lecție despre baie (I7, cap. 7.1) și una despre descărcătorul de supratensiune (I7, cap. 4.4). Textul e găsit, vezi mai jos.
-- De hotărât: I7 art. 5.4.7 prevede 2 kW instalați pe un circuit de prize din locuințe și circuit separat pentru receptoare peste 2 kW. Lecțiile „Cât duce un circuit”, „Disjunctorul protejează cablul” și exercițiul cu bucătăria calculează doar limita disjunctorului (3680 W la 16 A).
 - Un electrician autorizat să citească sfaturile practice înainte ca aplicația să ajungă la alții.
 
 ## Normativul I7
@@ -23,5 +24,12 @@ Rescrise mai simplu până acum: condensatorul, τ, blitzul. Celelalte se rescri
 - Copie după portalul legislativ: https://www.arya.ro/legislatie/pdf.php?slug=normativ-i7-2011
 - Verificate cu el (24.12.2026): curenții cablurilor (anexa 5.10, coloana A1), secțiunile minime 1,5 mm² la lumini și 2,5 mm² la prize (anexa 5.32), regula 1,45, întrerupătorul pe fază (5.4.22), diferențialul de 30 mA la prize până la 32 A și la luminile din locuințele unifamiliale (4.1.5.2.1).
 - Copiile nu sunt surse oficiale; legislatie.just.ro nu a răspuns, deci nu am comparat cu el.
+
+## Republica Moldova
+- NCM G.01.02:2025, instalații electrice în clădiri: https://ednc.gov.md/wp-content/uploads/2026/03/NCM-G.01.02-2025-2.pdf
+- Folosite: 10.1–10.2 (linii de grup, 16 A, plita cu cel puțin 40 A și 6 mm²), 10.4 (întrerupătorul pe fază), 15.49 (prize în baie doar în zona 3), 18.27 (limitatoare de supratensiune, după NCM G.02.02), anexa F (diferențialul).
+- Nu am găsit în el o regulă ca cea de 2 kW pe circuit din România.
+- Normativul ANRE, Cartea I (hotărârea 783/2025), dă alți curenți pentru cabluri decât tabelul românesc A1 (de exemplu 25 A la 2,5 mm², cablu cu două conductoare în țeavă). Aplicația folosește valorile românești, mai prudente. Nu am verificat data intrării lui în vigoare.
+- Necitite: NCM G.02.02 (protecția la trăsnet) și SM SR HD 60364-7-701 (băi). Zonele băii din lecție vin din I7.
 
 Progresul din lecții (bifele, circuitele) stă în browser și nu trece pe alt calculator.
