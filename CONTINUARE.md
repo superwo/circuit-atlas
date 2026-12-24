@@ -19,6 +19,12 @@ Rescrise mai simplu până acum: condensatorul, τ, blitzul. Celelalte se rescri
 ## Ce a rămas
 - Un electrician autorizat să citească sfaturile practice înainte ca aplicația să ajungă la alții.
 
+## Pentru sesiunea următoare, pe orice calculator
+- `git pull`, apoi citește fișierul acesta. Memoria lui Claude nu trece pe alt calculator, deci ce contează e scris aici.
+- Radu învață din aplicație: explicații simple, în română, cu exerciții.
+- Orice regulă nouă din normativ se verifică pentru România și pentru Moldova și se scrie unde diferă.
+- Pași posibili: citit standardul pentru băi (HD 60364-7-701) și NCM G.02.02, apoi rescrise mai simplu lecțiile care par grele.
+
 ## Normativul I7
 - Text consolidat, cu modificările din 2023 (Ordinul 959/2023): https://www.dioda.ro/blog/normativ-i7-text-integral
 - Copie după portalul legislativ: https://www.arya.ro/legislatie/pdf.php?slug=normativ-i7-2011
