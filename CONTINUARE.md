@@ -1,6 +1,6 @@
 # De unde continuăm (25.12.2026)
 
-Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node --test test/engine.test.mjs` (96, toate trec).
+Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node --test test/engine.test.mjs` (97, toate trec).
 
 ## Ce e gata
 - 70 de lecții de electronică, 29 de electrician, 12 exerciții de laborator și antrenamentul de calcul, în română și engleză.
@@ -14,16 +14,16 @@ Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node 
 
 ## Cum se scriu lecțiile
 Întâi o analogie și ceva ce se vede pe masă, apoi formula. Nicio literă și nicio piesă fără explicație (testele verifică).
-Rescrise mai simplu până acum: condensatorul, τ, blitzul, bobina, scânteia, reactanța, filtrele, rezonanța, diodele, tranzistoarele, amplificatoarele, logica, memoria și 555. Cifrele din ele sunt verificate de trei teste. Celelalte se rescriu pe rând, când una pare grea.
+Rescrise mai simplu până acum: condensatorul, τ, blitzul, lumina care se stinge, condensatoarele în paralel, bobina, scânteia, curentul alternativ, reactanța, filtrele, rezonanța, diodele, tranzistoarele, amplificatoarele, logica, memoria și 555. Cifrele din ele sunt verificate de patru teste. Celelalte se rescriu pe rând, când una pare grea.
 
 Rețeta folosită la rescriere:
 - Se schimbă doar textul `th` (engleză și română). Formulele, circuitele, obiectivele și indiciile rămân, ca progresul să fie valabil.
 - Textul spune și ce nu merge pe masă la pornire, cu cifre scoase din motor, nu din cap. Cifrele se adaugă la testele „cifrele din lecțiile despre…”.
 - Comparația din text trebuie să se potrivească și cu legenda (`LEGEND`).
 - Fără tabele în `th`: coloana e prea îngustă. Liste.
-- Unele lecții pornesc cu încetinitorul („1 s = 100 ms” lângă „Viteză”), altele în timp real. De verificat în browser înainte să scrii cât de des clipește ceva.
+- Unele lecții pornesc cu încetinitorul („1 s = 100 ms” lângă „Viteză”), altele în timp real. De verificat în browser înainte să scrii cât de des clipește ceva. Viteza se poate schimba și în timpul lecției: la `stingere`, cu condensatorul pus și K1 închis, e „1 s = 20 ms”, iar după ce se deschide K1 trece în timp real.
 
-Ordinea următoare: „Lumina care se stinge încet” (`stingere`), „Condensatoare în paralel” (`cond-paralel`), „Curentul alternativ” (`alternativ`), apoi partea de electrician, la urmă lecțiile de la început.
+Ordinea următoare: partea de electrician, apoi lecțiile de la început.
 
 ## Ce a rămas
 - Un electrician autorizat să citească sfaturile practice înainte ca aplicația să ajungă la alții.
@@ -32,7 +32,7 @@ Ordinea următoare: „Lumina care se stinge încet” (`stingere`), „Condensa
 - `git pull`, apoi citește fișierul acesta. Memoria lui Claude nu trece pe alt calculator, deci ce contează e scris aici.
 - Radu învață din aplicație: explicații simple, în română, cu exerciții.
 - Orice regulă nouă din normativ se verifică pentru România și pentru Moldova și se scrie unde diferă.
-- Pași posibili: citit standardul pentru băi (HD 60364-7-701), apoi rescrise mai simplu lecțiile care par grele (rămân lecțiile de la început, „Lumina care se stinge încet”, „Condensatoare în paralel”, „Curentul alternativ” și partea de electrician).
+- Pași posibili: citit standardul pentru băi (HD 60364-7-701), apoi rescrise mai simplu lecțiile care par grele (rămân partea de electrician și lecțiile de la început).
 
 ## Normativul I7
 - Text consolidat, cu modificările din 2023 (Ordinul 959/2023): https://www.dioda.ro/blog/normativ-i7-text-integral

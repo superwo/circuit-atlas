@@ -716,3 +716,19 @@ test('cifrele din lecțiile despre logică, memorie și 555 ies din simulare', (
   close(on.at(-1).t - on[0].t, 1.1, .02); says('monostabil', '1,1 s');
   assert.equal(q('divizor-f').all('clk')[0].p.f, 2);
 });
+test('cifrele din „Lumina care se stinge încet”, „Condensatoare în paralel” și „Curentul alternativ” ies din simulare', () => {
+  const src = (id, k = 'start') => LESSONS.find(l => l.id === id)[k], q = s => probe(read(s)), on = v => c => { for (const p of c.parts) if (p.t === 'sw') p.p.on = v; };
+  const says = (id, ro, en = ro.replace(',', '.')) => { for (const [L, n] of [[RO, ro], [EN, en]]) assert.ok(L.LESSONS.find(l => l.id === id).th.includes(n), `${id}: ${n}`); };
+  // curentul prin LED la dt secunde după ce se deschide K1
+  const after = (s, dt) => q(s).tran({ T: 3 + dt, n: 1500, ev: [[0, on(true)], [3, on(false)]] }).at(-1).s.I.D1;
+  close(q(src('stingere')).s.I.D1, .015, .03); says('stingere', 'cam 15 mA', 'about 15 mA'); assert.ok(after(src('stingere'), .02) < 1e-6);
+  assert.ok(after(src('stingere', 'sol').replace('C=0.0022', 'C=0.0001'), .15) < 1e-3); says('stingere', '100 µF');
+  // cu K1 închis, ecranul arată 1 s = 20 ms: după 5 s pe ecran C1 e aproape plin
+  const fill = q(src('stingere', 'sol')).tran({ T: 5 * .02, n: 1000 }).at(-1).s.U.C1; assert.ok(fill > 8.7 && fill < 8.86, `C1 = ${fill}`); says('stingere', 'cam 5 secunde', 'about 5 seconds');
+  const c = q(src('cond-paralel')); close(c.tran({ T: 1, n: 1000 }).at(-1).s.U.C1, 5.7, .01); says('cond-paralel', '5,7 V'); close(c.tau({ id: 'C1' }), 1, .001);
+  const two = w => q(`E1 bat 0 0 3 V=9; R1 res 5 -4 0 R=1000; C1 cap 10 0 1 C=0.001; C2 cap 16 0 1 C=0.001 | E1.1-R1.0 ${w}`).tran({ T: 1, n: 1000 }).at(-1).s;
+  close(two('R1.1-C1.0 C1.1-E1.0 C1.0-C2.0 C1.1-C2.1').U.C1, 9 * (1 - Math.exp(-1 / 2)), .01); says('cond-paralel', 'fac 2 mF', 'make 2 mF');
+  const s = two('R1.1-C1.0 C1.1-C2.0 C2.1-E1.0').U; close(s.C1 + s.C2, 9 * (1 - Math.exp(-1 / .5)), .01); says('cond-paralel', '0,5 mF');
+  const a = q(src('alternativ')), w = a.wave({ id: 'L1' }, { n: 2 }); close(w.amp, 12, .001); close(w.rms, 8.5, .01); says('alternativ', '8,5 V');
+  assert.equal(1 / a.all('ac')[0].p.f, .02); says('alternativ', '20 ms'); close(230 * Math.SQRT2, 325, .001); says('alternativ', '325 V');
+});
