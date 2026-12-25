@@ -34,7 +34,9 @@ Comparații folosite la început: tensiunea = înălțimea apei, rezistența = �
 - `git pull`, apoi citește fișierul acesta. Memoria lui Claude nu trece pe alt calculator, deci ce contează e scris aici.
 - Radu învață din aplicație: explicații simple, în română, cu exerciții.
 - Orice regulă nouă din normativ se verifică pentru România și pentru Moldova și se scrie unde diferă.
-- Rescrierea lecțiilor și verificarea băii sunt gata. Pasul următor îl alege Radu.
+- Gata: rescrierea lecțiilor, verificarea băii, laboratorul recitit (lăsat cum era), comparațiile din teorie potrivite cu lecțiile (verificate prin căutare, nu rând cu rând).
+- Pasul următor: dosarul pentru electrician, un document de tipărit cu toate sfaturile practice și regulile din normative, cu sursa fiecăreia și loc de observații. Neînceput.
+- Alte idei: exerciții de laborator pentru tranzistoare și 555 (nu au niciunul); lecțiile pe care Radu le găsește grele.
 
 ## Normativul I7
 - Text consolidat, cu modificările din 2023 (Ordinul 959/2023): https://www.dioda.ro/blog/normativ-i7-text-integral
