@@ -1,6 +1,6 @@
-# De unde continuăm (24.12.2026)
+# De unde continuăm (25.12.2026)
 
-Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node --test test/engine.test.mjs` (93, toate trec).
+Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node --test test/engine.test.mjs` (94, toate trec).
 
 ## Ce e gata
 - 70 de lecții de electronică, 29 de electrician, 12 exerciții de laborator și antrenamentul de calcul, în română și engleză.
@@ -14,7 +14,7 @@ Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node 
 
 ## Cum se scriu lecțiile
 Întâi o analogie și ceva ce se vede pe masă, apoi formula. Nicio literă și nicio piesă fără explicație (testele verifică).
-Rescrise mai simplu până acum: condensatorul, τ, blitzul. Celelalte se rescriu pe rând, când una pare grea.
+Rescrise mai simplu până acum: condensatorul, τ, blitzul, bobina, scânteia, reactanța, filtrele, rezonanța. Cifrele din ele sunt verificate de un test. Celelalte se rescriu pe rând, când una pare grea.
 
 ## Ce a rămas
 - Un electrician autorizat să citească sfaturile practice înainte ca aplicația să ajungă la alții.
@@ -23,7 +23,7 @@ Rescrise mai simplu până acum: condensatorul, τ, blitzul. Celelalte se rescri
 - `git pull`, apoi citește fișierul acesta. Memoria lui Claude nu trece pe alt calculator, deci ce contează e scris aici.
 - Radu învață din aplicație: explicații simple, în română, cu exerciții.
 - Orice regulă nouă din normativ se verifică pentru România și pentru Moldova și se scrie unde diferă.
-- Pași posibili: citit standardul pentru băi (HD 60364-7-701) și NCM G.02.02, apoi rescrise mai simplu lecțiile care par grele.
+- Pași posibili: citit standardul pentru băi (HD 60364-7-701), apoi rescrise mai simplu lecțiile care par grele (urmează diodele, tranzistoarele și amplificatoarele).
 
 ## Normativul I7
 - Text consolidat, cu modificările din 2023 (Ordinul 959/2023): https://www.dioda.ro/blog/normativ-i7-text-integral
@@ -36,6 +36,7 @@ Rescrise mai simplu până acum: condensatorul, τ, blitzul. Celelalte se rescri
 - Folosite: 10.1–10.2 (linii de grup, 16 A, plita cu cel puțin 40 A și 6 mm²), 10.4 (întrerupătorul pe fază), 15.49 (prize în baie doar în zona 3), 18.27 (limitatoare de supratensiune, după NCM G.02.02), anexa F (diferențialul).
 - Nu am găsit în el o regulă ca cea de 2 kW pe circuit din România.
 - Normativul ANRE, Cartea I (hotărârea 783/2025), dă alți curenți pentru cabluri decât tabelul românesc A1 (de exemplu 25 A la 2,5 mm², cablu cu două conductoare în țeavă). Aplicația folosește valorile românești, mai prudente. Nu am verificat data intrării lui în vigoare.
-- Necitite: NCM G.02.02 (protecția la trăsnet) și SM SR HD 60364-7-701 (băi). Zonele băii din lecție vin din I7.
+- NCM G.02.02:2018, protecția la trăsnet (ediția afișată pe e-DNC): https://zandz.com/files/uploads/information_13401/ncm-g-02022018-organizaciya-molniezashchity-zdaniy-i-sooruzheniy.pdf (copie, nu sursa oficială). Citite doar părțile despre supratensiuni: 9.4.1, 9.6 și 9.7.2 (descărcătorul la intrarea în clădire, legături scurte, nivel sub cât suportă aparatele). Nu dă o lungime în centimetri pentru legături.
+- Necitit: SM SR HD 60364-7-701 (băi), standard cu plată. Zonele băii din lecție vin din I7. Din căutări: a apărut ediția HD 60364-7-701:2024, care o înlocuiește pe cea din 2007; de verificat ce schimbă.
 
 Progresul din lecții (bifele, circuitele) stă în browser. Pe alt calculator se mută cu „Exportă / importă progresul”, sub bara de progres (`Engine.readProgress`, `Engine.mergeProgress`).

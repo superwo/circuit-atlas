@@ -670,3 +670,19 @@ test('progresul se exportă, se verifică la import și se unește', () => {
   const m = Engine.mergeProgress({ done: { mixt: 2 }, circ: { primul: d, atelier: d }, quiz: { primul: 1 }, drill: {} }, x);
   assert.deepEqual(m, { done: { primul: 1, mixt: 2 }, circ: { primul: c, atelier: d }, quiz: { primul: 1 }, drill: { n: 5, ok: 3 } });
 });
+test('cifrele din lecțiile despre bobină și curent alternativ ies din simulare', () => {
+  const q = id => probe(read(LESSONS.find(l => l.id === id).start)), one = (x, t) => x.all(t)[0];
+  const says = (id, ro, en) => { for (const [L, w] of [[RO, ro], [EN, en]]) for (const n of w) assert.ok(L.LESSONS.find(l => l.id === id).th.includes(n), `${id}: ${n}`); };
+  const b = q('bobina'); close(b.tau(one(b, 'ind')), .5, .001);
+  close(b.tran({ T: .5, n: 400 }).at(-1).s.I.B1, .57, .01); close(b.I(one(b, 'ind')), .9, .001);
+  says('bobina', ['0,57 A', '0,9 A', '0,5 s'], ['0.57 A', '0.9 A', '0.5 s']);
+  const s = q('scanteie'), on = v => c => { for (const p of c.parts) if (p.t === 'sw') p.p.on = v; };
+  const run = s.tran({ T: 5, n: 5000, ev: [[0, on(true)], [4, on(false)]] });
+  close(Math.max(...run.map(o => Math.abs(o.s.U.L1 || 0))), 27, .02); says('scanteie', ['27 V'], ['27 V']);
+  close(1 / (2 * Math.PI * 50 * one(q('reactanta'), 'cap').p.C), 159, .01); says('reactanta', ['159 Ω'], ['159 Ω']);
+  const j = q('trece-jos'); close(j.wave(one(j, 'cap')).amp, 3, .05); says('trece-jos', ['vreo 3 V'], ['about 3 V']);
+  const h = q('trece-sus'); close(h.wave(one(h, 'res'), { f: 50 }).amp, 9.5, .02); says('trece-sus', ['9,5 V'], ['9.5 V']);
+  const r = q('rezonanta'), L = one(r, 'ind').p.L, C = one(r, 'cap').p.C;
+  close(1 / (2 * Math.PI * Math.sqrt(L * C)), 92, .01); says('rezonanta', ['92 Hz', 'șapte ori'], ['92 Hz', 'seven times']);
+  const k = .5 / r.wave(one(r, 'ind'), { of: 'I' }).amp; assert.ok(k > 7 && k < 8, `de ${k} ori`);
+});
