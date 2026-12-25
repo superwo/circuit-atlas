@@ -686,3 +686,20 @@ test('cifrele din lecțiile despre bobină și curent alternativ ies din simular
   close(1 / (2 * Math.PI * Math.sqrt(L * C)), 92, .01); says('rezonanta', ['92 Hz', 'șapte ori'], ['92 Hz', 'seven times']);
   const k = .5 / r.wave(one(r, 'ind'), { of: 'I' }).amp; assert.ok(k > 7 && k < 8, `de ${k} ori`);
 });
+test('cifrele din lecțiile despre diode, tranzistoare și amplificatoare ies din simulare', () => {
+  const q = (id, k = 'start') => probe(read(LESSONS.find(l => l.id === id)[k])), on = v => c => { for (const p of c.parts) if (p.t === 'sw') p.p.on = v; };
+  const says = (id, ro, en = ro.replace(',', '.')) => { for (const [L, n] of [[RO, ro], [EN, en]]) assert.ok(L.LESSONS.find(l => l.id === id).th.includes(n), `${id}: ${n}`); };
+  close(q('redresor', 'sol').wave({ id: 'R1' }, { n: 3 }).max, 11.3, .01); says('redresor', '11,3 V');
+  close(12 - q('punte-dio', 'sol').wave({ id: 'R1' }, { n: 3 }).max, 1.4, .06); says('punte-dio', '1,4 V');
+  close(q('filtraj', 'sol').wave({ id: 'R1' }, { n: 5 }).mean / 1000, .01, .05); says('filtraj', '10 mA');
+  close(q('zener').s.U.R2, 3.75, .001); says('zener', '3,75 V');
+  const spike = k => Math.max(...q('volant', k).tran({ T: 1.6, n: 1600, ev: [[0, on(true)], [1.5, on(false)]] }).map(o => Math.abs(o.s.U.K1 || 0)));
+  assert.ok(spike('start') > 1000 && spike('sol') < 11); says('volant', 'mii de volți', 'thousands of volts');
+  const n = q('npn').sim(on(true)); close(n.s.I.R1, 8e-5, .05); close(n.s.I.L1, 8e-3, .05); says('npn', '0,08 mA');
+  close(q('beta').s.I.R2, 1.8e-3, .02); says('beta', '1,8 mA');
+  const off = q('temporizator').tran({ T: 3, n: 1500, ev: [[0, on(true)], [1, on(false)]] }).find(o => o.t > 1 && o.s.I.D1 < 1e-3); assert.ok(off.t - 1 > .5 && off.t - 1 < 1);
+  close(q('neinversor').wave({ id: 'AO1' }, { n: 2 }).amp, 2, .01); says('neinversor', '1 V devine 2 V', '1 V becomes 2 V');
+  close(q('inversor').s.U.AO1, -12, .001); says('inversor', '−12 V');
+  const w = q('oscilator').tran({ T: 2, n: 2000 }), up = w.filter((o, i) => i && o.s.I.D1 > .003 && w[i - 1].s.I.D1 <= .003).map(o => o.t);
+  close(up.at(-1) - up.at(-2), .22, .02); close(Math.max(...w.map(o => o.s.U.C1 || 0)), 6, .05); says('oscilator', '0,22 s'); says('oscilator', '+6 V');
+});
