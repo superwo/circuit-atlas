@@ -1,6 +1,6 @@
 # De unde continuăm (25.12.2026)
 
-Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node --test test/engine.test.mjs` (99, toate trec).
+Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node --test test/engine.test.mjs` (100, toate trec).
 
 ## Ce e gata
 - 70 de lecții de electronică, 29 de electrician, 12 exerciții de laborator și antrenamentul de calcul, în română și engleză.
@@ -35,7 +35,9 @@ Comparații folosite la început: tensiunea = înălțimea apei, rezistența = �
 - Radu învață din aplicație: explicații simple, în română, cu exerciții.
 - Orice regulă nouă din normativ se verifică pentru România și pentru Moldova și se scrie unde diferă.
 - Gata: rescrierea lecțiilor, verificarea băii, laboratorul recitit (lăsat cum era), comparațiile din teorie potrivite cu lecțiile (verificate prin căutare, nu rând cu rând).
-- Pasul următor: dosarul pentru electrician, un document de tipărit cu toate sfaturile practice și regulile din normative, cu sursa fiecăreia și loc de observații. Neînceput.
+- Gata: dosarul pentru electrician, `dosar-electrician.html` (se deschide în browser și se tipărește). Punctele stau în `DOSAR`, cu sursa pentru România, sursa pentru Moldova, felul sursei și lecțiile în care apar. Un test verifică sursele și titlurile lecțiilor. Când se schimbă o regulă într-o lecție, se schimbă și acolo.
+- Pasul următor: Radu îi dă dosarul unui electrician autorizat, apoi observațiile lui intră în lecții.
+- De hotărât: dacă intră în lecții regulile găsite în normative, dar care lipsesc din aplicație (ultima secțiune cu surse din dosar): protecția la arc electric AFDD în spațiile de dormit (I7 4.2.2.10), prizele cu obturatoare (NCM 15.44), întrerupătoarele în afara băii (NCM 11.2), faza la contactul din interiorul duliei (I7 5.4.19), 3 kW pe un circuit de lumini (I7 5.4.5). Lipsesc și câteva cifre: căderea de tensiune de 3% și 5% (I7 5.2.5.1), 0,2 s în rețelele TT (I7 tabelul 4.1), cârligul lustrei (I7 5.4.21), izolația de 1 MΩ (I7 tabelul 8.1).
 - Alte idei: exerciții de laborator pentru tranzistoare și 555 (nu au niciunul); lecțiile pe care Radu le găsește grele.
 
 ## Normativul I7

@@ -764,3 +764,18 @@ test('cifrele din lecțiile de la început ies din simulare', () => {
   const a = at('interna'), b = at('interna', set => set('R1', { R: 1 })); close(a.P.R1, 3, .03); close(b.P.R1, 5, .02); close(b.U.R1, 2.25); says('interna', '2,25 V');
   const w = at('punte').U; close(w.R2, 6.67, .001); close(w.R4, 4); close(Math.abs(w.V1), 2.67, .002); says('punte', '6,67 V'); says('punte', '2,67 V');
 });
+test('dosarul pentru electrician: fiecare punct are sursă și trimite la lecții care există', () => {
+  const file = readFileSync(new URL('../dosar-electrician.html', import.meta.url), 'utf8');
+  const { NUME, DOSAR } = vm.runInThisContext(`(()=>{${file.match(/<script id="date">([\s\S]*?)<\/script>/)[1]}\nreturn{NUME,DOSAR}})()`);
+  const titles = new Map([...RO.LESSONS.map(l => [l.id, l.t]), ...RO.Theory.sheets.map(s => [s.id, `fișa „${s.t}”`])]);
+  for (const [id, t] of Object.entries(NUME)) assert.equal(t, titles.get(id), id);
+  const seen = new Set();
+  for (const p of DOSAR.flatMap(s => s.i)) {
+    const [text, ro, md, kind, lessons] = p;
+    assert.equal(p.length, 5, text); assert.ok(['normativ', 'standard', 'calcul', 'practică', 'întrebare'].includes(kind), text);
+    if (kind === 'normativ') assert.match(ro + md, /\d/, text);
+    for (const id of lessons.split(' ').filter(Boolean)) { assert.ok(NUME[id], `${id}: ${text}`); seen.add(id); }
+  }
+  const house = RO.LESSONS.filter(l => ['retea', 'tablou', 'circuite', 'depanare'].includes(l.m)).map(l => l.id);
+  assert.deepEqual(house.filter(id => !seen.has(id)), []);
+});

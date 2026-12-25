@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dosar pentru electrician · Circuit Atlas</title>
+<style>
+@page{size:A4;margin:14mm 13mm}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px;max-width:820px;background:#fff;color:#111;font:14.5px/1.45 system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+h1{font-size:27px;line-height:1.15;margin:0 0 6px}
+h2{font-size:18px;margin:26px 0 4px;padding-bottom:4px;border-bottom:2px solid #111;break-after:avoid}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+a{color:inherit}
+.sub,.src{color:#444}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:16px 0;padding:12px 14px;border:1px solid #111}
+.fila div{border-bottom:1px solid #777;padding-top:14px;font-size:12.5px;color:#444}
+.i{display:grid;grid-template-columns:30px 1fr 88px;gap:0 10px;padding:6px 0 0;break-inside:avoid}
+.n{font-weight:700}
+.src{font-size:12.5px;margin-top:3px}
+.src b{color:#111}
+.c{font-size:12.5px;line-height:1.5;white-space:nowrap}
+.o{grid-column:2/4;height:19px;border-bottom:1px dotted #777;font-size:11px;color:#666}
+.q .o{height:26px}
+.leg{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0}
+button{font:inherit;padding:8px 14px;margin:10px 0;border:1px solid #111;border-radius:6px;background:#fff;color:#111;cursor:pointer}
+button:focus-visible{outline:3px solid #06c;outline-offset:2px}
+@media print{body{padding:0;max-width:none;font-size:9.8pt}.src,.c{font-size:8.6pt}button{display:none}a{text-decoration:none}}
+@media(max-width:560px){body{padding:14px}.fila{grid-template-columns:1fr}.i{grid-template-columns:26px 1fr}.c{grid-column:2;white-space:normal}.o{grid-column:2}}
+</style>
+</head>
+<body>
+<h1>Dosar pentru electrician</h1>
+<p class="sub">Circuit Atlas, secțiunea Electrician · 25.12.2026</p>
+<p>Circuit Atlas e o aplicație de învățat electricitate. Înainte să ajungă la alți oameni, sfaturile ei practice trebuie citite de un electrician autorizat. Aici sunt adunate toate, pe scurt, cu sursa fiecăruia.</p>
+<p><b>Ce te rugăm:</b> bifează „corect” sau „de schimbat” la fiecare punct și scrie pe linia punctată ce ai schimba. Cel mai mult contează punctele marcate <b>practică</b>: pentru ele nu avem niciun text, doar obiceiul meseriei.</p>
+<div class="fila"><div>Numele</div><div>Autorizația ANRE (țara, gradul, numărul)</div><div>Data</div><div>Semnătura</div></div>
+<div class="leg">
+<b>normativ</b><span>regula a fost citită în textul indicat</span>
+<b>standard</b><span>valoare din standarde de produs sau reguli cunoscute, pe care nu le-am citit în original</span>
+<b>calcul</b><span>iese din formule sau din simulare</span>
+<b>practică</b><span>sfat de meserie, fără normativ în spate</span>
+</div>
+<p><b>Textele citite.</b> Sunt copii publice, nu exemplarele oficiale:</p>
+<ul>
+<li><b>I7</b>: normativul I7-2011, cu modificările din Ordinul 959/2023 (dioda.ro)</li>
+<li><b>NCM</b>: NCM G.01.02:2025, Republica Moldova (ednc.gov.md)</li>
+<li><b>NCM G.02.02</b>: NCM G.02.02:2018, protecția la trăsnet, doar părțile despre supratensiuni (zandz.com)</li>
+<li><b>IEC 701</b>: IEC 60364-7-701:2019, mostra gratuită (iteh.ai)</li>
+</ul>
+<p>„Negăsit” înseamnă că am căutat în text și nu am găsit o regulă, nu că ea nu există.</p>
+<button onclick="print()">Tipărește</button>
+<main id="lista"></main>
+<script id="date">
+// Un punct: [textul, sursa pentru România, sursa pentru Moldova, felul sursei, lecțiile în care apare]
+const NUME={faza:'Faza, nulul și împământarea',masoara230:'Măsoară la priză',priza:'Legăturile unei prize',soc:'De ce te curentezi',trifazat:'Trei faze: 230 V și 400 V',disjunctor:'Disjunctorul',incarcare:'Cât duce un circuit',cablu:'Disjunctorul protejează cablul',plita:'Plita: un circuit de putere mare',pamantare:'La ce folosește împământarea',diferential:'Diferențialul: cel care salvează oameni',baie:'Baia: apa schimbă totul',descarcator:'Descărcătorul: când trăsnește în apropiere',tabloul:'Provocare: tabloul cu două greșeli',pefaza:'Întrerupătorul se pune pe fază',dublu:'Întrerupătorul dublu',capscara:'Cap-scară legat greșit',capcruce:'Din trei locuri: cap-cruce',releu:'Multe butoane, o lampă: releul de impuls',senzor:'Lumina care se aprinde singură',doza:'În doză',camera:'Provocare: camera cu trei greșeli',prizamoarta:'Priza moartă',nulrupt:'Nulul întrerupt',saredisj:'Sare disjunctorul: care aparat?',saredif:'Sare diferențialul: caută scurgerea',borna:'Borna slăbită',inlocuire:'Înlocuiești o lustră',vizita:'Provocare: o zi de lucru',inainte:'fișa „Înainte să atingi”',culori:'fișa „Culori și măsurători”',simptome:'fișa „Simptom → cauză”',autorizat:'fișa „Cine ce face”'};
+const DOSAR=[
+{t:'Înainte să atingi',i:[
+['Ordinea: oprești circuitul din tablou, îl asiguri ca să nu îl repornească nimeni, verifici că nu e tensiune, abia apoi lucrezi.','I7 9.3.2, 9.3.2.1–9.3.2.3','','normativ','soc inainte inlocuire'],
+['Acasă ajung o bandă lipită pe manetă, un bilet și un anunț către ceilalți.','I7 9.3.2.2 cere blocare sau măsuri echivalente și avertismente','','practică','soc inainte'],
+['Testerul se încearcă pe un punct sub tensiune înainte de verificare și încă o dată după ea.','','','practică','soc inainte inlocuire'],
+['Se verifică toate firele de la locul de lucru: L–N, L–PE și N–PE.','I7 9.3.2.3 cere verificarea pe toate fazele','','practică','soc inainte'],
+['Creionul de tensiune poate înșela. Pentru „pot să ating?” se folosește un tester cu doi poli sau un multimetru.','','','practică','masoara230'],
+['Un întrerupător de perete stins nu e o deconectare sigură: poate fi pus pe nul.','','','practică','soc pefaza'],
+['Bornele dinaintea întrerupătorului general rămân sub tensiune și când el e oprit.','','','practică','tabloul'],
+['Dacă cineva se curentează: nu îl atingi, oprești disjunctorul sau scoți ștecherul, suni la 112, iar dacă nu respiră începi compresiile toracice.','','','practică','soc inainte'],
+['Dacă nu se poate opri curentul, firul se îndepărtează cu ceva uscat, care nu conduce: lemn sau plastic.','','','practică','inainte'],
+['După un șoc la 230 V se merge la medic, chiar dacă omul se simte bine.','','','practică','soc inainte'],
+['Sub 10 mA curentul se simte, pe la 10 mA mușchii se încleștează, peste 30 mA inima se poate opri din pompat, dacă durează.','','','standard','soc'],
+]},
+{t:'Culori și măsurători',i:[
+['PE e verde-galben, iar combinația nu se folosește pentru nimic altceva.','I7 5.1.4.3.1 a','negăsit','normativ','faza culori'],
+['Nulul e albastru (I7 scrie „bleu”).','I7 5.1.4.3.1 c','negăsit','normativ','faza culori'],
+['Faza e maro, neagră sau gri. I7 le recomandă, dar admite și altele, inclusiv albastru.','I7 5.1.4.3.2 a','negăsit','normativ','faza culori'],
+['În instalațiile vechi, orice culoare poate avea orice rol. Se măsoară, nu se presupune.','','','practică','faza culori'],
+['O priză sănătoasă: L–N 230 V, L–PE 230 V, N–PE aproape 0 V. Între 207 V și 253 V e normal.','','','standard','masoara230 culori'],
+['230 V între L și N, dar aproape 0 V sau valori ciudate între L și PE: priza nu are împământare.','','','calcul','masoara230 culori'],
+['0 V între L și N, dar 230 V între L și PE: nulul e întrerupt.','','','calcul','nulrupt culori'],
+]},
+{t:'Prize',i:[
+['Prizele de 230 V au contact de protecție.','I7 5.4.8','','normativ','priza'],
+['PE nu se unește cu nulul în priză. Dacă nulul se întrerupe, carcasa ajunge la 230 V.','I7 5.5.4.4','NCM 10.1, F.14','normativ','priza'],
+['O priză cu lamele, dar fără fir de împământare, e mai rea decât una fără lamele: promite o protecție pe care nu o are.','','','practică','priza'],
+['Firele se dezizolează cam 10 mm, fără cupru vizibil în afara bornei.','','','practică','priza doza'],
+['Firul verde-galben se lasă puțin mai lung, ca să se desprindă ultimul.','','','practică','priza'],
+['După strângere se trage ușor de fiecare fir. Un șurub slăbit e cea mai frecventă cauză a unei prize arse.','','','practică','priza inlocuire'],
+['Caloriferul și fierbătorul se bagă direct în perete, nu în prelungitor.','','','practică','incarcare'],
+]},
+{t:'Cabluri și disjunctoare',i:[
+['Regula de bază: curentul consumatorilor ≤ curentul disjunctorului ≤ cât duce cablul.','I7 4.3.2.1.3','','normativ','cablu tabloul'],
+['Cupru cu PVC, în tub, în perete izolat, două fire încărcate: 1,5 mm² duc 14,5 A, 2,5 mm² 19,5 A, 4 mm² 26 A, 6 mm² 34 A, 10 mm² 46 A.','I7 anexa 5.10, coloana A1','ANRE, Cartea I, dă alte valori, de exemplu 25 A la 2,5 mm²','normativ','cablu plita'],
+['Perechile folosite în lecții: 1,5 mm² cu 10 A, 2,5 mm² cu 16 A, 4 mm² cu 25 A, 6 mm² cu 32 A.','','','calcul','cablu tabloul'],
+['Secțiuni minime la cupru: 1,5 mm² la lumini, 2,5 mm² la prize.','I7 anexa 5.32','','normativ','cablu'],
+['Cablurile grupate și căldura micșorează cât duce fiecare.','I7 anexele 5.18–5.20','','normativ','cablu'],
+['La 20 m, cu 2,5 mm² și 15 A, se pierd cam 4 V. Lecția nu dă limita din I7: 3% la lumini și 5% la restul.','I7 5.2.5.1','','calcul','cablu'],
+['Curba B sare imediat la 3–5 ori curentul nominal, C la 5–10 ori, D la 10–20 ori. În locuințe se folosește de obicei B.','','','standard','disjunctor'],
+['Un disjunctor ține o oră la 1,13 din curentul nominal și sare în cel mult o oră la 1,45.','I7 4.3.2.1.3 folosește factorul 1,45','','standard','disjunctor'],
+['Un disjunctor nu se înlocuiește cu unul mai mare pentru că sare. Se alege după cablu, nu după aparate.','I7 4.3.2.1.3','','normativ','cablu plita vizita'],
+['Disjunctor de 16 A pe un cablu de 1,5 mm²: se pune unul de 10 A până se schimbă cablul.','','','calcul','cablu'],
+]},
+{t:'Împărțirea pe circuite',i:[
+['Prize: 2 kW instalați pe un circuit, iar un aparat de peste 2 kW are circuitul lui.','I7 5.4.7','negăsit','normativ','incarcare cablu'],
+['Luminile stau pe circuite separate de prize.','I7 5.4.1','NCM 10.2 admite și circuite mixte','normativ','incarcare doza'],
+['În apartamentele cu aragaz, circuitele de lumini și prize au disjunctoare de 16 A.','','NCM 10.2','normativ','incarcare'],
+['Plita electrică are circuitul ei. În Moldova: cel puțin 40 A și cupru de cel puțin 6 mm².','I7 5.4.7','NCM 10.2, 15.34','normativ','plita'],
+['Un disjunctor de 40 A cere 10 mm² în perete izolat, fiindcă 6 mm² duc acolo doar 34 A.','I7 anexa 5.10 și 4.3.2.1.3','','calcul','plita'],
+['Plita mare se leagă în cutie cu borne, nu la o priză de 16 A. Excepție: plitele mici, cu ștecher din fabrică.','','','practică','plita'],
+['Două circuite nu împart același nul.','I7 5.2.4.6.4','NCM 10.1 interzice unirea nulurilor între circuite','normativ','incarcare dublu tabloul'],
+]},
+{t:'Împământarea',i:[
+['Carcasa metalică a unui aparat de clasa I se leagă la PE. Cele de clasa II nu au nevoie.','I7 4.1.4.1.8','NCM 18.5','normativ','pamantare inlocuire'],
+['La 230 V, deconectarea la un defect durează cel mult 0,4 s în rețelele TN. În rețelele TT limita e 0,2 s, iar lecția nu o spune.','I7 tabelul 4.1','','normativ','pamantare'],
+['Pe firul PE nu se pune niciun întrerupător.','I7 5.5.3.5','','normativ','pamantare'],
+['Conducta de gaz nu se folosește ca priză de pământ.','I7 5.5.7.3','','normativ','pamantare'],
+['Nici conducta de apă: o bucată din ea poate fi de plastic. I7 nu o numește la interdicții.','','','practică','pamantare'],
+['Furnicături de la o carcasă metalică: oprești disjunctorul, nu mai folosești aparatul și ceri verificarea împământării.','','','practică','pamantare simptome'],
+]},
+{t:'Diferențialul',i:[
+['30 mA la prizele de uz general până la 32 A și la luminile din locuințele unifamiliale.','I7 4.1.5.2.1','NCM F.4 îl recomandă la prizele din apartamente','normativ','diferential'],
+['În Moldova e obligatoriu în băi, la prizele de afară și la prizele din încăperi cu pardoseală conductoare, de exemplu din beton.','','NCM F.3, F.17','normativ','diferential'],
+['Nu înlocuiește disjunctorul. Un circuit are nevoie de amândouă.','I7 4.1.5.2.3','NCM F.1, F.11','normativ','diferential'],
+['100 sau 300 mA protejează de incendiu, nu oamenii.','I7 4.1.5.2.2 recunoaște doar cel mult 30 mA pentru oameni','NCM F.18','normativ','diferential baie'],
+['Tipul A vede și curenții pulsatorii ai electronicii, tipul AC doar sinusoida.','I7 4.1.5.2.5','NCM F.16','normativ','diferential'],
+['L și N trec prin el, PE pe lângă el. După el, nulul nu mai atinge PE.','I7 5.5.4.4','NCM F.14','normativ','diferential tabloul'],
+['Nu sare când omul stă între L și N, izolat de pământ.','','','calcul','diferential'],
+['Butonul T se apasă cum spune producătorul: de obicei o dată sau de două ori pe an, uneori lunar. Dacă maneta nu cade, se înlocuiește.','','','practică','diferential camera'],
+['Mai bine două diferențiale sau mai multe decât unul pentru toată casa.','','NCM F.7: de regulă, circuite separate','practică','diferential'],
+]},
+{t:'Baia',i:[
+['Zona 0: în cadă. Zona 1: deasupra ei, până la 2,25 m sau până la para de duș, dacă e mai sus. Zona 2: următorii 60 cm.','I7 7.1.2; IEC 701','NCM 15.49 trimite la HD 60364-7-701','normativ','baie'],
+['Duș fără cădiță: zona 1 are 120 cm în jurul parei, zona 2 nu există, iar primii 10 cm de la podea sunt zona 0.','I7 7.1.2; IEC 701','NCM 15.49 trimite la HD 60364-7-701','normativ','baie'],
+['Priză obișnuită de 230 V doar dincolo de zona 2. În zona 2 e permisă doar priza specială pentru aparatul de ras.','I7 7.1.4.3','NCM 15.49: doar în zona 3','normativ','baie'],
+['Diferențial de 30 mA pe toate circuitele din baie, în afară de cele la tensiune foarte joasă sau cu separare electrică.','I7 7.1.3.5','NCM F.3, F.17 și 15.49','normativ','baie'],
+['Grade de protecție: IPX7 în zona 0, IPX4 în zonele 1 și 2, IPX5 unde se spală cu jet.','I7 7.1.4.1; IEC 701','','normativ','baie'],
+['Boilerul, ventilatorul și lampa pot sta în zona 1 doar dacă sunt fixe și făcute pentru ea.','I7 7.1.5','','normativ','baie'],
+['Țevile, cada metalică și carcasele se leagă între ele: echipotențializarea suplimentară.','I7 7.1.3.4, 7.1.3.6','NCM 18.19','normativ','baie'],
+]},
+{t:'Descărcătorul',i:[
+['Nu e necesar împotriva trăsnetului dacă alimentarea vine în întregime prin cablu subteran.','I7 4.4.2.3','','normativ','descarcator'],
+['La alimentare aeriană, în Moldova se pune la intrarea în casă.','','NCM 18.27; NCM G.02.02','normativ','descarcator'],
+['Legăturile lui au împreună cel mult 50 cm.','I7 4.4.4.5: „în mod obișnuit sub 0,5 m”','NCM G.02.02: scurte, fără cifră','normativ','descarcator'],
+['Fiecare centimetru de legătură adaugă cam 10 V. Aparatele obișnuite rezistă la circa 2500 V.','','','standard','descarcator'],
+['Ferestruica roșie înseamnă că e uzat și trebuie înlocuit. Se verifică după furtuni.','','','practică','descarcator'],
+['Nu protejează la nul întrerupt. Pentru asta e releul de tensiune.','I7 4.4.1.5 amintește pragul de 270 V','','practică','descarcator'],
+]},
+{t:'Lumini și întrerupătoare',i:[
+['Întrerupătorul se pune numai pe fază.','I7 5.4.22','NCM 10.4','normativ','pefaza capscara camera'],
+['Un LED care luminează slab când e stins: întrerupător pe nul, ledul lui de semnalizare sau un cablu lung pe lângă altul sub tensiune.','','','practică','pefaza simptome'],
+['Cap-scară: faza la comunul primului, lampa la comunul celuilalt. Comunul e marcat cu L, cu P sau cu o săgeată.','','','practică','capscara'],
+['Cap-scară vechi, cu fază și nul la întrerupătoare: circuitul se reface.','I7 5.4.22 cere întreruperea fazei','','practică','capscara'],
+['De la patru locuri în sus, un releu de impuls cu butoane e mai simplu decât cap-cruce.','','','practică','capcruce releu'],
+['Senzorul de mișcare cu trei fire are nevoie de nul. PE nu are voie să țină locul nulului.','','','practică','senzor'],
+['Greutatea lustrei o ține cârligul, niciodată firele. Lecția nu dă cifra: cârligul ține de 5 ori masa lustrei, cel puțin 10 kg.','I7 5.4.21','','normativ','inlocuire'],
+['În tavan sunt doar două fire, iar lustra e metalică: se alege una de clasa II sau se trage un fir PE.','','','practică','inlocuire'],
+]},
+{t:'Doze și legături',i:[
+['Dozele rămân accesibile, nu se acoperă cu tencuială.','I7 5.2.6.3, 5.2.12.3.11','','normativ','doza'],
+['Legăturile se fac doar în doze sau cutii de legătură.','I7 5.2.6.4, 5.2.6.5','','normativ','doza'],
+['Cuprul și aluminiul nu se răsucesc împreună. Se leagă cu cleme speciale.','I7 5.2.6.9','','normativ','doza'],
+['Firele răsucite și înfășurate cu bandă se înlocuiesc cu cleme.','I7 5.2.6.7 admite banda ca izolație','','practică','doza'],
+['O legătură de 1 Ω degajă cam 70 W la un calorifer de 2000 W, iar nicio protecție obișnuită nu o vede.','','','calcul','borna'],
+['Capac cald, plastic îngălbenit, miros de ars sau de pește, pârâituri: oprești acum, apoi verifici bornele.','','','practică','borna simptome'],
+]},
+{t:'Depanare',i:[
+['Disjunctorul sare pe loc: scurtcircuit. Sare după minute: suprasarcină. Sare doar diferențialul: scurgere la pământ.','','','practică','saredisj saredif simptome'],
+['Se scot toate aparatele, se ridică disjunctorul, apoi se pun la loc pe rând. Cel la care sare e vinovatul.','','','practică','saredisj saredif tabloul'],
+['Dacă sare cu totul scos din priză, defectul e în instalație: rămâne jos și se cheamă electricianul.','','','practică','saredisj'],
+['Un disjunctor care tot sare nu se ridică la nesfârșit.','','','practică','saredisj'],
+['Drumul unui defect se înjumătățește: se măsoară la mijloc și se păstrează jumătatea proastă.','','','practică','prizamoarta nulrupt'],
+['Scurgerea se caută cu multimetrul pe Ω, între ștecher și carcasă, cu aparatul scos din priză. Orice valoare în kΩ înseamnă reparat sau aruncat.','','','practică','saredif'],
+['OL la multimetru nu e o garanție. Izolația se măsoară la 500 V și trebuie să aibă cel puțin 1 MΩ. Limita nu e în lecție.','I7 8.1.1.3.3, tabelul 8.1','','normativ','saredif'],
+['Lumină prea tare într-un loc și slabă în altul: nulul comun e întrerupt. Se oprește întrerupătorul general și se sună distribuitorul.','','','practică','nulrupt simptome trifazat'],
+]},
+{t:'Cine ce face',i:[
+['Oricine poate opri și porni disjunctoare, apăsa butonul T, schimba un bec cu disjunctorul oprit și găsi un aparat defect scoțându-l din priză.','I7 9.4.4.2, despre becuri','','practică','autorizat'],
+['Tabloul, circuitele noi, prizele adăugate, coloana și împământarea sunt doar pentru un electrician autorizat ANRE.','','','standard','autorizat faza inlocuire'],
+['Sigiliile contorului și tot ce e înaintea lui țin de distribuitor.','','','standard','autorizat'],
+['Lecțiile „Legăturile unei prize” și „Înlocuiești o lustră” arată pașii, dar trimit la electrician pentru instalația fixă. E destul de clar?','','','practică','priza inlocuire'],
+['După o lucrare se măsoară împământarea și diferențialul.','I7 8.1.1.3, 8.1.1.3.6.2, 8.1.1.3.7','','normativ','autorizat camera'],
+]},
+{t:'Găsite în normative, dar lipsesc din aplicație',i:[
+['În spațiile de dormit din locuințe, circuitele de cel mult 32 A au protecție la arc electric (AFDD), pusă la începutul circuitului. Regulă nouă din 2023.','I7 4.2.2.10, 4.2.2.12','negăsit','normativ',''],
+['Prizele din apartamente au obturatoare, care închid găurile când scoți ștecherul.','I7 5.4.29, doar pentru încăperi cu condiții speciale, de exemplu copii','NCM 15.44','normativ',''],
+['Întrerupătoarele pentru baie, duș și toaletă se montează în afara acestor încăperi.','I7 7.1.4.3 le interzice în zonele 0 și 1','NCM 11.2','normativ',''],
+['În dulie, faza vine la contactul din interior, iar nulul la partea filetată.','I7 5.4.19','','normativ',''],
+['Un circuit de lumini are, de recomandat, cel mult 3 kW.','I7 5.4.5','NCM 10.3: de regulă, cel mult 20 de lămpi LED pe fază, cu tot cu prize','normativ',''],
+]},
+{t:'Întrebări pentru tine',q:1,i:[
+['Regula AFDD se aplică în practică la locuințele obișnuite? Și când se reface doar o parte din instalație?','','','întrebare',''],
+['Regula de 2 kW pe un circuit de prize: cum o aplici la bucătărie?','','','întrebare',''],
+['Curenții din coloana A1 sunt cazul cel mai prudent. Ce coloană folosești pentru cablu îngropat în tencuială, pe zidărie?','','','întrebare',''],
+['Ce greșeală vezi cel mai des la oamenii care repară singuri și lipsește de aici?','','','întrebare',''],
+['Există vreun sfat pe care l-ai scoate de tot, pentru că îndeamnă la ceva periculos?','','','întrebare',''],
+]},
+];
+</script>
+<script>
+let n=0;
+const src=([,ro,md,fel,l])=>fel==='întrebare'?'':`<div class="src"><b>${fel}</b>${ro?` · RO: ${ro}`:''}${md?` · MD: ${md}`:''}${l?` · în aplicație: ${l.split(' ').map(x=>NUME[x]).join('; ')}`:''}</div>`;
+document.getElementById('lista').innerHTML=DOSAR.map(s=>`<section class="${s.q?'q':''}"><h2>${s.t}</h2>${s.i.map(p=>`<div class="i"><div class="n">${++n}</div><div>${p[0]}${src(p)}</div><div class="c">${s.q?'':'☐ corect<br>☐ de schimbat'}</div>${'<div class="o"></div>'.repeat(s.q?3:1)}</div>`).join('')}</section>`).join('');
+</script>
+</body>
+</html>
