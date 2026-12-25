@@ -34,7 +34,7 @@ Comparații folosite la început: tensiunea = înălțimea apei, rezistența = �
 - `git pull`, apoi citește fișierul acesta. Memoria lui Claude nu trece pe alt calculator, deci ce contează e scris aici.
 - Radu învață din aplicație: explicații simple, în română, cu exerciții.
 - Orice regulă nouă din normativ se verifică pentru România și pentru Moldova și se scrie unde diferă.
-- Pași posibili: citit standardul pentru băi (HD 60364-7-701).
+- Rescrierea lecțiilor și verificarea băii sunt gata. Pasul următor îl alege Radu.
 
 ## Normativul I7
 - Text consolidat, cu modificările din 2023 (Ordinul 959/2023): https://www.dioda.ro/blog/normativ-i7-text-integral
@@ -48,6 +48,7 @@ Comparații folosite la început: tensiunea = înălțimea apei, rezistența = �
 - Nu am găsit în el o regulă ca cea de 2 kW pe circuit din România.
 - Normativul ANRE, Cartea I (hotărârea 783/2025), dă alți curenți pentru cabluri decât tabelul românesc A1 (de exemplu 25 A la 2,5 mm², cablu cu două conductoare în țeavă). Aplicația folosește valorile românești, mai prudente. Nu am verificat data intrării lui în vigoare.
 - NCM G.02.02:2018, protecția la trăsnet (ediția afișată pe e-DNC): https://zandz.com/files/uploads/information_13401/ncm-g-02022018-organizaciya-molniezashchity-zdaniy-i-sooruzheniy.pdf (copie, nu sursa oficială). Citite doar părțile despre supratensiuni: 9.4.1, 9.6 și 9.7.2 (descărcătorul la intrarea în clădire, legături scurte, nivel sub cât suportă aparatele). Nu dă o lungime în centimetri pentru legături.
-- Necitit: SM SR HD 60364-7-701 (băi), standard cu plată. Zonele băii din lecție vin din I7. Din căutări: a apărut ediția HD 60364-7-701:2024, care o înlocuiește pe cea din 2007; de verificat ce schimbă.
+- Băi, HD 60364-7-701:2024 (o înlocuiește pe cea din 2007): se bazează pe IEC 60364-7-701:2019. Citită mostra gratuită a ediției IEC, cu aproape tot textul: https://cdn.standards.iteh.ai/samples/23637/b686a82d669541109302676be8ecd23b/IEC-60364-7-701-2019.pdf. Prefața ei dă ca schimbări față de 2006 doar domeniul de aplicare, descrierea mai clară a zonelor și definițiile. Zonele (225 cm, 60 cm, 120 cm la dușul fără cădiță), prizele, IP-urile și diferențialul de 30 mA se potrivesc cu I7 7.1 și cu lecția.
+- Necitit la băi: modificările europene din HD 60364-7-701:2024 și amendamentul A11:2024 (cu plată). Neverificat: dacă România și Moldova au preluat ediția din 2024.
 
 Progresul din lecții (bifele, circuitele) stă în browser. Pe alt calculator se mută cu „Exportă / importă progresul”, sub bara de progres (`Engine.readProgress`, `Engine.mergeProgress`).
