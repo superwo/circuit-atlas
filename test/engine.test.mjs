@@ -732,3 +732,19 @@ test('cifrele din „Lumina care se stinge încet”, „Condensatoare în paral
   const a = q(src('alternativ')), w = a.wave({ id: 'L1' }, { n: 2 }); close(w.amp, 12, .001); close(w.rms, 8.5, .01); says('alternativ', '8,5 V');
   assert.equal(1 / a.all('ac')[0].p.f, .02); says('alternativ', '20 ms'); close(230 * Math.SQRT2, 325, .001); says('alternativ', '325 V');
 });
+test('cifrele din lecțiile de electrician ies din simulare', () => {
+  const load = (id, k = 'start') => read(LESSONS.find(l => l.id === id)[k]), P = (c, id) => c.parts.find(p => p.id === id).p;
+  const says = (id, ro, en = ro.replace(',', '.')) => { for (const [L, n] of [[RO, ro], [EN, en]]) assert.ok(L.LESSONS.find(l => l.id === id).th.includes(n), `${id}: ${n}`); };
+  // omul: 153 mA în toate lecțiile în care atinge faza sau carcasa
+  for (const id of ['soc', 'pamantare', 'diferential', 'pefaza']) { close(solve(load(id)).I.OM1, .153, .01); says(id, '153 mA'); }
+  const s = solve(load('soc')); assert.ok(s.I.Q1 < 1); says('soc', 'nici la 1 A', "don't even reach 1 A");
+  const k = load('disjunctor'); assert.ok(solve(k).I.L1 < .5); P(k, 'K1').on = true; close(solve(k).I.K1, 2300, .01); says('disjunctor', '2300 A');
+  const i = solve(load('incarcare')).I.Q1; assert.ok(i > 24 && i < 25); says('incarcare', 'aproape 25 A', 'almost 25 A');
+  const c = load('cablu'); P(c, 'AP2').on = true; close(solve(c).I.CB1, 25, .03); says('cablu', 'cam 25 A', 'about 25 A');
+  assert.equal(P(c, 'Q1').In, 25); assert.equal(Engine.izOf(P(c, 'CB1').S), 14.5); says('cablu', '14,5 A');
+  const pe = solve(load('pamantare', 'sol')).I.RT1; assert.ok(pe > 200 && pe < 1000, `${pe}`); says('pamantare', 'sute de amperi', 'hundreds of amps');
+  const t = probe(load('trifazat')); close(t.wave({ id: 'A1' }, { of: 'I', n: 2 }).rms, 1.3, .01); assert.ok(t.wave({ id: 'V1' }, { n: 2 }).rms < 1e-6); says('trifazat', '1,3 A');
+  assert.ok(probe(load('trifazat', 'sol')).wave({ id: 'A1' }, { of: 'I', n: 2 }).rms < 1e-3);
+  // capcruce: la pornire, lampa merge deja de la K1 și de la K2
+  const cc = load('capcruce'), lit = () => settle(cc).s.I.L1 > .4, seen = [lit()]; for (const id of ['K1', 'K2']) { P(cc, id).pos ^= 1; seen.push(lit()); } assert.equal(seen[1], !seen[0]); assert.equal(seen[2], seen[0]);
+});
