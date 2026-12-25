@@ -16,6 +16,15 @@ Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node 
 Întâi o analogie și ceva ce se vede pe masă, apoi formula. Nicio literă și nicio piesă fără explicație (testele verifică).
 Rescrise mai simplu până acum: condensatorul, τ, blitzul, bobina, scânteia, reactanța, filtrele, rezonanța, diodele, tranzistoarele, amplificatoarele, logica, memoria și 555. Cifrele din ele sunt verificate de trei teste. Celelalte se rescriu pe rând, când una pare grea.
 
+Rețeta folosită la rescriere:
+- Se schimbă doar textul `th` (engleză și română). Formulele, circuitele, obiectivele și indiciile rămân, ca progresul să fie valabil.
+- Textul spune și ce nu merge pe masă la pornire, cu cifre scoase din motor, nu din cap. Cifrele se adaugă la testele „cifrele din lecțiile despre…”.
+- Comparația din text trebuie să se potrivească și cu legenda (`LEGEND`).
+- Fără tabele în `th`: coloana e prea îngustă. Liste.
+- Unele lecții pornesc cu încetinitorul („1 s = 100 ms” lângă „Viteză”), altele în timp real. De verificat în browser înainte să scrii cât de des clipește ceva.
+
+Ordinea următoare: „Lumina care se stinge încet” (`stingere`), „Condensatoare în paralel” (`cond-paralel`), „Curentul alternativ” (`alternativ`), apoi partea de electrician, la urmă lecțiile de la început.
+
 ## Ce a rămas
 - Un electrician autorizat să citească sfaturile practice înainte ca aplicația să ajungă la alții.
 
