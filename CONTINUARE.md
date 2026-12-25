@@ -1,6 +1,6 @@
 # De unde continuăm (25.12.2026)
 
-Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node --test test/engine.test.mjs` (95, toate trec).
+Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node --test test/engine.test.mjs` (96, toate trec).
 
 ## Ce e gata
 - 70 de lecții de electronică, 29 de electrician, 12 exerciții de laborator și antrenamentul de calcul, în română și engleză.
@@ -14,7 +14,7 @@ Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node 
 
 ## Cum se scriu lecțiile
 Întâi o analogie și ceva ce se vede pe masă, apoi formula. Nicio literă și nicio piesă fără explicație (testele verifică).
-Rescrise mai simplu până acum: condensatorul, τ, blitzul, bobina, scânteia, reactanța, filtrele, rezonanța, diodele, tranzistoarele și amplificatoarele. Cifrele din ele sunt verificate de două teste. Celelalte se rescriu pe rând, când una pare grea.
+Rescrise mai simplu până acum: condensatorul, τ, blitzul, bobina, scânteia, reactanța, filtrele, rezonanța, diodele, tranzistoarele, amplificatoarele, logica, memoria și 555. Cifrele din ele sunt verificate de trei teste. Celelalte se rescriu pe rând, când una pare grea.
 
 ## Ce a rămas
 - Un electrician autorizat să citească sfaturile practice înainte ca aplicația să ajungă la alții.
@@ -23,7 +23,7 @@ Rescrise mai simplu până acum: condensatorul, τ, blitzul, bobina, scânteia, 
 - `git pull`, apoi citește fișierul acesta. Memoria lui Claude nu trece pe alt calculator, deci ce contează e scris aici.
 - Radu învață din aplicație: explicații simple, în română, cu exerciții.
 - Orice regulă nouă din normativ se verifică pentru România și pentru Moldova și se scrie unde diferă.
-- Pași posibili: citit standardul pentru băi (HD 60364-7-701), apoi rescrise mai simplu lecțiile care par grele (urmează logica, memoria și 555).
+- Pași posibili: citit standardul pentru băi (HD 60364-7-701), apoi rescrise mai simplu lecțiile care par grele (rămân lecțiile de la început, „Lumina care se stinge încet”, „Condensatoare în paralel”, „Curentul alternativ” și partea de electrician).
 
 ## Normativul I7
 - Text consolidat, cu modificările din 2023 (Ordinul 959/2023): https://www.dioda.ro/blog/normativ-i7-text-integral

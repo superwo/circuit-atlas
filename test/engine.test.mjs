@@ -703,3 +703,16 @@ test('cifrele din lecțiile despre diode, tranzistoare și amplificatoare ies di
   const w = q('oscilator').tran({ T: 2, n: 2000 }), up = w.filter((o, i) => i && o.s.I.D1 > .003 && w[i - 1].s.I.D1 <= .003).map(o => o.t);
   close(up.at(-1) - up.at(-2), .22, .02); close(Math.max(...w.map(o => o.s.U.C1 || 0)), 6, .05); says('oscilator', '0,22 s'); says('oscilator', '+6 V');
 });
+test('cifrele din lecțiile despre logică, memorie și 555 ies din simulare', () => {
+  const q = (id, k = 'start') => probe(read(LESSONS.find(l => l.id === id)[k]));
+  const says = (id, ro, en = ro.replace(',', '.')) => { for (const [L, n] of [[RO, ro], [EN, en]]) assert.ok(L.LESSONS.find(l => l.id === id).th.includes(n), `${id}: ${n}`); };
+  // cât trece între două urcări ale ieșirii lui 555
+  const period = x => { const r = x.tran({ T: 2, n: 4000 }), hi = o => o.s.U.U1 > 2.5, up = r.filter((o, i) => i && hi(o) && !hi(r[i - 1])).map(o => o.t); return up.at(-1) - up.at(-2); };
+  const a = q('astabil'); close(period(a), .15, .05); assert.ok(1 / period(a) > 6.5 && 1 / period(a) < 7); says('astabil', '0,15 s'); says('astabil', 'aproape 7 ori', 'almost 7 times');
+  const u = a.tran({ T: 2, n: 4000 }).slice(2000).map(o => Math.abs(o.s.U.C1)); close(Math.min(...u), 3, .03); close(Math.max(...u), 6, .03);
+  close(1 / period(q('cronometru')), 3.5, .03); says('cronometru', '3,5 ori', '3.5 times');
+  const btn = v => c => { for (const p of c.parts) if (p.t === 'btn') p.p.on = v; };
+  const on = q('monostabil').tran({ T: 3, n: 1500, ev: [[.5, btn(true)], [.6, btn(false)]] }).filter(o => o.s.I.D1 > .003);
+  close(on.at(-1).t - on[0].t, 1.1, .02); says('monostabil', '1,1 s');
+  assert.equal(q('divizor-f').all('clk')[0].p.f, 2);
+});
