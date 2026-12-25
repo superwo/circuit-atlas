@@ -748,3 +748,19 @@ test('cifrele din lecțiile de electrician ies din simulare', () => {
   // capcruce: la pornire, lampa merge deja de la K1 și de la K2
   const cc = load('capcruce'), lit = () => settle(cc).s.I.L1 > .4, seen = [lit()]; for (const id of ['K1', 'K2']) { P(cc, id).pos ^= 1; seen.push(lit()); } assert.equal(seen[1], !seen[0]); assert.equal(seen[2], seen[0]);
 });
+test('cifrele din lecțiile de la început ies din simulare', () => {
+  const at = (id, f = () => {}) => { const c = read(LESSONS.find(l => l.id === id).start); f((x, v) => Object.assign(c.parts.find(p => p.id === x).p, v)); return solve(c); };
+  const says = (id, ro, en = ro.replace(/(\d),(\d)/g, '$1.$2')) => { for (const [L, n] of [[RO, ro], [EN, en]]) assert.ok(L.LESSONS.find(l => l.id === id).th.includes(n), `${id}: ${n}`); };
+  close(at('ohm').I.A1, .009); says('ohm', '0,009 A, adică 9 mA', '0.009 A, that is 9 mA');
+  const p = at('putere'); close(p.I.L1, .25); close(p.P.L1, .75); says('putere', '3 · 0,25 = 0,75 W'); close(at('putere', set => set('E1', { V: 6 })).P.L1 / p.P.L1, 4);
+  assert.equal(settle(read('E1 bat 0 0 3 V=9; D1 led 8 0 1 | E1.1-D1.0 D1.1-E1.0')).burned[0].id, 'D1');
+  assert.ok(Math.abs(at('polaritate').I.D1) < 1e-6); assert.ok(at('scurt').I.L1 < 1e-3);
+  close(at('serie').I.L1, .3); says('serie', '0,3 A'); close(at('req-paralel').I.R1, .09); says('req-paralel', '90 mA');
+  const req = s => 9 / solve(read(`E1 bat 0 0 3 V=9; ${s}`)).I.E1;
+  close(req('R1 res 8 0 1 R=60; R2 res 14 0 1 R=30 | E1.1-R1.0 R1.1-E1.0 R1.0-R2.0 R1.1-R2.1'), 20); says('req-paralel', '1800 / 90 = 20 Ω');
+  close(req('R1 res 8 0 1 R=60; R2 res 14 0 1 R=60; R3 res 5 -4 0 R=20 | E1.1-R3.0 R3.1-R1.0 R1.1-E1.0 R1.0-R2.0 R1.1-R2.1'), 50); says('mixt', '30 + 20 = 50 Ω');
+  const v = at('kvl').U; close(v.R1, 3); close(v.R2, 6); close(v.R3, 3); says('kvl', '3 V, 6 V și 3 V', '3 V, 6 V and 3 V');
+  close(at('divizor').U.V1, 4.5); says('divizor', '4,5 V'); close(at('sarcina').U.V1, 3); says('sarcina', '3 V');
+  const a = at('interna'), b = at('interna', set => set('R1', { R: 1 })); close(a.P.R1, 3, .03); close(b.P.R1, 5, .02); close(b.U.R1, 2.25); says('interna', '2,25 V');
+  const w = at('punte').U; close(w.R2, 6.67, .001); close(w.R4, 4); close(Math.abs(w.V1), 2.67, .002); says('punte', '6,67 V'); says('punte', '2,67 V');
+});

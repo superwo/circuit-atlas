@@ -1,6 +1,6 @@
 # De unde continuăm (25.12.2026)
 
-Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node --test test/engine.test.mjs` (98, toate trec).
+Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node --test test/engine.test.mjs` (99, toate trec).
 
 ## Ce e gata
 - 70 de lecții de electronică, 29 de electrician, 12 exerciții de laborator și antrenamentul de calcul, în română și engleză.
@@ -14,7 +14,7 @@ Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node 
 
 ## Cum se scriu lecțiile
 Întâi o analogie și ceva ce se vede pe masă, apoi formula. Nicio literă și nicio piesă fără explicație (testele verifică).
-Rescrise mai simplu până acum: condensatorul, τ, blitzul, lumina care se stinge, condensatoarele în paralel, bobina, scânteia, curentul alternativ, reactanța, filtrele, rezonanța, diodele, tranzistoarele, amplificatoarele, logica, memoria și 555. La electrician: 13 lecții (`faza`, `masoara230`, `soc`, `trifazat`, `disjunctor`, `incarcare`, `cablu`, `pamantare`, `diferential`, `pefaza`, `capscara`, `capcruce`, `nulrupt`); celelalte 16 au fost recitite și lăsate cum erau, fiindcă erau deja clare. Cifrele din lecțiile rescrise sunt verificate de cinci teste. Celelalte se rescriu pe rând, când una pare grea.
+Rescrise mai simplu până acum: condensatorul, τ, blitzul, lumina care se stinge, condensatoarele în paralel, bobina, scânteia, curentul alternativ, reactanța, filtrele, rezonanța, diodele, tranzistoarele, amplificatoarele, logica, memoria și 555. La electrician: 13 lecții (`faza`, `masoara230`, `soc`, `trifazat`, `disjunctor`, `incarcare`, `cablu`, `pamantare`, `diferential`, `pefaza`, `capscara`, `capcruce`, `nulrupt`); celelalte 16 au fost recitite și lăsate cum erau, fiindcă erau deja clare. Cifrele din lecțiile rescrise sunt verificate de șase teste. Din lecțiile de la început: toate, în afară de `schema`, `siguranta` și `defecte`, care erau deja clare. Rescrierea e deci terminată; de acum se schimbă doar o lecție care pare grea.
 
 Rețeta folosită la rescriere:
 - Se schimbă doar textul `th` (engleză și română). Formulele, circuitele, obiectivele și indiciile rămân, ca progresul să fie valabil.
@@ -25,7 +25,7 @@ Rețeta folosită la rescriere:
 
 Comparații folosite la electrician, de păstrat aceleași: PE = sifonul din podea, disjunctorul = indicatorul de greutate din fața podului (cablul), diferențialul = portarul care numără, cap-scară = două linii de tren cu macaz.
 
-Ordinea următoare: lecțiile de la început.
+Comparații folosite la început: tensiunea = înălțimea apei, rezistența = țeava îngustă; serie = uși una după alta, paralel = uși una lângă alta; divizorul = palierul de pe scară (la `pot` lift, la `punte` două scări); LED-ul = ușa cu arc.
 
 ## Ce a rămas
 - Un electrician autorizat să citească sfaturile practice înainte ca aplicația să ajungă la alții.
@@ -34,7 +34,7 @@ Ordinea următoare: lecțiile de la început.
 - `git pull`, apoi citește fișierul acesta. Memoria lui Claude nu trece pe alt calculator, deci ce contează e scris aici.
 - Radu învață din aplicație: explicații simple, în română, cu exerciții.
 - Orice regulă nouă din normativ se verifică pentru România și pentru Moldova și se scrie unde diferă.
-- Pași posibili: citit standardul pentru băi (HD 60364-7-701), apoi rescrise mai simplu lecțiile care par grele (rămân lecțiile de la început).
+- Pași posibili: citit standardul pentru băi (HD 60364-7-701).
 
 ## Normativul I7
 - Text consolidat, cu modificările din 2023 (Ordinul 959/2023): https://www.dioda.ro/blog/normativ-i7-text-integral
