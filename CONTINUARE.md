@@ -45,7 +45,12 @@ Comparații folosite la început: tensiunea = înălțimea apei, rezistența = �
 - Gata: dosarul pentru electrician, `dosar-electrician.html` (se deschide în browser și se tipărește). Punctele stau în `DOSAR`, cu sursa pentru România, sursa pentru Moldova, felul sursei și lecțiile în care apar. Un test verifică sursele și titlurile lecțiilor. Când se schimbă o regulă într-o lecție, se schimbă și acolo.
 - Pasul următor: Radu îi dă dosarul unui electrician autorizat, apoi observațiile lui intră în lecții.
 - De hotărât: dacă intră în lecții regulile găsite în normative, dar care lipsesc din aplicație (ultima secțiune cu surse din dosar): protecția la arc electric AFDD în spațiile de dormit (I7 4.2.2.10), prizele cu obturatoare (NCM 15.44), întrerupătoarele în afara băii (NCM 11.2), faza la contactul din interiorul duliei (I7 5.4.19), 3 kW pe un circuit de lumini (I7 5.4.5). Lipsesc și câteva cifre: căderea de tensiune de 3% și 5% (I7 5.2.5.1), 0,2 s în rețelele TT (I7 tabelul 4.1), cârligul lustrei (I7 5.4.21), izolația de 1 MΩ (I7 tabelul 8.1).
-- Alte idei: exerciții de laborator pentru tranzistoare și 555 (nu au niciunul); lecțiile pe care Radu le găsește grele.
+- Propuse lui Radu pe 26.12.2026, încă neconfirmate, în ordinea aceasta:
+  1. Lecția „De la priză la 5 V”: transformator, punte de diode, condensator, stabilizare. Pornește de la un generator de joasă tensiune, pentru că rețeaua de 230 V nu se combină în motor cu piese electronice.
+  2. Exerciții de laborator pentru tranzistoare, 555 și transformator (nu au niciunul).
+  3. Aplicația online, ca linkurile `#c=` să meargă de oriunde. Abia după ce o vede electricianul.
+- Regulile lipsă de mai sus: propunerea e să intre toate, scurt, în lecțiile existente; întâi dulia și întrerupătorul din afara băii. Radu hotărăște.
+- De întrebat: ce lecții i se par grele lui Radu.
 
 ## Normativul I7
 - Text consolidat, cu modificările din 2023 (Ordinul 959/2023): https://www.dioda.ro/blog/normativ-i7-text-integral
