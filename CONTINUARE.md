@@ -1,9 +1,9 @@
-# De unde continuăm (25.12.2026)
+# De unde continuăm (26.12.2026)
 
-Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node --test test/engine.test.mjs` (100, toate trec).
+Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node --test test/engine.test.mjs` (106, toate trec).
 
 ## Ce e gata
-- 70 de lecții de electronică, 29 de electrician, 12 exerciții de laborator și antrenamentul de calcul, în română și engleză.
+- 71 de lecții de electronică, 29 de electrician, 12 exerciții de laborator și antrenamentul de calcul, în română și engleză.
 - Fișe rapide care se pot tipări, panoul de jos redimensionabil (tasta E), bifa care se poate scoate ca să reiei lecția.
 - La fiecare lecție: „Ce e pe masă”. Sub fiecare formulă: ce înseamnă literele și de unde se iau (`LEGEND`, `TLEG`, `WHAT`).
 - Suprasarcina: disjunctorul și cablul cedează după câteva secunde, cu „căldura” afișată lângă piesă. Scurtcircuitul sare pe loc. Obiectivele lecțiilor verifică starea finală (`settle` fără `heat`), masa folosește `warm`.
@@ -11,6 +11,13 @@ Aplicația e un singur fișier: `circuit-atlas-interactiv.html`. Testele: `node 
 - Baia (`baie`) și descărcătorul (`descarcator`, piesa `spd`). Supratensiunea nu trece prin `settle`: `Engine.surge` o rezolvă separat, iar butonul din panoul rețelei arde aparatele care primesc peste 2500 V.
 - Regula de 2 kW din I7 apare în „Cât duce un circuit”, „Disjunctorul protejează cablul” și în exercițiul cu bucătăria. Obiectivele lor verifică în continuare doar limita disjunctorului.
 - Diferențele dintre România și Moldova: fișa rapidă `tari` și textele de la plită, diferențial, baie și descărcător.
+- Idei luate din simulatorul Falstad (doar ideile; codul lui e GPL, deci nu se copiază):
+  - Glisoare la îndemână (📌): rândul de sub masă, cel mult 4 (`Engine.PINS`). Stau în circuit, în `c.pins`; în notația lecțiilor sunt a patra parte, `| C1.C`. Le au deja fixate lecțiile de curent alternativ în care se reglează o valoare.
+  - Căutarea pieselor (tasta A sau „+ Piesă”). O piesă nouă are nevoie și de un rând în `ALIAS`. Tasta `/` merge și ea, dar unele extensii de browser o ocupă.
+  - Meniul de la click dreapta (`ctxMenu`), valoarea schimbată cu Alt sau Shift + rotița (`nudge`), linkul cu circuitul după `#c=` (`pack`, `unpack`) și imaginea PNG (`picture`).
+  - Butonul „Valori” trece prin valori, putere și nimic. La „Putere”, verde dă, roșu consumă. Clemele defecte nu se dau de gol.
+- Transformatorul (`tr`, elementul `W` din motor), cu lecția `transformator`. În timp e o pereche de bobine cuplate; într-un circuit cu rețeaua de 230 V e ideal, în valori eficace, fără curent de mers în gol.
+- Generatorul are și undă triunghiulară și dinte de fierăstrău (`WAVES`).
 
 ## Cum se scriu lecțiile
 Întâi o analogie și ceva ce se vede pe masă, apoi formula. Nicio literă și nicio piesă fără explicație (testele verifică).

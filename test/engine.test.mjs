@@ -779,3 +779,43 @@ test('dosarul pentru electrician: fiecare punct are sursă și trimite la lecți
   const house = RO.LESSONS.filter(l => ['retea', 'tablou', 'circuite', 'depanare'].includes(l.m)).map(l => l.id);
   assert.deepEqual(house.filter(id => !seen.has(id)), []);
 });
+
+/* ── transformatorul, formele de undă, glisoarele fixate ── */
+test('transformatorul: raportul spirelor, conservarea puterii și a curentului', () => {
+  const mk = (n2, w = 'sin') => probe(read(`G1 ac 0 0 3 V=24 f=50 wave=${w}; TR1 tr 7 0 0 N1=1000 N2=${n2}; L1 bulb 14 0 1 R=30 | G1.1-TR1.0 TR1.1-G1.0 TR1.2-L1.0 L1.1-TR1.3`));
+  for (const n of [250, 500, 2000]) { const q = mk(n), G = q.all('ac')[0], L = q.all('bulb')[0]; close(q.wave(L).amp, 24 * n / 1000, n > 1000 ? .15 : .03); assert.ok(q.wave(L).P <= -q.wave(G).P && q.wave(L).P > -q.wave(G).P * .85, String(n)); }
+  const q = mk(500); close(q.wave(q.all('ac')[0], { of: 'I' }).rms, q.wave(q.all('bulb')[0], { of: 'I' }).rms / 2, .02);
+  assert.ok(q.tran({ T: .04 }).every(o => Math.abs(o.s.wireI.w1 - o.s.I.TR1) < 1e-8 && o.s.converged));
+  // Lăsat în gol, nu consumă aproape nimic.
+  const gol = probe(read('G1 ac 0 0 3 V=24 f=50; TR1 tr 7 0 0 N1=1000 N2=500; V1 vm 14 0 1 | G1.1-TR1.0 TR1.1-G1.0 TR1.2-V1.0 V1.1-TR1.3'));
+  close(gol.wave(gol.all('vm')[0]).amp, 12, .01); assert.ok(gol.wave(gol.all('ac')[0], { of: 'I' }).amp < .02);
+});
+test('transformatorul: de la o baterie, la secundar nu ajunge nimic după prima clipă, și se spune de ce', () => {
+  const c = read('E1 bat 0 0 3 V=9; R1 res 4 -4 0 R=10; TR1 tr 8 0 0 N1=1000 N2=1000; L1 bulb 14 0 1 | E1.1-R1.0 R1.1-TR1.0 TR1.1-E1.0 TR1.2-L1.0 L1.1-TR1.3'), r = probe(c).tran({ T: 12, n: 600 });
+  assert.ok(r[2].s.U.L1 > 5); assert.ok(Math.abs(r.at(-1).s.U.L1) < .01); assert.ok(diagnose(c, r.at(-1).s).some(d => d.ids.includes('TR1')));
+  close(settle(c).s.I.E1, 9 / 10.5);
+});
+test('transformatorul la rețea: 12 V eficace, iar secundarul separat nu curentează', () => {
+  const c = read('TR1 tr 12 0 0 N1=1000 N2=52; RT1 mains 0 0 0; Q1 mcb 6 -4 0; L1 bulb 18 0 1 R=12 P=12; OM1 om 24 0 1; GND1 gnd 24 8 0 | RT1.0-Q1.0 Q1.1-TR1.0 TR1.1-RT1.1 TR1.2-L1.0 L1.1-TR1.3 TR1.2-OM1.0 OM1.1-GND1.0');
+  assert.equal(Engine.isTime(c), false); const { s } = settle(c); close(s.U.L1, 12, .01); assert.ok(Math.abs(s.I.OM1) < 1e-6); close(s.V('TR1', 0), 230, 1e-3);
+  assert.deepEqual(diagnose(c, s).filter(d => d.sev === 'err' || d.sev === 'warn'), []);
+  const x = clone(c); x.wires = x.wires.filter(w => ![w.a, w.b].some(e => e[0] === 'OM1' && e[1] === 0)); Engine.connect(x, ['TR1', 0], ['OM1', 0]); assert.ok(settle(x).s.I.OM1 > .1, 'primarul curentează');
+  const off = clone(c); off.parts.find(p => p.t === 'mcb').p.on = false; const o = settle(off).s; assert.ok(o.converged && Object.values(o.I).every(i => Math.abs(i) < 1e-7));
+});
+test('transformatorul: primarul nelegat, secundarul în scurt, ambele limbi', () => {
+  for (const E of [RO.Engine, EN.Engine]) for (const src of ['TR1 tr 0 0 0', 'G1 ac 0 0 3; TR1 tr 7 0 0 | G1.1-TR1.2', 'G1 ac 0 0 3; TR1 tr 7 0 0 | G1.1-TR1.0 TR1.1-G1.0 TR1.2-TR1.3', 'RT1 mains 0 0 0; TR1 tr 7 0 0 | RT1.0-TR1.0 RT1.1-TR1.1 TR1.2-TR1.3']) {
+    const c = E.read(src), { s } = E.settle(c, E.isTime(c) ? { dt: 1e-4, state: {}, t: .003 } : undefined);
+    for (const x of [JSON.stringify(E.explain(c, s, 'TR1')), ...E.diagnose(c, s).map(d => d.t)]) assert.doesNotMatch(x, /NaN|undefined|Infinity/, src);
+  }
+});
+test('generatorul: triunghi și dinte de fierăstrău, valoarea eficace e vârful / √3', () => {
+  for (const [w, k] of [['tri', 1 / Math.sqrt(3)], ['saw', 1 / Math.sqrt(3)], ['patrat', 1], ['sin', Math.SQRT1_2]]) {
+    const src = `G1 ac 0 0 3 V=10 f=50 wave=${w}; R1 res 8 0 1 | G1.1-R1.0 R1.1-G1.0`, q = probe(read(src)); close(q.wave(q.all('res')[0]).rms, 10 * k, .03); close(Engine.WAVES[w].rms, k);
+    assert.equal(Engine.sanitize(read(src)).parts[0].p.wave, w); assert.doesNotMatch(JSON.stringify(explain(q.c, q.s, 'G1')), /NaN|undefined/);
+  }
+});
+test('glisoarele fixate se salvează cu circuitul, cele stricate se aruncă', () => {
+  const c = read(LESSONS.find(l => l.id === 'transformator').start); assert.deepEqual(c.pins, [['TR1', 'N2']]); assert.deepEqual(Engine.sanitize(clone(c)), c);
+  const x = Engine.sanitize({ parts: [{ id: 'R1', t: 'res', x: 0, y: 0 }], wires: [], pins: [['R1', 'R'], ['R9', 'R'], ['R1', 'zz'], 7, ['R1', '__proto__']] }); assert.deepEqual(x.pins, [['R1', 'R']]);
+  assert.equal(Engine.sanitize({ parts: [{ id: 'R1', t: 'res', x: 0, y: 0 }], wires: [], pins: 'x' }).pins, undefined);
+});
